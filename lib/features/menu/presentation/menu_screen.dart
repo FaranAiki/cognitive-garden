@@ -33,6 +33,15 @@ import '../../temporal_game/presentation/reaction_time_screen.dart';
 import '../../brain_game/presentation/target_sum_screen.dart';
 import '../../memory_game/presentation/moving_cups_screen.dart';
 import '../../memory_game/presentation/simon_says_screen.dart';
+import '../../memory_game/presentation/digit_span_screen.dart';
+import '../../memory_game/presentation/memory_cards_screen.dart';
+import '../../numerical_game/presentation/flash_anzan_screen.dart';
+import '../../numerical_game/presentation/number_series_screen.dart';
+import '../../numerical_game/presentation/cryptarithm_screen.dart';
+import '../../numerical_game/presentation/arithmetic_chain_screen.dart';
+import '../../brain_game/presentation/pattern_matrix_screen.dart';
+import '../../brain_game/presentation/anagram_screen.dart';
+import '../../spatial_game/presentation/mental_rotation_screen.dart';
 import '../../../core/locale_provider.dart';
 import '../../../core/settings_provider.dart';
 import '../../../core/high_score_service.dart';
@@ -100,6 +109,15 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
           {'id': 'memory_sequence', 'name': l10n.memorySequence, 'icon': Icons.memory, 'color': const Color(0xFF38BDF8)},
           {'id': 'chimp_memory', 'name': l10n.chimpGame, 'icon': Icons.psychology, 'color': const Color(0xFF818CF8)},
           {'id': 'word_memory', 'name': l10n.wordMemory, 'icon': Icons.menu_book_outlined, 'color': const Color(0xFF10B981)},
+          {'id': 'digit_span', 'name': l10n.digitSpan, 'icon': Icons.pin_outlined, 'color': const Color(0xFF38BDF8)},
+          {'id': 'memory_cards', 'name': l10n.memoryCards, 'icon': Icons.grid_view_rounded, 'color': const Color(0xFFF59E0B)},
+          {'id': 'flash_anzan', 'name': l10n.flashAnzan, 'icon': Icons.bolt, 'color': const Color(0xFFFACC15)},
+          {'id': 'number_series', 'name': l10n.numberSeries, 'icon': Icons.timeline, 'color': const Color(0xFF34D399)},
+          {'id': 'cryptarithm', 'name': l10n.cryptarithm, 'icon': Icons.lock_open, 'color': const Color(0xFFA78BFA)},
+          {'id': 'pattern_matrix', 'name': l10n.patternMatrix, 'icon': Icons.apps, 'color': const Color(0xFF22D3EE)},
+          {'id': 'anagram', 'name': l10n.anagram, 'icon': Icons.text_fields, 'color': const Color(0xFFFB7185)},
+          {'id': 'mental_rotation', 'name': l10n.mentalRotation, 'icon': Icons.rotate_right, 'color': const Color(0xFF60A5FA)},
+          {'id': 'arithmetic_chain', 'name': l10n.arithmeticChain, 'icon': Icons.link, 'color': const Color(0xFFF97316)},
           {'id': 'spatial_iq', 'name': l10n.spatialIq, 'icon': Icons.view_in_ar, 'color': const Color(0xFFF43F5E)},
           {'id': 'spatial_dice', 'name': l10n.diceGame, 'icon': Icons.casino_outlined, 'color': const Color(0xFFEC4899)},
           {'id': 'pattern_fold', 'name': l10n.patternFold, 'icon': Icons.widgets_outlined, 'color': const Color(0xFF8B5CF6)},
@@ -395,7 +413,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                             controller: _searchController,
                             style: TextStyle(color: isLight ? Colors.black : Colors.white),
                             decoration: InputDecoration(
-                              hintText: l10n.search ?? 'Search...',
+                              hintText: l10n.search,
                               prefixIcon: Icon(Icons.search, color: primaryColor),
                               border: InputBorder.none,
                               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -549,6 +567,26 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                                 MaterialPageRoute(builder: (_) => const TargetSumScreen()),
                               ),
                             ),
+                            _MenuButton(
+                              title: l10n.patternMatrix,
+                              subtitle: l10n.patternMatrixDesc,
+                              icon: Icons.apps,
+                              gradient: const [Color(0xFF22D3EE), Color(0xFF0891B2)],
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => const PatternMatrixScreen()),
+                              ),
+                            ),
+                            _MenuButton(
+                              title: l10n.anagram,
+                              subtitle: l10n.anagramDesc,
+                              icon: Icons.text_fields,
+                              gradient: const [Color(0xFFFB7185), Color(0xFFE11D48)],
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => const AnagramScreen()),
+                              ),
+                            ),
                           ]),
 
                         if (selectedCategory == 'All' || selectedCategory == 'Numerical')
@@ -611,6 +649,46 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                               onTap: () => Navigator.push(
                                 context,
                                 MaterialPageRoute(builder: (_) => const PrimeFactorScreen()),
+                              ),
+                            ),
+                            _MenuButton(
+                              title: l10n.flashAnzan,
+                              subtitle: l10n.flashAnzanDesc,
+                              icon: Icons.bolt,
+                              gradient: const [Color(0xFFFACC15), Color(0xFFF97316)],
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => const FlashAnzanScreen()),
+                              ),
+                            ),
+                            _MenuButton(
+                              title: l10n.numberSeries,
+                              subtitle: l10n.numberSeriesDesc,
+                              icon: Icons.timeline,
+                              gradient: const [Color(0xFF34D399), Color(0xFF059669)],
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => const NumberSeriesScreen()),
+                              ),
+                            ),
+                            _MenuButton(
+                              title: l10n.cryptarithm,
+                              subtitle: l10n.cryptarithmDesc,
+                              icon: Icons.lock_open,
+                              gradient: const [Color(0xFFA78BFA), Color(0xFF7C3AED)],
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => const CryptarithmScreen()),
+                              ),
+                            ),
+                            _MenuButton(
+                              title: l10n.arithmeticChain,
+                              subtitle: l10n.arithmeticChainDesc,
+                              icon: Icons.link,
+                              gradient: const [Color(0xFFF97316), Color(0xFFEA580C)],
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => const ArithmeticChainScreen()),
                               ),
                             ),
                           ]),
@@ -677,6 +755,26 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                                 MaterialPageRoute(builder: (_) => const SimonSaysScreen()),
                               ),
                             ),
+                            _MenuButton(
+                              title: l10n.digitSpan,
+                              subtitle: l10n.digitSpanDesc,
+                              icon: Icons.pin_outlined,
+                              gradient: const [Color(0xFF38BDF8), Color(0xFF6366F1)],
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => const DigitSpanScreen()),
+                              ),
+                            ),
+                            _MenuButton(
+                              title: l10n.memoryCards,
+                              subtitle: l10n.memoryCardsDesc,
+                              icon: Icons.grid_view_rounded,
+                              gradient: const [Color(0xFFF59E0B), Color(0xFFEF4444)],
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => const MemoryCardsScreen()),
+                              ),
+                            ),
                           ]),
 
                         if (selectedCategory == 'All' || selectedCategory == 'Spatial')
@@ -729,6 +827,16 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                               onTap: () => Navigator.push(
                                 context,
                                 MaterialPageRoute(builder: (_) => const PatternFoldScreen()),
+                              ),
+                            ),
+                            _MenuButton(
+                              title: l10n.mentalRotation,
+                              subtitle: l10n.mentalRotationDesc,
+                              icon: Icons.rotate_right,
+                              gradient: const [Color(0xFF60A5FA), Color(0xFF2563EB)],
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => const MentalRotationScreen()),
                               ),
                             ),
                           ]),

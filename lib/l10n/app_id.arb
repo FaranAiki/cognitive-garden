@@ -597,5 +597,148 @@
   "gameMode": "Game Mode",
   "abacusToNumber": "Abacus -> Number",
   "numberToAbacus": "Number -> Abacus",
-  "submit": "Submit"
+  "submit": "Submit",
+  "digitSpan": "Rentang Digit",
+  "digitSpanDesc": "Hafalkan dan ulangi deret angka",
+  "digitSpanForward": "Maju",
+  "digitSpanBackward": "Mundur",
+  "digitSpanMode": "Mode",
+  "digitSpanEnterDigits": "Masukkan angka sesuai urutan",
+  "digitSpanEnterReverse": "Masukkan angka dalam urutan terbalik",
+  "digitSpanSequence": "Panjang Deret: {count}",
+  "@digitSpanSequence": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "digitSpanCorrectWas": "Jawaban benar: {answer}",
+  "@digitSpanCorrectWas": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "flashAnzan": "Flash Anzan",
+  "flashAnzanDesc": "Jumlahkan angka yang berkedip di kepala",
+  "flashAnzanNumbers": "Jumlah Angka: {count}",
+  "@flashAnzanNumbers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flashAnzanSpeed": "Kecepatan Kilat",
+  "flashAnzanYourSum": "Jumlah Kamu",
+  "flashAnzanCorrectSum": "Jumlah benar: {sum}",
+  "@flashAnzanCorrectSum": {
+    "placeholders": {
+      "sum": {
+        "type": "int"
+      }
+    }
+  },
+  "flashAnzanWatch": "Perhatikan angkanya!",
+  "patternMatrix": "Matriks Pola",
+  "patternMatrixDesc": "Temukan potongan yang hilang pada pola",
+  "patternMatrixPick": "Pilih potongan yang melengkapi pola",
+  "patternMatrixCorrect": "Pola terpecahkan!",
+  "patternMatrixWrong": "Pola salah",
+  "numberSeries": "Deret Angka",
+  "numberSeriesDesc": "Temukan angka berikutnya dalam deret",
+  "numberSeriesWhatNext": "Angka berikutnya apa?",
+  "numberSeriesHint": "Petunjuk: Cari pola aritmatika, geometri, atau bergantian",
+  "cryptarithm": "Kriptaritma",
+  "cryptarithmDesc": "Ubah huruf menjadi angka yang benar",
+  "cryptarithmHint": "Setiap huruf adalah digit unik. Huruf depan tidak boleh nol.",
+  "cryptarithmSolve": "Pecahkan: {equation}",
+  "@cryptarithmSolve": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "cryptarithmAssign": "Tetapkan digit ke huruf",
+  "cryptarithmReset": "Reset",
+  "cryptarithmCheck": "Periksa",
+  "anagram": "Anagram Sprint",
+  "anagramDesc": "Susun huruf acak menjadi kata",
+  "anagramHint": "Petunjuk: {hint}",
+  "@anagramHint": {
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "anagramShuffle": "Acak",
+  "anagramClear": "Hapus",
+  "anagramSkip": "Lewati",
+  "anagramSolved": "Terpecahkan!",
+  "memoryCards": "Kartu Memori",
+  "memoryCardsDesc": "Cocokkan pasangan kartu dengan mengingat posisinya",
+  "memoryCardsMoves": "Langkah: {count}",
+  "@memoryCardsMoves": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memoryCardsPairs": "Pasangan: {found}/{total}",
+  "@memoryCardsPairs": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mentalRotation": "Rotasi Mental",
+  "mentalRotationDesc": "Temukan bentuk yang sama setelah diputar",
+  "mentalRotationPrompt": "Bentuk mana yang sama, hanya diputar?",
+  "mentalRotationMirror": "Cermin (Bukan Cocok)",
+  "arithmeticChain": "Rantai Aritmatika",
+  "arithmeticChainDesc": "Selesaikan operasi berantai langkah demi langkah",
+  "arithmeticChainCurrent": "Nilai Saat Ini",
+  "arithmeticChainStep": "Langkah {current}/{total}",
+  "@arithmeticChainStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "yourAnswer": "Jawaban Kamu",
+  "enterNumber": "Masukkan angka",
+  "next": "Lanjut",
+  "start": "Mulai",
+  "roundLabel": "Ronde {current}/{total}",
+  "@roundLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "streakLabel": "Runtun: {count}",
+  "@streakLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -597,5 +597,148 @@
   "gameMode": "Game Mode",
   "abacusToNumber": "Abacus -> Number",
   "numberToAbacus": "Number -> Abacus",
-  "submit": "Submit"
+  "submit": "Submit",
+  "digitSpan": "Digit Span",
+  "digitSpanDesc": "Memorize and recall number sequences",
+  "digitSpanForward": "Forward",
+  "digitSpanBackward": "Backward",
+  "digitSpanMode": "Mode",
+  "digitSpanEnterDigits": "Enter the digits in order",
+  "digitSpanEnterReverse": "Enter the digits in reverse order",
+  "digitSpanSequence": "Sequence Length: {count}",
+  "@digitSpanSequence": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "digitSpanCorrectWas": "Correct answer: {answer}",
+  "@digitSpanCorrectWas": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "flashAnzan": "Flash Anzan",
+  "flashAnzanDesc": "Sum the flashing numbers in your head",
+  "flashAnzanNumbers": "Numbers: {count}",
+  "@flashAnzanNumbers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flashAnzanSpeed": "Flash Speed",
+  "flashAnzanYourSum": "Your Sum",
+  "flashAnzanCorrectSum": "Correct sum: {sum}",
+  "@flashAnzanCorrectSum": {
+    "placeholders": {
+      "sum": {
+        "type": "int"
+      }
+    }
+  },
+  "flashAnzanWatch": "Watch the numbers!",
+  "patternMatrix": "Pattern Matrix",
+  "patternMatrixDesc": "Find the missing piece in the pattern",
+  "patternMatrixPick": "Pick the piece that completes the pattern",
+  "patternMatrixCorrect": "Pattern solved!",
+  "patternMatrixWrong": "Wrong pattern",
+  "numberSeries": "Number Series",
+  "numberSeriesDesc": "Find the next number in the sequence",
+  "numberSeriesWhatNext": "What comes next?",
+  "numberSeriesHint": "Hint: Look for arithmetic, geometric, or alternating patterns",
+  "cryptarithm": "Cryptarithm",
+  "cryptarithmDesc": "Decode the letters into digits",
+  "cryptarithmHint": "Each letter is a unique digit. Leading letters cannot be zero.",
+  "cryptarithmSolve": "Solve: {equation}",
+  "@cryptarithmSolve": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "cryptarithmAssign": "Assign digits to letters",
+  "cryptarithmReset": "Reset",
+  "cryptarithmCheck": "Check",
+  "anagram": "Anagram Sprint",
+  "anagramDesc": "Unscramble the letters to form a word",
+  "anagramHint": "Hint: {hint}",
+  "@anagramHint": {
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "anagramShuffle": "Shuffle",
+  "anagramClear": "Clear",
+  "anagramSkip": "Skip",
+  "anagramSolved": "Solved!",
+  "memoryCards": "Memory Cards",
+  "memoryCardsDesc": "Match pairs of cards by remembering their positions",
+  "memoryCardsMoves": "Moves: {count}",
+  "@memoryCardsMoves": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memoryCardsPairs": "Pairs: {found}/{total}",
+  "@memoryCardsPairs": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mentalRotation": "Mental Rotation",
+  "mentalRotationDesc": "Find the rotated match of the shape",
+  "mentalRotationPrompt": "Which shape is the same, just rotated?",
+  "mentalRotationMirror": "Mirror (Not a Match)",
+  "arithmeticChain": "Arithmetic Chain",
+  "arithmeticChainDesc": "Solve chained operations step by step",
+  "arithmeticChainCurrent": "Current Value",
+  "arithmeticChainStep": "Step {current}/{total}",
+  "@arithmeticChainStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "yourAnswer": "Your Answer",
+  "enterNumber": "Enter a number",
+  "next": "Next",
+  "start": "Start",
+  "roundLabel": "Round {current}/{total}",
+  "@roundLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "streakLabel": "Streak: {count}",
+  "@streakLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
