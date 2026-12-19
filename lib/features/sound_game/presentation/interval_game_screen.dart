@@ -58,6 +58,7 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
   bool isPlaying = false;
   int activeNoteIndex = 0; // 0 = Idle, 1 = First Note, 2 = Second Note
   bool isLoadingSoundFont = true;
+  int _playRequestId = 0;
 
   // Stats
   int score = 0;
@@ -94,6 +95,8 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
 
   @override
   void dispose() {
+    _playRequestId++;
+    _audioPlayer.stop();
     _audioPlayer.dispose();
     _pulseController.dispose();
     super.dispose();
@@ -139,23 +142,26 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
 
   Future<void> _playInterval() async {
     if (isLoadingSoundFont || isPlaying) return;
+    final requestId = ++_playRequestId;
     setState(() {
       isPlaying = true;
       activeNoteIndex = 1;
     });
 
     try {
+      await _audioPlayer.stop();
       // Play note 1
       final wav1 = SoundFontService.instance.generateWavBytes(
         note1MidiKey,
         instrument: selectedInstrument,
         duration: 1.0,
       );
+      if (!mounted || requestId != _playRequestId) return;
       await _audioPlayer.play(BytesSource(wav1));
-      
+
       await Future.delayed(const Duration(milliseconds: 750));
-      if (!mounted) return;
-      
+      if (!mounted || requestId != _playRequestId) return;
+
       setState(() {
         activeNoteIndex = 2;
       });
@@ -166,13 +172,14 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
         instrument: selectedInstrument,
         duration: 1.2,
       );
+      if (!mounted || requestId != _playRequestId) return;
       await _audioPlayer.play(BytesSource(wav2));
+      await Future.delayed(const Duration(milliseconds: 900));
     } catch (e) {
       debugPrint('Error playing interval: $e');
     }
 
-    await Future.delayed(const Duration(milliseconds: 900));
-    if (mounted) {
+    if (mounted && requestId == _playRequestId) {
       setState(() {
         isPlaying = false;
         activeNoteIndex = 0;
@@ -198,10 +205,13 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
   }
 
   Future<void> _playFeedbackSound(bool correct) async {
+    final requestId = _playRequestId;
     try {
+      await _audioPlayer.stop();
       final wav = correct
           ? SoundFontService.instance.generateCorrectChime(instrument: selectedInstrument)
           : SoundFontService.instance.generateIncorrectChime(instrument: selectedInstrument);
+      if (!mounted || requestId != _playRequestId) return;
       await _audioPlayer.play(BytesSource(wav));
     } catch (e) {
       debugPrint('Error playing feedback sound: $e');

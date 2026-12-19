@@ -48,14 +48,16 @@ class SoundFontService {
     }
 
     final synth = _synthesizer!;
+    synth.noteOffAll(immediate: true);
     synth.selectPreset(channel: 0, preset: instrument);
     synth.noteOn(channel: 0, key: midiKey, velocity: 100);
 
     const sampleRate = 44100;
     final numSamples = (sampleRate * duration).toInt();
     final buf16 = ArrayInt16.zeros(numShorts: numSamples);
-    
+
     synth.renderMonoInt16(buf16);
+    synth.noteOffAll(immediate: true);
 
     final pcmBytes = buf16.bytes.buffer.asUint8List();
     return _pcmToWav(pcmBytes, sampleRate, 1, 16);
@@ -67,8 +69,9 @@ class SoundFontService {
       throw StateError("SoundFontService is not loaded. Call init() first.");
     }
     final synth = _synthesizer!;
+    synth.noteOffAll(immediate: true);
     synth.selectPreset(channel: 0, preset: instrument);
-    
+
     // Play C major arpeggio/chime
     synth.noteOn(channel: 0, key: 72, velocity: 100); // C5
     synth.noteOn(channel: 0, key: 76, velocity: 90);  // E5
@@ -79,6 +82,7 @@ class SoundFontService {
     final numSamples = (sampleRate * 0.8).toInt();
     final buf16 = ArrayInt16.zeros(numShorts: numSamples);
     synth.renderMonoInt16(buf16);
+    synth.noteOffAll(immediate: true);
 
     final pcmBytes = buf16.bytes.buffer.asUint8List();
     return _pcmToWav(pcmBytes, sampleRate, 1, 16);
@@ -90,8 +94,9 @@ class SoundFontService {
       throw StateError("SoundFontService is not loaded. Call init() first.");
     }
     final synth = _synthesizer!;
+    synth.noteOffAll(immediate: true);
     synth.selectPreset(channel: 0, preset: instrument);
-    
+
     // Play dissonant low cluster
     synth.noteOn(channel: 0, key: 45, velocity: 100); // A2
     synth.noteOn(channel: 0, key: 46, velocity: 100); // A#2
@@ -100,6 +105,7 @@ class SoundFontService {
     final numSamples = (sampleRate * 0.6).toInt();
     final buf16 = ArrayInt16.zeros(numShorts: numSamples);
     synth.renderMonoInt16(buf16);
+    synth.noteOffAll(immediate: true);
 
     final pcmBytes = buf16.bytes.buffer.asUint8List();
     return _pcmToWav(pcmBytes, sampleRate, 1, 16);
@@ -137,12 +143,14 @@ class SoundFontService {
       if (!_isLoaded) await init();
       final synth = _synthesizer;
       if (synth == null) return;
+      synth.noteOffAll(immediate: true);
       synth.selectPreset(channel: 0, preset: instrument);
       synth.noteOn(channel: 0, key: 76, velocity: 80); // E5
       const sampleRate = 44100;
       final numSamples = (sampleRate * 0.05).toInt();
       final buf16 = ArrayInt16.zeros(numShorts: numSamples);
       synth.renderMonoInt16(buf16);
+      synth.noteOffAll(immediate: true);
       final pcmBytes = buf16.bytes.buffer.asUint8List();
       final wav = _pcmToWav(pcmBytes, sampleRate, 1, 16);
       final player = AudioPlayer();

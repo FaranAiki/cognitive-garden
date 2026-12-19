@@ -36,6 +36,7 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
   bool? isCorrect;
   bool isPlaying = false;
   bool isLoadingSoundFont = true;
+  int _playRequestId = 0;
   
   // Stats
   int score = 0;
@@ -74,6 +75,8 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
 
   @override
   void dispose() {
+    _playRequestId++;
+    _audioPlayer.stop();
     _audioPlayer.dispose();
     _pulseController.dispose();
     super.dispose();
@@ -88,11 +91,11 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
     if (randomizeOctave) {
       octave = 3 + rand.nextInt(3); // 3, 4, or 5
     }
-    
+
     if (randomizeInstrument) {
       selectedInstrument = instruments[rand.nextInt(instruments.length)]['id'] as int;
     }
-    
+
     // MIDI Key: 12 * (octave + 1) + noteIndex
     final targetMidiKeyTemp = 12 * (octave + 1) + noteIndex;
 
@@ -102,27 +105,33 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
       selectedNote = null;
       isCorrect = null;
     });
-    
+
     _playTargetNote();
   }
 
   Future<void> _playTargetNote() async {
     if (isLoadingSoundFont) return;
+    final requestId = ++_playRequestId;
     setState(() => isPlaying = true);
-    
+
     try {
+      // Stop any currently playing note before starting a new one.
+      await _audioPlayer.stop();
       final wavBytes = SoundFontService.instance.generateWavBytes(
         targetMidiKey,
         instrument: selectedInstrument,
         duration: 1.5,
       );
+      if (!mounted || requestId != _playRequestId) return;
       await _audioPlayer.play(BytesSource(wavBytes));
+      await Future.delayed(const Duration(milliseconds: 1200));
     } catch (e) {
       debugPrint('Error playing note: $e');
     }
-    
-    await Future.delayed(const Duration(milliseconds: 1200));
-    if (mounted) setState(() => isPlaying = false);
+
+    if (mounted && requestId == _playRequestId) {
+      setState(() => isPlaying = false);
+    }
   }
 
   void _checkAnswer(String note) {
@@ -143,10 +152,13 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
   }
 
   Future<void> _playFeedbackSound(bool correct) async {
+    final requestId = _playRequestId;
     try {
+      await _audioPlayer.stop();
       final wav = correct
           ? SoundFontService.instance.generateCorrectChime(instrument: selectedInstrument)
           : SoundFontService.instance.generateIncorrectChime(instrument: selectedInstrument);
+      if (!mounted || requestId != _playRequestId) return;
       await _audioPlayer.play(BytesSource(wav));
     } catch (e) {
       debugPrint('Error playing feedback sound: $e');
