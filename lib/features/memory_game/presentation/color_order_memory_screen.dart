@@ -41,6 +41,7 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
   int initialColors = 5;
   double memorizeSeconds = 10.0;
   double recallSeconds = 10.0;
+  bool showColorNames = false;
 
   // Game state
   int score = 0;
@@ -362,6 +363,17 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
                   activeColor: primary,
                   onChanged: (v) => setState(() => recallSeconds = v.roundToDouble()),
                 ),
+                const SizedBox(height: 8),
+                SwitchListTile.adaptive(
+                  contentPadding: EdgeInsets.zero,
+                  activeColor: primary,
+                  title: Text(l10n.showColorNames,
+                      style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
+                  subtitle: Text(l10n.showColorNamesDesc,
+                      style: theme.textTheme.bodySmall?.copyWith(color: isLight ? Colors.black54 : Colors.white60)),
+                  value: showColorNames,
+                  onChanged: (v) => setState(() => showColorNames = v),
+                ),
               ],
             ),
           ),
@@ -443,7 +455,7 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
                       isLight: isLight,
                       color: c.color,
                       label: '${i + 1}',
-                      subLabel: _colorName(l10n, c),
+                      subLabel: showColorNames ? _colorName(l10n, c) : null,
                     );
                   }),
                 ),
@@ -516,10 +528,13 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
                     boxShadow: [BoxShadow(color: prompt.color.withOpacity(0.45), blurRadius: 24, offset: const Offset(0, 8))],
                   ),
                 ),
-                const SizedBox(height: 12),
-                Text(_colorName(l10n, prompt),
-                    style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: prompt.color)),
-                const SizedBox(height: 18),
+                if (showColorNames) ...[
+                  const SizedBox(height: 12),
+                  Text(_colorName(l10n, prompt),
+                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: prompt.color)),
+                  const SizedBox(height: 18),
+                ] else
+                  const SizedBox(height: 18),
                 Text(l10n.pickItsNumber, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 12),
                 Wrap(
@@ -570,8 +585,12 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
                 const SizedBox(height: 8),
                 Text(
                   ok
-                      ? l10n.colorOrderCorrect(_colorName(l10n, prompt), correctPos)
-                      : l10n.colorOrderWrong(_colorName(l10n, prompt), correctPos),
+                      ? (showColorNames
+                          ? l10n.colorOrderCorrect(_colorName(l10n, prompt), correctPos)
+                          : l10n.colorOrderCorrectPosition(correctPos))
+                      : (showColorNames
+                          ? l10n.colorOrderWrong(_colorName(l10n, prompt), correctPos)
+                          : l10n.colorOrderWrongPosition(correctPos)),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium,
                 ),
@@ -589,7 +608,7 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
                         isLight: isLight,
                         color: c.color,
                         label: '${i + 1}',
-                        subLabel: _colorName(l10n, c),
+                        subLabel: showColorNames ? _colorName(l10n, c) : null,
                         compact: true,
                         highlight: isTarget,
                       ),
@@ -680,7 +699,7 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
     required bool isLight,
     required Color color,
     required String label,
-    required String subLabel,
+    String? subLabel,
     bool compact = false,
     bool highlight = false,
   }) {
@@ -710,11 +729,13 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
             ),
           ),
         ),
-        const SizedBox(height: 6),
-        Text(
-          subLabel,
-          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: isLight ? Colors.black54 : Colors.white70),
-        ),
+        if (subLabel != null) ...[
+          const SizedBox(height: 6),
+          Text(
+            subLabel,
+            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: isLight ? Colors.black54 : Colors.white70),
+          ),
+        ],
       ],
     );
   }

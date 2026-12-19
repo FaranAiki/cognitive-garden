@@ -880,5 +880,23 @@
   },
   "purple": "Purple",
   "orange": "Orange",
-  "teal": "Teal"
+  "teal": "Teal",
+  "showColorNames": "Show color names",
+  "showColorNamesDesc": "Display text labels under colors (off by default).",
+  "colorOrderCorrectPosition": "Correct position: #{position}.",
+  "@colorOrderCorrectPosition": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "colorOrderWrongPosition": "Correct position was #{position}.",
+  "@colorOrderWrongPosition": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  }
 }

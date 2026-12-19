@@ -880,5 +880,23 @@
   },
   "purple": "Ungu",
   "orange": "Oranye",
-  "teal": "Teal"
+  "teal": "Teal",
+  "showColorNames": "Tampilkan nama warna",
+  "showColorNamesDesc": "Tampilkan label teks di bawah warna (mati secara default).",
+  "colorOrderCorrectPosition": "Posisi yang benar: #{position}.",
+  "@colorOrderCorrectPosition": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "colorOrderWrongPosition": "Posisi yang benar adalah #{position}.",
+  "@colorOrderWrongPosition": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  }
 }
