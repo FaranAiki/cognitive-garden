@@ -740,5 +740,61 @@
         "type": "int"
       }
     }
-  }
+  },
+  "discoMath": "Disco Math",
+  "discoMathDesc": "Track multi-color running totals in your head",
+  "discoMathHowTo": "How it works",
+  "discoMathHowToBody": "Operations flash one by one, each in a color. Keep a separate running total per color. Apply each operation to that color's total (left-to-right, no PEMDAS). At the end, enter all totals.",
+  "discoMathColors": "Colors: {count}",
+  "@discoMathColors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discoMathOps": "Operations: {count}",
+  "@discoMathOps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discoMathStep": "Step {current}/{total}",
+  "@discoMathStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "discoMathMemorize": "Memorize the starting values",
+  "discoMathKeepTrack": "Keep the running totals in your head...",
+  "discoMathEnterTotals": "Enter final totals",
+  "discoMathEnterTotalsHint": "Type the final number for each color",
+  "discoMathAllCorrect": "All correct! Bonus awarded.",
+  "discoMathResults": "Round results",
+  "discoMathTrackRed": "Red",
+  "discoMathTrackBlue": "Blue",
+  "discoMathTrackGreen": "Green",
+  "discoMathTrackYellow": "Yellow",
+  "discoMathTrackPurple": "Purple",
+  "discoMathTrackOrange": "Orange",
+  "discoMathSecondsPerOp": "Time per operation: {seconds}s",
+  "@discoMathSecondsPerOp": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "discoMathPattern": "Color pattern",
+  "discoMathPatternRandom": "Random",
+  "discoMathPatternAlternating": "Alternating",
+  "discoMathPatternRandomHint": "Each step picks a random color (balanced).",
+  "discoMathPatternAlternatingHint": "Cycles colors in order (e.g. red, blue, red, blue...)."
 }

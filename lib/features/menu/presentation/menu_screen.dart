@@ -39,6 +39,7 @@ import '../../numerical_game/presentation/flash_anzan_screen.dart';
 import '../../numerical_game/presentation/number_series_screen.dart';
 import '../../numerical_game/presentation/cryptarithm_screen.dart';
 import '../../numerical_game/presentation/arithmetic_chain_screen.dart';
+import '../../numerical_game/presentation/disco_math_screen.dart';
 import '../../brain_game/presentation/pattern_matrix_screen.dart';
 import '../../brain_game/presentation/anagram_screen.dart';
 import '../../spatial_game/presentation/mental_rotation_screen.dart';
@@ -117,6 +118,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
           {'id': 'pattern_matrix', 'name': l10n.patternMatrix, 'icon': Icons.apps, 'color': const Color(0xFF22D3EE)},
           {'id': 'anagram', 'name': l10n.anagram, 'icon': Icons.text_fields, 'color': const Color(0xFFFB7185)},
           {'id': 'mental_rotation', 'name': l10n.mentalRotation, 'icon': Icons.rotate_right, 'color': const Color(0xFF60A5FA)},
+          {'id': 'disco_math', 'name': l10n.discoMath, 'icon': Icons.music_note_outlined, 'color': const Color(0xFFE879F9)},
           {'id': 'arithmetic_chain', 'name': l10n.arithmeticChain, 'icon': Icons.link, 'color': const Color(0xFFF97316)},
           {'id': 'spatial_iq', 'name': l10n.spatialIq, 'icon': Icons.view_in_ar, 'color': const Color(0xFFF43F5E)},
           {'id': 'spatial_dice', 'name': l10n.diceGame, 'icon': Icons.casino_outlined, 'color': const Color(0xFFEC4899)},
@@ -679,6 +681,16 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                               onTap: () => Navigator.push(
                                 context,
                                 MaterialPageRoute(builder: (_) => const CryptarithmScreen()),
+                              ),
+                            ),
+                            _MenuButton(
+                              title: l10n.discoMath,
+                              subtitle: l10n.discoMathDesc,
+                              icon: Icons.music_note_outlined,
+                              gradient: const [Color(0xFFE879F9), Color(0xFF6366F1)],
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => const DiscoMathScreen()),
                               ),
                             ),
                             _MenuButton(

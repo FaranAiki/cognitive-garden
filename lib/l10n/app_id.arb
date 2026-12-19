@@ -740,5 +740,61 @@
         "type": "int"
       }
     }
-  }
+  },
+  "discoMath": "Disco Math",
+  "discoMathDesc": "Lacak total berjalan multi-warna di kepala",
+  "discoMathHowTo": "Cara main",
+  "discoMathHowToBody": "Operasi muncul satu per satu, masing-masing dengan warna. Simpan total terpisah untuk tiap warna. Terapkan tiap operasi ke total warna itu (kiri ke kanan, tanpa urutan operasi biasa). Di akhir, masukkan semua total.",
+  "discoMathColors": "Warna: {count}",
+  "@discoMathColors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discoMathOps": "Operasi: {count}",
+  "@discoMathOps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discoMathStep": "Langkah {current}/{total}",
+  "@discoMathStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "discoMathMemorize": "Hafalkan nilai awal",
+  "discoMathKeepTrack": "Simpan total berjalan di kepala...",
+  "discoMathEnterTotals": "Masukkan total akhir",
+  "discoMathEnterTotalsHint": "Ketik angka akhir untuk tiap warna",
+  "discoMathAllCorrect": "Semua benar! Bonus diberikan.",
+  "discoMathResults": "Hasil ronde",
+  "discoMathTrackRed": "Merah",
+  "discoMathTrackBlue": "Biru",
+  "discoMathTrackGreen": "Hijau",
+  "discoMathTrackYellow": "Kuning",
+  "discoMathTrackPurple": "Ungu",
+  "discoMathTrackOrange": "Oranye",
+  "discoMathSecondsPerOp": "Waktu per operasi: {seconds} dtk",
+  "@discoMathSecondsPerOp": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "discoMathPattern": "Pola warna",
+  "discoMathPatternRandom": "Acak",
+  "discoMathPatternAlternating": "Selang-seling",
+  "discoMathPatternRandomHint": "Tiap langkah memilih warna acak (seimbang).",
+  "discoMathPatternAlternatingHint": "Bergiliran sesuai urutan (mis. merah, biru, merah, biru...)."
 }
