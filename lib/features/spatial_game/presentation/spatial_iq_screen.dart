@@ -185,7 +185,7 @@ class _SpatialIqScreenState extends State<SpatialIqScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("${l10n.spatialIq} (Score: $score)"),
+        title: Text(l10n.levelScore(l10n.spatialIq, score)),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings),
@@ -341,7 +341,7 @@ class _SpatialIqScreenState extends State<SpatialIqScreen> {
                 children: [
                   Text(l10n.gameSettings, style: theme.textTheme.titleLarge),
                   const SizedBox(height: 20),
-                  Text('${l10n.gridSize}: $gridSize x $gridSize x $gridSize', style: theme.textTheme.bodyLarge),
+                  Text('${l10n.gridSize}: ${gridSize}x${gridSize}x$gridSize', style: theme.textTheme.bodyLarge),
                   Slider(
                     value: gridSize.toDouble(),
                     min: 3,

@@ -928,5 +928,109 @@
         "type": "String"
       }
     }
+  },
+  "roundN": "Ronde {n}",
+  "@roundN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "levelN": "Level {n}",
+  "@levelN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "loadingSoundFont": "Memuat suara...",
+  "randomizeInstrument": "Acak Instrumen",
+  "randomizeInstrumentDesc": "Ganti instrumen tiap ronde",
+  "randomizeOctave": "Acak Oktaf",
+  "randomizeOctaveDesc": "Uji nada di beberapa oktaf",
+  "fixedOctave": "Oktaf Tetap",
+  "noteC": "C{octave}",
+  "@noteC": {
+    "placeholders": {
+      "octave": {
+        "type": "int"
+      }
+    }
+  },
+  "targetLabel": "Target",
+  "levelScore": "{game} (Skor: {score})",
+  "@levelScore": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "nextLevel": "Level Berikutnya",
+  "nextPuzzle": "Soal Berikutnya",
+  "continueLabel": "Lanjut",
+  "resetShuffling": "Acak Ulang",
+  "readyRecallNow": "Siap! Ingat Sekarang",
+  "game24Settings": "Pengaturan Game 24",
+  "targetValue": "Nilai Target: {value}",
+  "@targetValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "cardsCount": "Jumlah Kartu: {count}",
+  "@cardsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeAttack60": "Serangan Waktu (60 dtk)",
+  "operatorRushSettings": "Pengaturan Operator Rush",
+  "numberOfOperations": "Jumlah Operasi: {count}",
+  "@numberOfOperations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "enableRightClick": "Aktifkan Klik Kanan",
+  "enableRightClickDesc": "Beberapa kotak butuh klik kanan (oranye)",
+  "enableMultiClick": "Aktifkan Multi-Klik",
+  "enableMultiClickDesc": "Beberapa kotak butuh 2-3 klik",
+  "gridSizeN": "Ukuran Grid: {n}x{n}",
+  "@gridSizeN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gridSizeNxM": "Ukuran Grid: {w}x{h}",
+  "@gridSizeNxM": {
+    "placeholders": {
+      "w": {
+        "type": "int"
+      },
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "@startingNumbers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

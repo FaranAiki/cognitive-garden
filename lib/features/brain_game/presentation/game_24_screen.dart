@@ -206,10 +206,11 @@ class _Game24ScreenState extends State<Game24Screen> {
       builder: (context) {
         return StatefulBuilder(
           builder: (context, setDialogState) {
+            final l10n = AppLocalizations.of(context)!;
             final theme = Theme.of(context);
             return AlertDialog(
               backgroundColor: theme.scaffoldBackgroundColor,
-              title: Text("Game 24 Settings", style: TextStyle(color: theme.colorScheme.primary)),
+              title: Text(l10n.game24Settings, style: TextStyle(color: theme.colorScheme.primary)),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
                 side: BorderSide(color: theme.colorScheme.primary.withOpacity(0.5)),
@@ -219,7 +220,7 @@ class _Game24ScreenState extends State<Game24Screen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     // Target value slider
-                    Text("Target Value: $targetValue", style: theme.textTheme.bodyMedium),
+                    Text(l10n.targetValue(targetValue), style: theme.textTheme.bodyMedium),
                     Slider(
                       value: targetValue.toDouble(),
                       min: 10,
@@ -233,7 +234,7 @@ class _Game24ScreenState extends State<Game24Screen> {
                     const SizedBox(height: 12),
                     
                     // Cards count slider
-                    Text("Cards Count: $cardsCount", style: theme.textTheme.bodyMedium),
+                    Text(l10n.cardsCount(cardsCount), style: theme.textTheme.bodyMedium),
                     Slider(
                       value: cardsCount.toDouble(),
                       min: 3,
@@ -248,7 +249,7 @@ class _Game24ScreenState extends State<Game24Screen> {
                     
                     // Time attack mode toggle
                     SwitchListTile(
-                      title: Text("Time Attack (60s)", style: theme.textTheme.bodyMedium),
+                      title: Text(l10n.timeAttack60, style: theme.textTheme.bodyMedium),
                       value: isTimeAttack,
                       activeColor: theme.colorScheme.primary,
                       onChanged: (v) {
@@ -264,7 +265,7 @@ class _Game24ScreenState extends State<Game24Screen> {
                     Navigator.pop(context);
                     _startNewGame();
                   },
-                  child: Text("Ok", style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.bold)),
+                  child: Text(l10n.ok, style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.bold)),
                 ),
               ],
             );
@@ -302,7 +303,7 @@ class _Game24ScreenState extends State<Game24Screen> {
                   ElevatedButton.icon(
                     onPressed: _startNewGame,
                     icon: const Icon(Icons.refresh),
-                    label: const Text("Try Again"),
+                    label: Text(l10n.tryAgain),
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size(200, 60),
                       shape: const StadiumBorder(),
@@ -323,7 +324,7 @@ class _Game24ScreenState extends State<Game24Screen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Game 24"),
+        title: Text(l10n.game24),
         actions: [
           IconButton(
             icon: Icon(Icons.settings, color: primaryColor),
@@ -509,7 +510,7 @@ class _Game24ScreenState extends State<Game24Screen> {
                     child: ElevatedButton.icon(
                       onPressed: _generateNewPuzzle,
                       icon: const Icon(Icons.arrow_forward),
-                      label: const Text("Next Puzzle", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      label: Text(l10n.nextPuzzle, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: primaryColor,
                         foregroundColor: Colors.white,

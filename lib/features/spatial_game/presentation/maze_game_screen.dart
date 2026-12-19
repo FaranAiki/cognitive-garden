@@ -528,7 +528,7 @@ class _MazeGameScreenState extends State<MazeGameScreen> with SingleTickerProvid
                 children: [
                   Text(l10n.gameSettings, style: theme.textTheme.titleLarge),
                   const SizedBox(height: 24),
-                  Text('${l10n.gridSize}: $gridSize x $gridSize', style: theme.textTheme.bodyLarge),
+                  Text(l10n.gridSizeN(gridSize), style: theme.textTheme.bodyLarge),
                   const SizedBox(height: 8),
                   Slider(
                     value: gridSize.toDouble(),

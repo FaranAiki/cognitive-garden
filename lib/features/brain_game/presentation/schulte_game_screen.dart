@@ -348,7 +348,7 @@ class _SchulteGameScreenState extends State<SchulteGameScreen> {
                                     minimumSize: const Size(200, 60),
                                     shape: const StadiumBorder(),
                                   ),
-                                  child: const Text("Start Game", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                                  child: Text(l10n.startGame, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
                                 ),
                               ],
                             ),
@@ -398,7 +398,7 @@ class _SchulteGameScreenState extends State<SchulteGameScreen> {
                 const SizedBox(height: 24),
                 
                 // Grid Size selector
-                Text("${l10n.gridSize}: ${gridSize}x$gridSize", style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)),
+                Text(l10n.gridSizeN(gridSize), style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)),
                 Slider(
                   value: gridSize.toDouble(),
                   min: 3,

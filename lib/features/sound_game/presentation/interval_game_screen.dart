@@ -271,9 +271,9 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
                   const SizedBox(height: 100),
                   const CircularProgressIndicator(color: neonBlue),
                   const SizedBox(height: 24),
-                  const Text(
-                    "Loading SoundFont Synth...",
-                    style: TextStyle(color: Colors.white70, fontSize: 16),
+                  Text(
+                    l10n.loadingSoundFont,
+                    style: const TextStyle(color: Colors.white70, fontSize: 16),
                   ),
                 ] else ...[
                   // Score panel

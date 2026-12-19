@@ -201,9 +201,9 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                   const SizedBox(height: 100),
                   const CircularProgressIndicator(color: neonBlue),
                   const SizedBox(height: 24),
-                  const Text(
-                    "Loading SoundFont Synth...",
-                    style: TextStyle(color: Colors.white70, fontSize: 16),
+                  Text(
+                    l10n.loadingSoundFont,
+                    style: const TextStyle(color: Colors.white70, fontSize: 16),
                   ),
                 ] else ...[
                   // Score Panel
@@ -277,8 +277,8 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                         const SizedBox(height: 12),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: const Text("Randomize Instrument", style: TextStyle(color: Colors.white, fontSize: 14)),
-                          subtitle: const Text("Change instrument dynamically each round", style: TextStyle(color: Colors.white60, fontSize: 12)),
+                          title: Text(l10n.randomizeInstrument, style: const TextStyle(color: Colors.white, fontSize: 14)),
+                          subtitle: Text(l10n.randomizeInstrumentDesc, style: const TextStyle(color: Colors.white60, fontSize: 12)),
                           activeColor: neonBlue,
                           value: randomizeInstrument,
                           onChanged: (val) {
@@ -289,8 +289,8 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                         ),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: const Text("Randomize Octave", style: TextStyle(color: Colors.white, fontSize: 14)),
-                          subtitle: const Text("Test pitch hearing across multiple octaves", style: TextStyle(color: Colors.white60, fontSize: 12)),
+                          title: Text(l10n.randomizeOctave, style: const TextStyle(color: Colors.white, fontSize: 14)),
+                          subtitle: Text(l10n.randomizeOctaveDesc, style: const TextStyle(color: Colors.white60, fontSize: 12)),
                           activeColor: neonBlue,
                           value: randomizeOctave,
                           onChanged: (val) {
@@ -304,14 +304,14 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Text("Fixed Octave", style: TextStyle(color: Colors.white, fontSize: 14)),
+                              Text(l10n.fixedOctave, style: const TextStyle(color: Colors.white, fontSize: 14)),
                               Row(
                                 children: [3, 4, 5].map((oct) {
                                   final isSelected = selectedOctave == oct;
                                   return Padding(
                                     padding: const EdgeInsets.only(left: 8.0),
                                     child: ChoiceChip(
-                                      label: Text("C$oct"),
+                                      label: Text(l10n.noteC(oct)),
                                       selected: isSelected,
                                       selectedColor: neonBlue,
                                       backgroundColor: Colors.white.withOpacity(0.05),

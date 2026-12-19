@@ -928,5 +928,109 @@
         "type": "String"
       }
     }
+  },
+  "roundN": "Round {n}",
+  "@roundN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "levelN": "Level {n}",
+  "@levelN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "loadingSoundFont": "Loading sound...",
+  "randomizeInstrument": "Randomize Instrument",
+  "randomizeInstrumentDesc": "Change instrument each round",
+  "randomizeOctave": "Randomize Octave",
+  "randomizeOctaveDesc": "Test pitch across multiple octaves",
+  "fixedOctave": "Fixed Octave",
+  "noteC": "C{octave}",
+  "@noteC": {
+    "placeholders": {
+      "octave": {
+        "type": "int"
+      }
+    }
+  },
+  "targetLabel": "Target",
+  "levelScore": "{game} (Score: {score})",
+  "@levelScore": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "nextLevel": "Next Level",
+  "nextPuzzle": "Next Puzzle",
+  "continueLabel": "Continue",
+  "resetShuffling": "Reset Shuffling",
+  "readyRecallNow": "Ready! Recall Now",
+  "game24Settings": "Game 24 Settings",
+  "targetValue": "Target Value: {value}",
+  "@targetValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "cardsCount": "Cards Count: {count}",
+  "@cardsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeAttack60": "Time Attack (60s)",
+  "operatorRushSettings": "Operator Rush Settings",
+  "numberOfOperations": "Number of Operations: {count}",
+  "@numberOfOperations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "enableRightClick": "Enable Right Click",
+  "enableRightClickDesc": "Some tiles will require a right click (orange)",
+  "enableMultiClick": "Enable Multi-Click",
+  "enableMultiClickDesc": "Some tiles will require 2-3 clicks",
+  "gridSizeN": "Grid Size: {n}x{n}",
+  "@gridSizeN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gridSizeNxM": "Grid Size: {w}x{h}",
+  "@gridSizeNxM": {
+    "placeholders": {
+      "w": {
+        "type": "int"
+      },
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "@startingNumbers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

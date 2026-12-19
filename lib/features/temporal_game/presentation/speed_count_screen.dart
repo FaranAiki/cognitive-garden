@@ -263,7 +263,7 @@ class _SpeedCountScreenState extends State<SpeedCountScreen> with SingleTickerPr
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                         decoration: BoxDecoration(color: primary.withOpacity(0.15), borderRadius: BorderRadius.circular(12)),
-                        child: Text('Level $level', style: theme.textTheme.bodySmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
+                        child: Text(l10n.levelN(level), style: theme.textTheme.bodySmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
                       ),
                     ],
                   ),

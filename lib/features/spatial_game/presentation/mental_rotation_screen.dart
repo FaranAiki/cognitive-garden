@@ -177,7 +177,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
           Text(l10n.mentalRotationPrompt, textAlign: TextAlign.center, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: isLight ? Colors.black87 : Colors.white)),
           const SizedBox(height: 14),
           _glass(isLight: isLight, primary: primary, child: Column(children: [
-            Text('Target', style: TextStyle(color: primary, fontWeight: FontWeight.bold)),
+            Text(l10n.targetLabel, style: TextStyle(color: primary, fontWeight: FontWeight.bold)),
             const SizedBox(height: 10),
             Center(child: _shapeWidget(target, 28, primary)),
           ])),

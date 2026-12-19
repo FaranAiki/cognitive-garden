@@ -568,7 +568,7 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
           Text(l10n.getReady,
               style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w900, color: primary)),
           const SizedBox(height: 12),
-          Text('Round $round',
+          Text(l10n.roundN(round),
               style: theme.textTheme.bodyMedium?.copyWith(color: isLight ? Colors.black54 : Colors.white60)),
           const SizedBox(height: 28),
           _buildStartValuesRow(l10n, isLight, primary, theme, compact: false),
@@ -658,7 +658,7 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 decoration: BoxDecoration(color: primary.withOpacity(0.15), borderRadius: BorderRadius.circular(12)),
-                child: Text('Round $round',
+                child: Text(l10n.roundN(round),
                     style: theme.textTheme.bodySmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
               ),
             ],
@@ -780,7 +780,7 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 decoration: BoxDecoration(color: primary.withOpacity(0.15), borderRadius: BorderRadius.circular(12)),
-                child: Text('Round $round',
+                child: Text(l10n.roundN(round),
                     style: theme.textTheme.bodySmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
               ),
             ],
@@ -1011,7 +1011,7 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
       case 5:
         return l10n.discoMathTrackOrange;
       default:
-        return 'Track ${index + 1}';
+        return '#${index + 1}';
     }
   }
 }

@@ -506,7 +506,7 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
                                 minimumSize: const Size(200, 50),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                               ),
-                              child: Text(isAnswerCorrect ? "Next Level →" : "Continue", style: const TextStyle(fontWeight: FontWeight.bold)),
+                              child: Text(isAnswerCorrect ? l10n.nextLevel : l10n.continueLabel, style: const TextStyle(fontWeight: FontWeight.bold)),
                             ),
                           ],
                         ],
@@ -547,6 +547,7 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
   }
 
   Widget _buildNumpad() {
+    final l10n = AppLocalizations.of(context)!;
     List<List<String>> keys = [
       ["1", "2", "3"],
       ["4", "5", "6"],
@@ -601,7 +602,7 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
-            child: const Text("Submit", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            child: Text(l10n.submit, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
           ),
         ),
       ],

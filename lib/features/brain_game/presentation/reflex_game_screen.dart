@@ -190,8 +190,8 @@ class _ReflexGameScreenState extends State<ReflexGameScreen> with TickerProvider
                 
                 if (isDesktop)
                   SwitchListTile(
-                    title: const Text("Enable Right Click"),
-                    subtitle: const Text("Some tiles will require a right click (orange)"),
+                    title: Text(l10n.enableRightClick),
+                    subtitle: Text(l10n.enableRightClickDesc),
                     activeColor: primaryColor,
                     value: enableRightClick,
                     onChanged: (val) {
@@ -200,8 +200,8 @@ class _ReflexGameScreenState extends State<ReflexGameScreen> with TickerProvider
                     },
                   ),
                 SwitchListTile(
-                  title: const Text("Enable Multi-Click"),
-                  subtitle: const Text("Some tiles will require 2-3 clicks"),
+                  title: Text(l10n.enableMultiClick),
+                  subtitle: Text(l10n.enableMultiClickDesc),
                   activeColor: primaryColor,
                   value: enableMultiClick,
                   onChanged: (val) {

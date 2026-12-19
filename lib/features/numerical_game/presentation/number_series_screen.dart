@@ -196,7 +196,7 @@ class _NumberSeriesScreenState extends State<NumberSeriesScreen> {
       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
         Row(children: List.generate(3, (i) => Icon(i < lives ? Icons.favorite : Icons.favorite_border, color: Colors.redAccent, size: 22))),
         Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4), decoration: BoxDecoration(color: primary.withOpacity(0.15), borderRadius: BorderRadius.circular(12)),
-          child: Text('Level $level', style: theme.textTheme.bodySmall?.copyWith(color: primary, fontWeight: FontWeight.bold))),
+          child: Text(l10n.levelN(level), style: theme.textTheme.bodySmall?.copyWith(color: primary, fontWeight: FontWeight.bold))),
       ]),
       const SizedBox(height: 20),
       _glass(isLight: isLight, primary: primary, padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 16), child: Column(children: [

@@ -260,7 +260,7 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
                       _generateOptionsForSlot();
                     }
                   },
-                  child: const Text("OK", style: TextStyle(color: Color(0xFF38BDF8), fontWeight: FontWeight.bold)),
+                  child: Text(l10n.ok, style: const TextStyle(color: Color(0xFF38BDF8), fontWeight: FontWeight.bold)),
                 ),
               ],
             );
@@ -463,7 +463,7 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
                           ),
                         ),
                         icon: const Icon(Icons.check),
-                        label: const Text("Ready! Recall Now"),
+                        label: Text(l10n.readyRecallNow),
                       ),
                     ],
 
@@ -532,7 +532,7 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
                                   borderRadius: BorderRadius.circular(16),
                                 ),
                               ),
-                              child: const Text("Next Level"),
+                              child: Text(l10n.nextLevel),
                             ),
                           ],
                         ),

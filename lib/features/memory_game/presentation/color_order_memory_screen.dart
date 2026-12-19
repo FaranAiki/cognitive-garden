@@ -676,6 +676,7 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
   }
 
   Widget _topBar(ThemeData theme, Color primary) {
+    final l10n = AppLocalizations.of(context)!;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -688,7 +689,7 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: BoxDecoration(color: primary.withOpacity(0.15), borderRadius: BorderRadius.circular(12)),
-          child: Text('Round $round',
+          child: Text(l10n.roundN(round),
               style: theme.textTheme.bodySmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
         ),
       ],

@@ -232,10 +232,11 @@ class _OperatorGameScreenState extends State<OperatorGameScreen> with SingleTick
       builder: (context) {
         return StatefulBuilder(
           builder: (context, setDialogState) {
+            final l10n = AppLocalizations.of(context)!;
             final theme = Theme.of(context);
             return AlertDialog(
               backgroundColor: theme.scaffoldBackgroundColor,
-              title: Text("Operator Rush Settings", style: TextStyle(color: theme.colorScheme.primary)),
+              title: Text(l10n.operatorRushSettings, style: TextStyle(color: theme.colorScheme.primary)),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
                 side: BorderSide(color: theme.colorScheme.primary.withOpacity(0.5)),
@@ -243,7 +244,7 @@ class _OperatorGameScreenState extends State<OperatorGameScreen> with SingleTick
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text("Number of Operations: $numOperations", style: theme.textTheme.bodyMedium),
+                  Text(l10n.numberOfOperations(numOperations), style: theme.textTheme.bodyMedium),
                   const SizedBox(height: 12),
                   Slider(
                     value: numOperations.toDouble(),
@@ -263,7 +264,7 @@ class _OperatorGameScreenState extends State<OperatorGameScreen> with SingleTick
                     Navigator.pop(context);
                     _startNewGame();
                   },
-                  child: Text("Ok", style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.bold)),
+                  child: Text(l10n.ok, style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.bold)),
                 ),
               ],
             );

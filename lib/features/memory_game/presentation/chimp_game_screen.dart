@@ -170,7 +170,7 @@ class _ChimpGameScreenState extends State<ChimpGameScreen> with TickerProviderSt
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     // Grid Size Selector
-                    Text('${l10n.gridSize}: ${gridSize}x${gridSize}', style: Theme.of(context).textTheme.bodyMedium),
+                    Text(l10n.gridSizeN(gridSize), style: Theme.of(context).textTheme.bodyMedium),
                     Slider(
                       value: gridSize.toDouble(),
                       min: 4,
@@ -189,7 +189,7 @@ class _ChimpGameScreenState extends State<ChimpGameScreen> with TickerProviderSt
                     const SizedBox(height: 16),
                     
                     // Starting Numbers Selector
-                    Text('${l10n.startingNumbers}: $totalNumbers', style: Theme.of(context).textTheme.bodyMedium),
+                    Text(l10n.startingNumbers(totalNumbers), style: Theme.of(context).textTheme.bodyMedium),
                     Slider(
                       value: totalNumbers.toDouble(),
                       min: 3,
