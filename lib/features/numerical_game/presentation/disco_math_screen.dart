@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
@@ -41,7 +42,7 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
   _Phase phase = _Phase.setup;
   int trackCount = 2;
   int opCount = 20;
-  double secondsPerOp = 0.9;
+  double secondsPerOp = 2.0;
   String patternMode = 'random'; // 'random' | 'alternating'
 
   int score = 0;
@@ -314,15 +315,7 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
     _startCountdown();
   }
 
-  BoxDecoration _bg(bool isLight) => BoxDecoration(
-        gradient: RadialGradient(
-          center: const Alignment(0, -0.4),
-          radius: 1.4,
-          colors: isLight
-              ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)]
-              : [const Color(0xFF0F172A), const Color(0xFF030712)],
-        ),
-      );
+  BoxDecoration _bg(bool isLight) => GameScaffold.background(isLight);
 
   Widget _glass({
     required bool isLight,
@@ -330,19 +323,7 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
     required Widget child,
     EdgeInsets? padding,
   }) {
-    return Container(
-      width: double.infinity,
-      padding: padding ?? const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: isLight ? Colors.white.withOpacity(0.9) : const Color(0xFF1E293B).withOpacity(0.6),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: primary.withOpacity(0.25), width: 1.5),
-        boxShadow: [
-          BoxShadow(color: primary.withOpacity(0.08), blurRadius: 16, offset: const Offset(0, 6)),
-        ],
-      ),
-      child: child,
-    );
+    return GameScaffold.glass(isLight: isLight, primary: primary, padding: padding, child: child);
   }
 
   @override
