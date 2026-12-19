@@ -898,5 +898,27 @@
         "type": "int"
       }
     }
-  }
+  },
+  "anagramLanguage": "Bahasa",
+  "anagramEnglish": "Inggris",
+  "anagramIndonesian": "Indonesia",
+  "anagramMinLength": "Huruf min: {count}",
+  "@anagramMinLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "anagramMaxLength": "Huruf maks: {count}",
+  "@anagramMaxLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "anagramTypeAnswer": "Ketik katanya...",
+  "anagramSubmit": "Kirim",
+  "anagramNoWords": "Tidak ada kata untuk pengaturan ini."
 }

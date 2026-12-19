@@ -898,5 +898,27 @@
         "type": "int"
       }
     }
-  }
+  },
+  "anagramLanguage": "Language",
+  "anagramEnglish": "English",
+  "anagramIndonesian": "Indonesian",
+  "anagramMinLength": "Min letters: {count}",
+  "@anagramMinLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "anagramMaxLength": "Max letters: {count}",
+  "@anagramMaxLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "anagramTypeAnswer": "Type the word...",
+  "anagramSubmit": "Submit",
+  "anagramNoWords": "No words found for this setting."
 }

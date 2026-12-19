@@ -66,7 +66,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
       transitionDuration: const Duration(milliseconds: 260),
       pageBuilder: (context, anim1, anim2) {
         final scores = HighScoreService.instance.getAllScores();
-        final trackedGames = kGameRegistry.where((g) => g.scoreId != null).toList();
+        final trackedGames = kGameRegistry.where((g) => g.scoreId != null).toList(growable: false);
 
         return Center(
           child: Material(

@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:dart_melty_soundfont/dart_melty_soundfont.dart';
@@ -9,6 +8,8 @@ import 'package:flutter/services.dart' show rootBundle;
 class SoundFontService {
   SoundFontService._();
   static final SoundFontService instance = SoundFontService._();
+
+  static const int _noteSampleRate = 22050;
 
   Synthesizer? _synthesizer;
   bool _isLoaded = false;
@@ -73,10 +74,10 @@ class SoundFontService {
       _synthesizer = Synthesizer.loadByteData(
         data,
         SynthesizerSettings(
-          sampleRate: 44100,
+          sampleRate: 22050,
           blockSize: 64,
-          maximumPolyphony: 64,
-          enableReverbAndChorus: true,
+          maximumPolyphony: 16,
+          enableReverbAndChorus: false,
         ),
       );
       _isLoaded = true;
@@ -101,7 +102,7 @@ class SoundFontService {
     synth.selectPreset(channel: 0, preset: instrument);
     synth.noteOn(channel: 0, key: midiKey, velocity: 100);
 
-    const sampleRate = 44100;
+    const sampleRate = _noteSampleRate;
     final numSamples = (sampleRate * duration).toInt();
     final buf16 = ArrayInt16.zeros(numShorts: numSamples);
 
