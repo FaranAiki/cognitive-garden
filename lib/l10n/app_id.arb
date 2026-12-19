@@ -796,5 +796,89 @@
   "discoMathPatternRandom": "Acak",
   "discoMathPatternAlternating": "Selang-seling",
   "discoMathPatternRandomHint": "Tiap langkah memilih warna acak (seimbang).",
-  "discoMathPatternAlternatingHint": "Bergiliran sesuai urutan (mis. merah, biru, merah, biru...)."
+  "discoMathPatternAlternatingHint": "Bergiliran sesuai urutan (mis. merah, biru, merah, biru...).",
+  "colorOrderMemory": "Urutan Warna",
+  "colorOrderMemoryDesc": "Hafalkan urutan warna, lalu tebak posisi tiap warna.",
+  "colorOrderMemoryHowToTitle": "Cara main",
+  "colorOrderMemoryHowTo": "Hafalkan urutan warna (1..N) selama timer. Kamu bisa langsung skip ke fase recall. Di recall, game menampilkan satu warna dan kamu pilih nomornya. Makin maju, jumlah warna bertambah.",
+  "initialColorsCount": "Jumlah warna awal: {count}",
+  "@initialColorsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memorizeTimeSeconds": "Waktu hafal: {seconds} dtk",
+  "@memorizeTimeSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "recallTimeSeconds": "Waktu jawab: {seconds} dtk",
+  "@recallTimeSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "memorizeTheOrder": "Hafalkan urutannya",
+  "memorizeTimeLeft": "Sisa waktu: {seconds} dtk",
+  "@memorizeTimeLeft": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "skipToRecall": "Lewati ke recall",
+  "whatWasThePosition": "Warna ini nomor berapa?",
+  "recallProgress": "Pertanyaan {current}/{total}",
+  "@recallProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recallTimeLeft": "Sisa waktu jawab: {seconds} dtk",
+  "@recallTimeLeft": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "pickItsNumber": "Pilih nomornya",
+  "colorOrderCorrect": "{color} adalah nomor #{position}.",
+  "@colorOrderCorrect": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      },
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "colorOrderWrong": "{color} adalah nomor #{position}.",
+  "@colorOrderWrong": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      },
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "purple": "Ungu",
+  "orange": "Oranye",
+  "teal": "Teal"
 }

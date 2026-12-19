@@ -38,7 +38,6 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
   String displayItem = "";
   int flashIndex = 0;
   int countdownVal = 3;
-  Timer? flashTimer;
   
   // Input states
   final TextEditingController _inputController = TextEditingController();
@@ -63,117 +62,138 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
   void _generateLevelSequence() {
     final random = Random();
     sequence.clear();
-    
-    // Sequence length starts at 3 and increases with level: 3, 5, 7, 9...
-    // Let's make it sequence length = 3 + (currentLevel - 1)
-    int length = 3 + (currentLevel - 1);
-    
-    // Scale digits with level: start with maxDigits and add 1 digit every 2 levels
+
+    // Sequence length starts at 3 and increases with level.
+    final length = 3 + (currentLevel - 1);
+
+    // Scale digits with level: start with maxDigits and add 1 digit every 2 levels.
     int levelDigits = maxDigits + (currentLevel - 1) ~/ 2;
     if (levelDigits > 5) levelDigits = 5; // Cap at 5 digits
-    
-    int minVal = pow(10, levelDigits - 1).toInt();
-    int maxVal = pow(10, levelDigits).toInt() - 1;
-    
-    // Generate first number
+    if (levelDigits < 1) levelDigits = 1;
+
+    final int minVal = max(1, pow(10, levelDigits - 1).toInt());
+    final int maxVal = pow(10, levelDigits).toInt() - 1;
+
+    // Generate first number.
     int runningSum = random.nextInt(maxVal - minVal + 1) + minVal;
     sequence.add(runningSum.toString());
-    
+
     for (int i = 1; i < length; i++) {
-      // Add operator
-      String op = random.nextBool() ? "+" : "-";
-      sequence.add(op);
-      
-      // Add number
-      int nextNum = random.nextInt(maxVal - minVal + 1) + minVal;
-      // Make sure sum doesn't go below 0 to keep it clean, or allow negative
+      final bool canSubtract = runningSum > minVal; // keep result >= 0 and within range
+      String op = (canSubtract && random.nextBool()) ? "-" : "+";
+
+      int nextNum;
       if (op == "-") {
-        while (runningSum - nextNum < 0) {
-          nextNum = random.nextInt(maxVal - minVal + 1) + minVal;
+        final int maxSubtract = min(maxVal, runningSum);
+        final int minSubtract = min(minVal, maxSubtract);
+        if (maxSubtract < minSubtract || maxSubtract < 1) {
+          // Fallback to addition if subtraction is not safely possible.
+          op = "+";
+          nextNum = minVal + random.nextInt(maxVal - minVal + 1);
+          runningSum += nextNum;
+        } else {
+          nextNum = minSubtract + random.nextInt(maxSubtract - minSubtract + 1);
+          runningSum -= nextNum;
         }
-        runningSum -= nextNum;
       } else {
+        nextNum = minVal + random.nextInt(maxVal - minVal + 1);
         runningSum += nextNum;
       }
+
+      sequence.add(op);
       sequence.add(nextNum.toString());
     }
-    
+
     correctResult = runningSum;
   }
 
+  Timer? _countdownTimer;
+  Timer? _flashDelayTimer;
+  int _playToken = 0;
+
+  void _cancelTimers() {
+    _countdownTimer?.cancel();
+    _countdownTimer = null;
+    _flashDelayTimer?.cancel();
+    _flashDelayTimer = null;
+  }
+
   void _startLevel() {
+    _cancelTimers();
+    _playToken++;
     _generateLevelSequence();
     _inputController.clear();
     feedbackMessage = null;
     isAnswerCorrect = false;
-    
+
     setState(() {
       gameState = SpeedMathState.countdown;
       countdownVal = 3;
     });
-    
+
     // Start countdown
-    Timer.periodic(const Duration(seconds: 1), (timer) {
+    _countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!mounted) {
         timer.cancel();
         return;
       }
+      if (countdownVal <= 1) {
+        timer.cancel();
+        _countdownTimer = null;
+        _startFlashing();
+        return;
+      }
       setState(() {
-        if (countdownVal > 1) {
-          countdownVal--;
-        } else {
-          timer.cancel();
-          _startFlashing();
-        }
+        countdownVal--;
       });
     });
   }
 
   void _startFlashing() {
+    final token = _playToken;
     setState(() {
       gameState = SpeedMathState.flashing;
       flashIndex = 0;
       displayItem = "";
     });
-    
-    _flashNext();
+
+    _flashNext(token);
   }
 
-  void _flashNext() async {
-    if (!mounted) return;
+  void _flashNext(int token) {
+    if (!mounted || token != _playToken || gameState != SpeedMathState.flashing) return;
+
     if (flashIndex >= sequence.length) {
       // Done flashing, go to input state
       setState(() {
         gameState = SpeedMathState.input;
         displayItem = "?";
       });
-      Future.delayed(const Duration(milliseconds: 100), () {
-        if (mounted) {
+      _flashDelayTimer = Timer(const Duration(milliseconds: 100), () {
+        if (mounted && token == _playToken) {
           _inputFocusNode.requestFocus();
         }
       });
       return;
     }
-    
+
     // 1. Show the item
     setState(() {
       displayItem = sequence[flashIndex];
     });
-    
-    // Wait for the duration
-    await Future.delayed(Duration(milliseconds: _getSpeedMs()));
-    if (!mounted) return;
-    
-    // 2. Clear item for blank buffer (100ms) to make transition distinct
-    setState(() {
-      displayItem = "";
+
+    // 2. Wait for the duration, then clear briefly, then advance.
+    _flashDelayTimer = Timer(Duration(milliseconds: _getSpeedMs()), () {
+      if (!mounted || token != _playToken || gameState != SpeedMathState.flashing) return;
+      setState(() {
+        displayItem = "";
+      });
+      _flashDelayTimer = Timer(const Duration(milliseconds: 100), () {
+        if (!mounted || token != _playToken || gameState != SpeedMathState.flashing) return;
+        flashIndex++;
+        _flashNext(token);
+      });
     });
-    await Future.delayed(const Duration(milliseconds: 100));
-    if (!mounted) return;
-    
-    // 3. Increment index and flash next
-    flashIndex++;
-    _flashNext();
   }
 
   void _submitAnswer() {
@@ -201,17 +221,18 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
   }
 
   void _nextLevel() {
-    setState(() {
-      if (isAnswerCorrect) {
-        currentLevel++;
-      }
-      if (lives <= 0) {
+    if (isAnswerCorrect) {
+      currentLevel++;
+    }
+    if (lives <= 0) {
+      _cancelTimers();
+      setState(() {
         gameState = SpeedMathState.gameOver;
-        HighScoreService.instance.saveScore("speed_math", score);
-      } else {
-        _startLevel();
-      }
-    });
+      });
+      HighScoreService.instance.saveScore("speed_math", score);
+    } else {
+      _startLevel();
+    }
   }
 
   void _onNumpadTap(String key) {
@@ -225,12 +246,21 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
         if (_inputController.text.startsWith("-")) {
           _inputController.text = _inputController.text.substring(1);
         } else {
-          _inputController.text = "-" + _inputController.text;
+          _inputController.text = "-${_inputController.text}";
         }
       } else {
         _inputController.text += key;
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _cancelTimers();
+    _playToken++;
+    _inputController.dispose();
+    _inputFocusNode.dispose();
+    super.dispose();
   }
 
   @override
@@ -260,11 +290,15 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
                   const SizedBox(height: 48),
                   ElevatedButton.icon(
                     onPressed: () {
+                      _cancelTimers();
+                      _playToken++;
                       setState(() {
                         lives = 3;
                         score = 0;
                         currentLevel = 1;
                         gameState = SpeedMathState.setup;
+                        displayItem = "";
+                        feedbackMessage = null;
                       });
                     },
                     icon: const Icon(Icons.refresh),

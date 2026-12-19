@@ -21,6 +21,7 @@ import '../features/color_game/presentation/gradient_sort_screen.dart';
 import '../features/color_game/presentation/odd_one_out_screen.dart';
 import '../features/memory_game/presentation/chimp_game_screen.dart';
 import '../features/memory_game/presentation/color_memory_screen.dart';
+import '../features/memory_game/presentation/color_order_memory_screen.dart';
 import '../features/memory_game/presentation/digit_span_screen.dart';
 import '../features/memory_game/presentation/memory_cards_screen.dart';
 import '../features/memory_game/presentation/memory_sequence_screen.dart';
@@ -387,6 +388,16 @@ final List<GameDef> kGameRegistry = <GameDef>[
     icon: Icons.psychology,
     gradient: const [Color(0xFF818CF8), Color(0xFF4F46E5)],
     builder: () => const ChimpGameScreen(),
+  ),
+  GameDef(
+    id: 'color_order_memory',
+    scoreId: 'color_order_memory',
+    category: GameCategory.memory,
+    title: (l) => l.colorOrderMemory,
+    subtitle: (l) => l.colorOrderMemoryDesc,
+    icon: Icons.format_list_numbered_rounded,
+    gradient: const [Color(0xFF38BDF8), Color(0xFFA78BFA)],
+    builder: () => const ColorOrderMemoryScreen(),
   ),
   GameDef(
     id: 'color_memory',

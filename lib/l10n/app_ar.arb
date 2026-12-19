@@ -796,5 +796,89 @@
   "discoMathPatternRandom": "Random",
   "discoMathPatternAlternating": "Alternating",
   "discoMathPatternRandomHint": "Each step picks a random color (balanced).",
-  "discoMathPatternAlternatingHint": "Cycles colors in order (e.g. red, blue, red, blue...)."
+  "discoMathPatternAlternatingHint": "Cycles colors in order (e.g. red, blue, red, blue...).",
+  "colorOrderMemory": "Color Order",
+  "colorOrderMemoryDesc": "Memorize the color order, then recall each color's position.",
+  "colorOrderMemoryHowToTitle": "How to play",
+  "colorOrderMemoryHowTo": "Memorize the color sequence (1..N) during the timer. You can skip to recall. In recall, the game shows a color and you pick its number. Progress adds more colors.",
+  "initialColorsCount": "Initial colors: {count}",
+  "@initialColorsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memorizeTimeSeconds": "Memorize time: {seconds}s",
+  "@memorizeTimeSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "recallTimeSeconds": "Recall time: {seconds}s",
+  "@recallTimeSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "memorizeTheOrder": "Memorize the order",
+  "memorizeTimeLeft": "Time left: {seconds}s",
+  "@memorizeTimeLeft": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "skipToRecall": "Skip to recall",
+  "whatWasThePosition": "What was this color's number?",
+  "recallProgress": "Question {current}/{total}",
+  "@recallProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recallTimeLeft": "Recall time left: {seconds}s",
+  "@recallTimeLeft": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "pickItsNumber": "Pick its number",
+  "colorOrderCorrect": "{color} was #{position}.",
+  "@colorOrderCorrect": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      },
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "colorOrderWrong": "{color} was #{position}.",
+  "@colorOrderWrong": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      },
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "purple": "Purple",
+  "orange": "Orange",
+  "teal": "Teal"
 }
