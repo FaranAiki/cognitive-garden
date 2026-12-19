@@ -659,7 +659,9 @@ class _StaggerIn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ms = 260 + (index.clamp(0, 12) * 35);
+    // Cap stagger to avoid long/expensive animations on large lists.
+    if (index > 10) return child;
+    final ms = 220 + (index * 28);
     return TweenAnimationBuilder<double>(
       key: ValueKey('stagger-$index-${child.hashCode}'),
       tween: Tween(begin: 0.0, end: 1.0),
@@ -667,7 +669,7 @@ class _StaggerIn extends StatelessWidget {
       curve: Curves.easeOutCubic,
       builder: (context, value, child) => Opacity(
         opacity: value,
-        child: Transform.translate(offset: Offset(0, (1 - value) * 10), child: child),
+        child: Transform.translate(offset: Offset(0, (1 - value) * 8), child: child),
       ),
       child: child,
     );
@@ -778,18 +780,18 @@ class _MenuButtonState extends State<_MenuButton> {
         onTapUp: (_) => setState(() => _isPressed = false),
         child: AnimatedScale(
           scale: _isPressed ? 0.985 : (_isHovered ? 1.015 : 1.0),
-          duration: const Duration(milliseconds: 180),
+          duration: const Duration(milliseconds: 140),
           curve: Curves.easeOutCubic,
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 220),
+            duration: const Duration(milliseconds: 160),
             curve: Curves.easeOutCubic,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
-                  color: widget.gradient[0].withOpacity(active ? (isLight ? 0.16 : 0.28) : (isLight ? 0.08 : 0.15)),
-                  blurRadius: active ? 18 : 10,
-                  offset: Offset(0, active ? 8 : 4),
+                  color: widget.gradient[0].withOpacity(active ? (isLight ? 0.14 : 0.22) : (isLight ? 0.06 : 0.12)),
+                  blurRadius: active ? 14 : 8,
+                  offset: Offset(0, active ? 6 : 3),
                 ),
               ],
             ),
@@ -806,7 +808,7 @@ class _MenuButtonState extends State<_MenuButton> {
                     child: Row(
                       children: [
                         AnimatedContainer(
-                          duration: const Duration(milliseconds: 220),
+                          duration: const Duration(milliseconds: 160),
                           curve: Curves.easeOutCubic,
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(

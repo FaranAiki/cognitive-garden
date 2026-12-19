@@ -53,15 +53,20 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
   @override
   void initState() {
     super.initState();
+    _audioPlayer.setPlayerMode(PlayerMode.lowLatency);
+    _audioPlayer.setReleaseMode(ReleaseMode.stop);
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1000),
     )..repeat(reverse: true);
-    
+
     _initSoundFont();
   }
 
   Future<void> _initSoundFont() async {
+    // Warm SFX (instant click/feedback) and load the heavy soundfont for notes.
+    // ignore: discarded_futures
+    SoundFontService.instance.prewarmSfx();
     if (!SoundFontService.instance.isLoaded) {
       await SoundFontService.instance.init();
     }
@@ -137,16 +142,16 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
   void _checkAnswer(String note) {
     if (isCorrect != null) return;
     final correct = note == targetNote;
+    if (correct) {
+      score += 10;
+      streak += 1;
+      HighScoreService.instance.saveScore('perfect_pitch', score); // async, non-blocking
+    } else {
+      streak = 0;
+    }
     setState(() {
       selectedNote = note;
       isCorrect = correct;
-      if (correct) {
-        score += 10;
-        streak += 1;
-        HighScoreService.instance.saveScore('perfect_pitch', score);
-      } else {
-        streak = 0;
-      }
     });
     _playFeedbackSound(correct);
   }

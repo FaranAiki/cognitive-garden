@@ -8,11 +8,19 @@ class HighScoreService {
 
   Map<String, int> _scores = {};
   bool _isInitialized = false;
+  File? _scoresFile;
+  Future<void>? _initFuture;
 
-  Future<void> init() async {
-    if (_isInitialized) return;
+  Future<void> init() {
+    if (_isInitialized) return Future<void>.value();
+    _initFuture ??= _doInit();
+    return _initFuture!;
+  }
+
+  Future<void> _doInit() async {
     try {
       final file = await _getScoresFile();
+      _scoresFile = file;
       if (await file.exists()) {
         final content = await file.readAsString();
         final Map<String, dynamic> json = jsonDecode(content);
@@ -25,6 +33,7 @@ class HighScoreService {
   }
 
   Future<File> _getScoresFile() async {
+    if (_scoresFile != null) return _scoresFile!;
     String home = "";
     if (Platform.isWindows) {
       home = Platform.environment['USERPROFILE'] ?? '.';
@@ -35,7 +44,8 @@ class HighScoreService {
     if (!await dir.exists()) {
       await dir.create(recursive: true);
     }
-    return File('${dir.path}/scores.json');
+    _scoresFile = File('${dir.path}/scores.json');
+    return _scoresFile!;
   }
 
   int getHighScore(String gameId) {

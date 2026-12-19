@@ -89,15 +89,18 @@ class _TargetSumScreenState extends State<TargetSumScreen> {
   void _onTileTap(int index) {
     if (isGameOver) return;
     
+    final removing = selectedIndices.contains(index);
+    if (removing) {
+      SoundFontService.instance.playClick();
+    } else {
+      SoundFontService.instance.playClick();
+    }
     setState(() {
-      if (selectedIndices.contains(index)) {
+      if (removing) {
         selectedIndices.remove(index);
-        SoundFontService.instance.playClick();
       } else {
         selectedIndices.add(index);
-        SoundFontService.instance.playClick();
       }
-
       _checkSum();
     });
   }

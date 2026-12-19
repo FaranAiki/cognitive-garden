@@ -73,6 +73,8 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
   @override
   void initState() {
     super.initState();
+    _audioPlayer.setPlayerMode(PlayerMode.lowLatency);
+    _audioPlayer.setReleaseMode(ReleaseMode.stop);
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 800),
@@ -82,6 +84,9 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
   }
 
   Future<void> _initSoundFont() async {
+    // Warm SFX (instant click/feedback) and load the heavy soundfont for notes.
+    // ignore: discarded_futures
+    SoundFontService.instance.prewarmSfx();
     if (!SoundFontService.instance.isLoaded) {
       await SoundFontService.instance.init();
     }
@@ -190,16 +195,16 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
   void _checkAnswer(IntervalInfo opt) {
     if (isCorrect != null) return;
     final correct = opt.semitones == correctIntervalInfo.semitones;
+    if (correct) {
+      score += 10;
+      streak += 1;
+      HighScoreService.instance.saveScore('sound_interval', score); // async, non-blocking
+    } else {
+      streak = 0;
+    }
     setState(() {
       selectedOption = opt;
       isCorrect = correct;
-      if (correct) {
-        score += 10;
-        streak += 1;
-        HighScoreService.instance.saveScore('sound_interval', score);
-      } else {
-        streak = 0;
-      }
     });
     _playFeedbackSound(correct);
   }

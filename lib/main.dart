@@ -10,10 +10,15 @@ import 'features/menu/presentation/menu_screen.dart';
 import 'core/locale_provider.dart';
 import 'core/settings_provider.dart';
 import 'core/high_score_service.dart';
+import 'core/soundfont_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await HighScoreService.instance.init();
+  // Prewarm low-latency SFX players so button sounds are instant.
+  // Fire-and-forget: must not block app startup.
+  // ignore: discarded_futures
+  SoundFontService.instance.prewarmSfx();
 
   if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
     await windowManager.ensureInitialized();
