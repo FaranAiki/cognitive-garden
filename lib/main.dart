@@ -83,10 +83,22 @@ class MyApp extends ConsumerWidget {
       displayColor: isLight ? const Color(0xFF0F172A) : Colors.white,
     );
 
+    const pageTransitions = PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.macOS: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
+      },
+    );
+
     return MaterialApp(
       title: 'Cognitive Garden Games', // TODO change to localized
       debugShowCheckedModeBanner: false,
       themeMode: settings.themeMode,
+      themeAnimationDuration: const Duration(milliseconds: 320),
+      themeAnimationCurve: Curves.easeOutCubic,
       theme: ThemeData(
         useMaterial3: true,
         brightness: Brightness.light,
@@ -98,6 +110,7 @@ class MyApp extends ConsumerWidget {
           brightness: Brightness.light,
         ),
         textTheme: customTextTheme,
+        pageTransitionsTheme: pageTransitions,
       ),
       darkTheme: ThemeData(
         useMaterial3: true,
@@ -109,6 +122,7 @@ class MyApp extends ConsumerWidget {
           brightness: Brightness.dark,
         ),
         textTheme: customTextTheme,
+        pageTransitionsTheme: pageTransitions,
       ),
       locale: locale,
       localizationsDelegates: const [
