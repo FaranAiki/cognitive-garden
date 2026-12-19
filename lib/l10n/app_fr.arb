@@ -920,5 +920,13 @@
   },
   "anagramTypeAnswer": "Type the word...",
   "anagramSubmit": "Submit",
-  "anagramNoWords": "No words found for this setting."
+  "anagramNoWords": "No words found for this setting.",
+  "anagramAnswerWas": "Answer: {word}",
+  "@anagramAnswerWas": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  }
 }

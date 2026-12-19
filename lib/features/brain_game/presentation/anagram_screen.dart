@@ -37,6 +37,8 @@ class _AnagramScreenState extends State<AnagramScreen> {
   bool solvedFlash = false;
   bool loadingWords = false;
   String? loadError;
+  String? revealedAnswer;
+  Timer? _revealTimer;
 
   final TextEditingController _answerController = TextEditingController();
   final FocusNode _answerFocusNode = FocusNode();
@@ -44,6 +46,7 @@ class _AnagramScreenState extends State<AnagramScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _revealTimer?.cancel();
     _answerController.dispose();
     _answerFocusNode.dispose();
     super.dispose();
@@ -151,7 +154,7 @@ class _AnagramScreenState extends State<AnagramScreen> {
   }
 
   void _shuffle() {
-    if (solvedFlash || phase != _Phase.playing) return;
+    if (solvedFlash || phase != _Phase.playing || revealedAnswer != null) return;
     setState(() {
       scrambled = List<String>.from(scrambled)..shuffle(Random());
     });
@@ -159,26 +162,38 @@ class _AnagramScreenState extends State<AnagramScreen> {
   }
 
   void _clear() {
-    if (solvedFlash) return;
+    if (solvedFlash || revealedAnswer != null) return;
     _answerController.clear();
     setState(() {});
     _focusAnswer();
   }
 
   void _skip() {
-    if (solvedFlash || phase != _Phase.playing) return;
+    if (solvedFlash || phase != _Phase.playing || revealedAnswer != null) return;
     lives--;
     if (lives <= 0) {
       _end();
       return;
     }
-    _poolIndex++;
-    setState(_loadWord);
-    _focusAnswer();
+    final answer = currentWord;
+    _answerController.text = answer.toUpperCase();
+    setState(() {
+      revealedAnswer = answer;
+    });
+    _revealTimer?.cancel();
+    _revealTimer = Timer(const Duration(milliseconds: 1200), () {
+      if (!mounted || phase != _Phase.playing) return;
+      _poolIndex++;
+      setState(() {
+        revealedAnswer = null;
+        _loadWord();
+      });
+      _focusAnswer();
+    });
   }
 
   void _submit() {
-    if (solvedFlash || phase != _Phase.playing) return;
+    if (solvedFlash || phase != _Phase.playing || revealedAnswer != null) return;
     final attempt = _answerController.text.trim().toLowerCase();
     if (attempt.isEmpty) return;
 
@@ -199,10 +214,9 @@ class _AnagramScreenState extends State<AnagramScreen> {
         _end();
         return;
       }
-      setState(() {
-        // brief wrong feedback by clearing; user can retry next word? no - same word, lose life.
-      });
+      // Wrong answer: stay on same word, let user retry (lose a life).
       _answerController.clear();
+      setState(() {});
       _focusAnswer();
     }
   }
@@ -458,6 +472,7 @@ class _AnagramScreenState extends State<AnagramScreen> {
                   textCapitalization: TextCapitalization.characters,
                   autocorrect: false,
                   enableSuggestions: false,
+                  enabled: revealedAnswer == null && !solvedFlash,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w900,
                     letterSpacing: 3,
@@ -477,6 +492,21 @@ class _AnagramScreenState extends State<AnagramScreen> {
                 const SizedBox(height: 8),
                 Text('${answer.trim().length}/${currentWord.length}',
                     style: theme.textTheme.bodySmall?.copyWith(color: isLight ? Colors.black45 : Colors.white54)),
+                if (revealedAnswer != null) ...[
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.orangeAccent.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: Colors.orangeAccent.withOpacity(0.45)),
+                    ),
+                    child: Text(
+                      l10n.anagramAnswerWas(revealedAnswer!.toUpperCase()),
+                      style: const TextStyle(color: Colors.orangeAccent, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -485,7 +515,7 @@ class _AnagramScreenState extends State<AnagramScreen> {
             width: double.infinity,
             height: 52,
             child: ElevatedButton.icon(
-              onPressed: solvedFlash ? null : _submit,
+              onPressed: (solvedFlash || revealedAnswer != null) ? null : _submit,
               icon: const Icon(Icons.check_circle_outline),
               label: Text(l10n.anagramSubmit, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
               style: ElevatedButton.styleFrom(

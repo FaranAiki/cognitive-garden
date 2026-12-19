@@ -1,5 +1,6 @@
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/game_registry.dart';
@@ -18,10 +19,14 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
   GameCategory? selectedCategory; // null = All
   String searchQuery = '';
   final TextEditingController _searchController = TextEditingController();
+  final FocusNode _searchFocusNode = FocusNode();
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void dispose() {
     _searchController.dispose();
+    _searchFocusNode.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -202,8 +207,28 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
     final isLight = theme.brightness == Brightness.light;
     final primaryColor = theme.colorScheme.primary;
 
-    return Scaffold(
-      extendBodyBehindAppBar: true,
+    return Shortcuts(
+      shortcuts: <ShortcutActivator, Intent>{
+        const SingleActivator(LogicalKeyboardKey.keyF, control: true): const ActivateIntent(),
+        const SingleActivator(LogicalKeyboardKey.keyF, meta: true): const ActivateIntent(),
+      },
+      child: Actions(
+        actions: <Type, Action<Intent>>{
+          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
+            _scrollController.animateTo(
+              0,
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOutCubic,
+            );
+            _searchFocusNode.requestFocus();
+            _searchController.selection = TextSelection(baseOffset: 0, extentOffset: _searchController.text.length);
+            return null;
+          }),
+        },
+        child: Focus(
+          autofocus: true,
+          child: Scaffold(
+            extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -245,128 +270,139 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
             ),
           ),
           SafeArea(
-            child: Center(
+            child: Align(
+              alignment: Alignment.topCenter,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 600),
-                child: ScrollConfiguration(
-                  behavior: NoScrollbarScrollBehavior(),
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24),
-                    child: Column(
-                      children: [
-                        TweenAnimationBuilder<double>(
-                          tween: Tween(begin: 0.0, end: 1.0),
-                          duration: const Duration(milliseconds: 700),
-                          curve: Curves.easeOutCubic,
-                          builder: (context, value, child) => Opacity(
-                            opacity: value,
-                            child: Transform.translate(
-                              offset: Offset(0, (1 - value) * 14),
-                              child: child,
-                            ),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+                  child: Column(
+                    children: [
+                      TweenAnimationBuilder<double>(
+                        tween: Tween(begin: 0.0, end: 1.0),
+                        duration: const Duration(milliseconds: 700),
+                        curve: Curves.easeOutCubic,
+                        builder: (context, value, child) => Opacity(
+                          opacity: value,
+                          child: Transform.translate(
+                            offset: Offset(0, (1 - value) * 14),
+                            child: child,
                           ),
-                          child: Column(
-                            children: [
-                              ShaderMask(
-                                shaderCallback: (bounds) => const LinearGradient(
-                                  colors: [Color(0xFF38BDF8), Color(0xFF818CF8)],
-                                ).createShader(bounds),
-                                child: Text(
-                                  l10n.miniGamesHub,
-                                  textAlign: TextAlign.center,
-                                  style: theme.textTheme.displaySmall?.copyWith(
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: 2,
-                                    color: Colors.white,
-                                  ),
+                        ),
+                        child: Column(
+                          children: [
+                            ShaderMask(
+                              shaderCallback: (bounds) => const LinearGradient(
+                                colors: [Color(0xFF38BDF8), Color(0xFF818CF8)],
+                              ).createShader(bounds),
+                              child: Text(
+                                l10n.miniGamesHub,
+                                textAlign: TextAlign.center,
+                                style: theme.textTheme.displaySmall?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 2,
+                                  color: Colors.white,
                                 ),
                               ),
-                              const SizedBox(height: 8),
-                              Container(height: 2, width: 60, color: const Color(0xFF38BDF8).withOpacity(0.3)),
+                            ),
+                            const SizedBox(height: 8),
+                            Container(height: 2, width: 60, color: const Color(0xFF38BDF8).withOpacity(0.3)),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+
+                      // Category selector (pinned)
+                      _FilterCard(
+                        isLight: isLight,
+                        primaryColor: primaryColor,
+                        child: DropdownButtonHideUnderline(
+                          child: DropdownButton<GameCategory?>(
+                            value: selectedCategory,
+                            isExpanded: true,
+                            dropdownColor: isLight ? Colors.white : const Color(0xFF0F172A),
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: isLight ? const Color(0xFF0F172A) : Colors.white,
+                            ),
+                            icon: Icon(Icons.arrow_drop_down, color: primaryColor, size: 28),
+                            items: [
+                              DropdownMenuItem<GameCategory?>(value: null, child: Text(l10n.all)),
+                              ...GameCategory.values.map(
+                                (c) => DropdownMenuItem<GameCategory?>(value: c, child: Text(c.label(l10n))),
+                              ),
                             ],
+                            onChanged: (val) => setState(() => selectedCategory = val),
                           ),
                         ),
-                        const SizedBox(height: 24),
+                      ),
+                      const SizedBox(height: 16),
 
-                        // Category selector
-                        _FilterCard(
-                          isLight: isLight,
-                          primaryColor: primaryColor,
-                          child: DropdownButtonHideUnderline(
-                            child: DropdownButton<GameCategory?>(
-                              value: selectedCategory,
-                              isExpanded: true,
-                              dropdownColor: isLight ? Colors.white : const Color(0xFF0F172A),
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: isLight ? const Color(0xFF0F172A) : Colors.white,
-                              ),
-                              icon: Icon(Icons.arrow_drop_down, color: primaryColor, size: 28),
-                              items: [
-                                DropdownMenuItem<GameCategory?>(value: null, child: Text(l10n.all)),
-                                ...GameCategory.values.map(
-                                  (c) => DropdownMenuItem<GameCategory?>(value: c, child: Text(c.label(l10n))),
+                      // Search (pinned)
+                      _FilterCard(
+                        isLight: isLight,
+                        primaryColor: primaryColor,
+                        padding: EdgeInsets.zero,
+                        margin: const EdgeInsets.only(bottom: 12),
+                        child: TextField(
+                          controller: _searchController,
+                          focusNode: _searchFocusNode,
+                          style: TextStyle(color: isLight ? Colors.black : Colors.white),
+                          decoration: InputDecoration(
+                            hintText: l10n.search,
+                            prefixIcon: Icon(Icons.search, color: primaryColor),
+                            suffixIcon: searchQuery.isEmpty
+                                ? null
+                                : IconButton(
+                                    icon: const Icon(Icons.close, size: 18),
+                                    color: isLight ? Colors.black45 : Colors.white54,
+                                    onPressed: () {
+                                      _searchController.clear();
+                                      setState(() => searchQuery = '');
+                                    },
+                                  ),
+                            border: InputBorder.none,
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                          ),
+                          onChanged: (val) => setState(() => searchQuery = val.toLowerCase()),
+                        ),
+                      ),
+
+                      Expanded(
+                        child: ScrollConfiguration(
+                          behavior: NoScrollbarScrollBehavior(),
+                          child: SingleChildScrollView(
+                            controller: _scrollController,
+                            padding: const EdgeInsets.only(bottom: 24),
+                            child: AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 280),
+                              switchInCurve: Curves.easeOutCubic,
+                              switchOutCurve: Curves.easeInCubic,
+                              transitionBuilder: (child, animation) => FadeTransition(
+                                opacity: animation,
+                                child: SlideTransition(
+                                  position: Tween<Offset>(begin: const Offset(0, 0.02), end: Offset.zero).animate(animation),
+                                  child: child,
                                 ),
-                              ],
-                              onChanged: (val) => setState(() => selectedCategory = val),
+                              ),
+                              child: KeyedSubtree(
+                                key: ValueKey('${selectedCategory?.name ?? 'all'}|$searchQuery'),
+                                child: Column(children: _buildGameSections(l10n)),
+                              ),
                             ),
                           ),
                         ),
-                        const SizedBox(height: 16),
-
-                        // Search
-                        _FilterCard(
-                          isLight: isLight,
-                          primaryColor: primaryColor,
-                          padding: EdgeInsets.zero,
-                          margin: const EdgeInsets.only(bottom: 24),
-                          child: TextField(
-                            controller: _searchController,
-                            style: TextStyle(color: isLight ? Colors.black : Colors.white),
-                            decoration: InputDecoration(
-                              hintText: l10n.search,
-                              prefixIcon: Icon(Icons.search, color: primaryColor),
-                              suffixIcon: searchQuery.isEmpty
-                                  ? null
-                                  : IconButton(
-                                      icon: const Icon(Icons.close, size: 18),
-                                      color: isLight ? Colors.black45 : Colors.white54,
-                                      onPressed: () {
-                                        _searchController.clear();
-                                        setState(() => searchQuery = '');
-                                      },
-                                    ),
-                              border: InputBorder.none,
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                            ),
-                            onChanged: (val) => setState(() => searchQuery = val.toLowerCase()),
-                          ),
-                        ),
-
-                        AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 280),
-                          switchInCurve: Curves.easeOutCubic,
-                          switchOutCurve: Curves.easeInCubic,
-                          transitionBuilder: (child, animation) => FadeTransition(
-                            opacity: animation,
-                            child: SlideTransition(
-                              position: Tween<Offset>(begin: const Offset(0, 0.02), end: Offset.zero).animate(animation),
-                              child: child,
-                            ),
-                          ),
-                          child: KeyedSubtree(
-                            key: ValueKey('${selectedCategory?.name ?? 'all'}|$searchQuery'),
-                            child: Column(children: _buildGameSections(l10n)),
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
           ),
         ],
+      ),
+          ),
+        ),
       ),
     );
   }

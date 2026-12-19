@@ -920,5 +920,13 @@
   },
   "anagramTypeAnswer": "Ketik katanya...",
   "anagramSubmit": "Kirim",
-  "anagramNoWords": "Tidak ada kata untuk pengaturan ini."
+  "anagramNoWords": "Tidak ada kata untuk pengaturan ini.",
+  "anagramAnswerWas": "Jawaban: {word}",
+  "@anagramAnswerWas": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  }
 }
