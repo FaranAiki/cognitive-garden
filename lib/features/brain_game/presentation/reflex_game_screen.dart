@@ -395,22 +395,18 @@ class _ReflexGameScreenState extends State<ReflexGameScreen> with TickerProvider
                                         _floaters.removeWhere((f) => f.id == floater.id);
                                       });
                                     },
-                                    child: Text(
-                                      "+10",
-                                      style: theme.textTheme.bodyMedium?.copyWith(
-                                        color: Colors.greenAccent,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
                                     builder: (context, val, child) {
                                       return Positioned(
                                         left: 0,
                                         right: 0,
-                                        top: -30.0 - (val * 40.0), // float up
-                                        child: Opacity(
-                                          opacity: 1.0 - val, // fade out
-                                          child: Center(
-                                            child: child,
+                                        top: -30.0 - (val * 40.0),
+                                        child: Center(
+                                          child: Text(
+                                            '+10',
+                                            style: theme.textTheme.bodyMedium?.copyWith(
+                                              color: Colors.greenAccent.withValues(alpha: 1.0 - val),
+                                              fontWeight: FontWeight.bold,
+                                            ),
                                           ),
                                         ),
                                       );

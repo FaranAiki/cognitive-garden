@@ -353,12 +353,14 @@ class _MazeGameScreenState extends State<MazeGameScreen> with SingleTickerProvid
                         child: Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: theme.brightness == Brightness.light ? Colors.black.withOpacity(0.05) : const Color(0xFF1E293B).withOpacity(0.3),
+                            color: theme.brightness == Brightness.light
+                                ? const Color(0x0D000000)
+                                : const Color(0x4D1E293B),
                             borderRadius: BorderRadius.circular(24),
-                            border: Border.all(color: theme.colorScheme.primary.withOpacity(0.2), width: 1.5),
+                            border: Border.all(color: theme.colorScheme.primary.withValues(alpha: 0.2), width: 1.5),
                             boxShadow: [
                               BoxShadow(
-                                color: theme.colorScheme.primary.withOpacity(0.05),
+                                color: theme.colorScheme.primary.withValues(alpha: 0.05),
                                 blurRadius: 20,
                                 spreadRadius: 2,
                               ),
@@ -366,30 +368,32 @@ class _MazeGameScreenState extends State<MazeGameScreen> with SingleTickerProvid
                           ),
                           child: AspectRatio(
                             aspectRatio: 1,
-                            child: TweenAnimationBuilder<Offset>(
-                              tween: Tween<Offset>(
-                                begin: Offset(playerC.toDouble(), playerR.toDouble()),
-                                end: Offset(playerC.toDouble(), playerR.toDouble()),
+                            child: RepaintBoundary(
+                              child: TweenAnimationBuilder<Offset>(
+                                tween: Tween<Offset>(
+                                  begin: Offset(playerC.toDouble(), playerR.toDouble()),
+                                  end: Offset(playerC.toDouble(), playerR.toDouble()),
+                                ),
+                                duration: const Duration(milliseconds: 150),
+                                curve: Curves.easeOutQuad,
+                                builder: (context, animatedOffset, child) {
+                                  return AnimatedBuilder(
+                                    animation: _pulseController,
+                                    builder: (context, child) {
+                                      return CustomPaint(
+                                        painter: MazePainter(
+                                          cells: cells,
+                                          gridSize: gridSize,
+                                          playerR: animatedOffset.dy,
+                                          playerC: animatedOffset.dx,
+                                          pulseValue: _pulseController.value,
+                                          hideWalls: hideWalls,
+                                        ),
+                                      );
+                                    },
+                                  );
+                                },
                               ),
-                              duration: const Duration(milliseconds: 150),
-                              curve: Curves.easeOutQuad,
-                              builder: (context, animatedOffset, child) {
-                                return AnimatedBuilder(
-                                  animation: _pulseController,
-                                  builder: (context, child) {
-                                    return CustomPaint(
-                                      painter: MazePainter(
-                                        cells: cells,
-                                        gridSize: gridSize,
-                                        playerR: animatedOffset.dy,
-                                        playerC: animatedOffset.dx,
-                                        pulseValue: _pulseController.value,
-                                        hideWalls: hideWalls,
-                                      ),
-                                    );
-                                  },
-                                );
-                              },
                             ),
                           ),
                         ),
@@ -614,7 +618,7 @@ class MazePainter extends CustomPainter {
 
     // Draw Background paths/grid subtly
     final bgGridPaint = Paint()
-      ..color = const Color(0xFF38BDF8).withOpacity(0.02)
+      ..color = const Color(0x0538BDF8)
       ..style = PaintingStyle.fill;
     
     for (int r = 0; r < gridSize; r++) {
@@ -625,7 +629,7 @@ class MazePainter extends CustomPainter {
 
     // Paint Goal/Exit Glow
     final goalPaint = Paint()
-      ..color = const Color(0xFFF43F5E).withOpacity(0.2 + 0.2 * pulseValue)
+      ..color = Color.fromRGBO(244, 63, 94, 0.2 + 0.2 * pulseValue)
       ..style = PaintingStyle.fill
       ..maskFilter = MaskFilter.blur(BlurStyle.normal, 4 + 4 * pulseValue);
     
@@ -672,7 +676,7 @@ class MazePainter extends CustomPainter {
 
     // Paint Player
     final playerGlowPaint = Paint()
-      ..color = const Color(0xFF10B981).withOpacity(0.4)
+      ..color = const Color(0x6610B981)
       ..style = PaintingStyle.fill
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
     

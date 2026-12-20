@@ -14,6 +14,7 @@ class SoundFontService {
   Synthesizer? _synthesizer;
   bool _isLoaded = false;
   Future<void>? _loadingFuture;
+  final Map<String, Uint8List> _wavCache = <String, Uint8List>{};
 
   // Prebuilt low-latency SFX (no soundfont needed) to avoid press delay.
   late final Uint8List _clickWav = _buildClickWav();
@@ -97,6 +98,10 @@ class SoundFontService {
       throw StateError('SoundFontService is not loaded. Call init() first.');
     }
 
+    final key = '$instrument|$midiKey|${duration.toStringAsFixed(3)}';
+    final cached = _wavCache[key];
+    if (cached != null) return cached;
+
     final synth = _synthesizer!;
     synth.noteOffAll(immediate: true);
     synth.selectPreset(channel: 0, preset: instrument);
@@ -110,7 +115,10 @@ class SoundFontService {
     synth.noteOffAll(immediate: true);
 
     final pcmBytes = buf16.bytes.buffer.asUint8List();
-    return _pcmToWav(pcmBytes, sampleRate, 1, 16);
+    final wav = _pcmToWav(pcmBytes, sampleRate, 1, 16);
+    if (_wavCache.length > 128) _wavCache.clear();
+    _wavCache[key] = wav;
+    return wav;
   }
 
   /// Returns a short positive feedback chime (prebuilt for instant playback).

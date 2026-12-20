@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,9 +23,11 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
   final ScrollController _scrollController = ScrollController();
+  Timer? _searchDebounce;
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     _searchController.dispose();
     _searchFocusNode.dispose();
     _scrollController.dispose();
@@ -62,6 +66,8 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
     final primaryColor = theme.colorScheme.primary;
+    final scoresFuture = HighScoreService.instance.init().then((_) => HighScoreService.instance.getAllScores());
+    final trackedGames = kGameRegistry.where((g) => g.scoreId != null).toList(growable: false);
 
     showGeneralDialog<void>(
       context: context,
@@ -70,9 +76,6 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
       barrierColor: Colors.black.withOpacity(0.35),
       transitionDuration: const Duration(milliseconds: 260),
       pageBuilder: (context, anim1, anim2) {
-        final scores = HighScoreService.instance.getAllScores();
-        final trackedGames = kGameRegistry.where((g) => g.scoreId != null).toList(growable: false);
-
         return Center(
           child: Material(
             color: Colors.transparent,
@@ -106,65 +109,75 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                   ),
                   const SizedBox(height: 20),
                   Expanded(
-                    child: scores.isEmpty
-                        ? Center(
+                    child: FutureBuilder<Map<String, int>>(
+                      future: scoresFuture,
+                      builder: (context, snapshot) {
+                        final scores = snapshot.data;
+                        if (scores == null) {
+                          return const Center(child: CircularProgressIndicator());
+                        }
+                        if (scores.isEmpty) {
+                          return Center(
                             child: Text(
                               l10n.noScoresYet,
                               style: theme.textTheme.bodyLarge?.copyWith(color: Colors.grey),
                             ),
-                          )
-                        : ListView.builder(
-                            itemCount: trackedGames.length,
-                            itemBuilder: (context, index) {
-                              final game = trackedGames[index];
-                              final highScore = scores[game.scoreId] ?? 0;
-                              final gameColor = game.gradient.first;
+                          );
+                        }
+                        return ListView.builder(
+                          itemCount: trackedGames.length,
+                          itemBuilder: (context, index) {
+                            final game = trackedGames[index];
+                            final highScore = scores[game.scoreId] ?? 0;
+                            final gameColor = game.gradient.first;
 
-                              return Container(
-                                margin: const EdgeInsets.only(bottom: 12),
-                                padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  color: isLight
-                                      ? Colors.black.withOpacity(0.02)
-                                      : const Color(0xFF1E293B).withOpacity(0.4),
-                                  borderRadius: BorderRadius.circular(16),
-                                  border: Border.all(color: isLight ? Colors.black12 : Colors.white10),
-                                ),
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.all(10),
-                                      decoration: BoxDecoration(
-                                        color: gameColor.withOpacity(0.15),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Icon(game.icon, color: gameColor, size: 24),
+                            return Container(
+                              margin: const EdgeInsets.only(bottom: 12),
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: isLight
+                                    ? Colors.black.withOpacity(0.02)
+                                    : const Color(0xFF1E293B).withOpacity(0.4),
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(color: isLight ? Colors.black12 : Colors.white10),
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(10),
+                                    decoration: BoxDecoration(
+                                      color: gameColor.withOpacity(0.15),
+                                      shape: BoxShape.circle,
                                     ),
-                                    const SizedBox(width: 16),
-                                    Expanded(
-                                      child: Text(
-                                        game.title(l10n),
-                                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-                                      ),
+                                    child: Icon(game.icon, color: gameColor, size: 24),
+                                  ),
+                                  const SizedBox(width: 16),
+                                  Expanded(
+                                    child: Text(
+                                      game.title(l10n),
+                                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                                     ),
-                                    Row(
-                                      children: [
-                                        Icon(Icons.emoji_events, color: Colors.amber.shade600, size: 20),
-                                        const SizedBox(width: 6),
-                                        Text(
-                                          '$highScore',
-                                          style: theme.textTheme.titleMedium?.copyWith(
-                                            fontWeight: FontWeight.w900,
-                                            color: primaryColor,
-                                          ),
+                                  ),
+                                  Row(
+                                    children: [
+                                      Icon(Icons.emoji_events, color: Colors.amber.shade600, size: 20),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        '$highScore',
+                                        style: theme.textTheme.titleMedium?.copyWith(
+                                          fontWeight: FontWeight.w900,
+                                          color: primaryColor,
                                         ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        );
+                      },
+                    ),
                   ),
                   const SizedBox(height: 16),
                   SizedBox(
@@ -357,6 +370,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                                     icon: const Icon(Icons.close, size: 18),
                                     color: isLight ? Colors.black45 : Colors.white54,
                                     onPressed: () {
+                                      _searchDebounce?.cancel();
                                       _searchController.clear();
                                       setState(() => searchQuery = '');
                                     },
@@ -364,30 +378,31 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                             border: InputBorder.none,
                             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                           ),
-                          onChanged: (val) => setState(() => searchQuery = val.toLowerCase()),
+                          onChanged: (val) {
+                            _searchDebounce?.cancel();
+                            _searchDebounce = Timer(const Duration(milliseconds: 180), () {
+                              if (!mounted) return;
+                              final next = val.toLowerCase();
+                              if (next == searchQuery) return;
+                              setState(() => searchQuery = next);
+                            });
+                          },
                         ),
                       ),
 
                       Expanded(
                         child: ScrollConfiguration(
-                          behavior: NoScrollbarScrollBehavior(),
-                          child: SingleChildScrollView(
-                            controller: _scrollController,
-                            padding: const EdgeInsets.only(bottom: 24),
-                            child: AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 280),
-                              switchInCurve: Curves.easeOutCubic,
-                              switchOutCurve: Curves.easeInCubic,
-                              transitionBuilder: (child, animation) => FadeTransition(
-                                opacity: animation,
-                                child: SlideTransition(
-                                  position: Tween<Offset>(begin: const Offset(0, 0.02), end: Offset.zero).animate(animation),
-                                  child: child,
-                                ),
-                              ),
-                              child: KeyedSubtree(
-                                key: ValueKey('${selectedCategory?.name ?? 'all'}|$searchQuery'),
-                                child: Column(children: _buildGameSections(l10n)),
+                          behavior: const NoScrollbarScrollBehavior(),
+                          child: AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 220),
+                            switchInCurve: Curves.easeOutCubic,
+                            switchOutCurve: Curves.easeInCubic,
+                            child: KeyedSubtree(
+                              key: ValueKey<String>(selectedCategory?.name ?? 'all'),
+                              child: _MenuGameList(
+                                controller: _scrollController,
+                                entries: _buildEntries(l10n),
+                                emptyLabel: l10n.noScoresYet,
                               ),
                             ),
                           ),
@@ -407,54 +422,33 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
     );
   }
 
-  List<Widget> _buildGameSections(AppLocalizations l10n) {
+  List<_MenuEntry> _buildEntries(AppLocalizations l10n) {
     final categories = selectedCategory == null ? GameCategory.values : <GameCategory>[selectedCategory!];
-    final widgets = <Widget>[];
+    final entries = <_MenuEntry>[];
     int visibleIndex = 0;
     for (final cat in categories) {
-      final games = kGameRegistry.where((g) {
-        if (g.category != cat) return false;
-        if (searchQuery.isEmpty) return true;
-        final title = g.title(l10n).toLowerCase();
-        final sub = g.subtitle(l10n).toLowerCase();
-        return title.contains(searchQuery) || sub.contains(searchQuery);
-      }).toList();
-      if (games.isEmpty) continue;
-      widgets.add(_CategorySection(
-        title: cat.label(l10n),
-        children: games
-            .map((g) {
-              final item = _StaggerIn(
-                index: visibleIndex,
-                child: _MenuButton(
-                  title: g.title(l10n),
-                  subtitle: g.subtitle(l10n),
-                  icon: g.icon,
-                  gradient: g.gradient,
-                  onTap: () => _openGame(g),
-                ),
-              );
-              visibleIndex++;
-              return item;
-            })
-            .toList(),
-      ));
+      final sectionStart = entries.length;
+      for (final g in kGameRegistry) {
+        if (g.category != cat) continue;
+        if (searchQuery.isNotEmpty) {
+          final q = searchQuery;
+          final title = g.title(l10n).toLowerCase();
+          if (!title.contains(q)) {
+            final sub = g.subtitle(l10n).toLowerCase();
+            if (!sub.contains(q)) continue;
+          }
+        }
+        if (entries.length == sectionStart) {
+          entries.add(_MenuEntry.header(cat.label(l10n)));
+        }
+        entries.add(_MenuEntry.game(g, visibleIndex));
+        visibleIndex++;
+      }
+      if (entries.length > sectionStart) {
+        entries.add(const _MenuEntry.spacer());
+      }
     }
-
-    if (widgets.isEmpty) {
-      widgets.add(
-        Padding(
-          padding: const EdgeInsets.only(top: 32),
-          child: Center(
-            child: Text(
-              l10n.noScoresYet,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Colors.grey),
-            ),
-          ),
-        ),
-      );
-    }
-    return widgets;
+    return entries;
   }
 
   Future<void> _showLanguageSelector(BuildContext context, WidgetRef ref) async {
@@ -712,42 +706,6 @@ class _StaggerIn extends StatelessWidget {
   }
 }
 
-class _CategorySection extends StatelessWidget {
-  final String title;
-  final List<Widget> children;
-  const _CategorySection({required this.title, required this.children});
-
-  @override
-  Widget build(BuildContext context) {
-    if (children.isEmpty) return const SizedBox.shrink();
-    final isLight = Theme.of(context).brightness == Brightness.light;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: 12, top: 8),
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 220),
-            child: Text(
-              title,
-              key: ValueKey(title),
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: isLight
-                        ? const Color(0xFF0284C7).withOpacity(0.8)
-                        : const Color(0xFF38BDF8).withOpacity(0.7),
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1.5,
-                  ),
-            ),
-          ),
-        ),
-        ...children.expand((w) => [w, const SizedBox(height: 12)]),
-        const SizedBox(height: 12),
-      ],
-    );
-  }
-}
-
 class _LangTile extends StatelessWidget {
   final String label;
   final bool isSelected;
@@ -950,8 +908,98 @@ class _CircleIconButtonState extends State<_CircleIconButton> {
 }
 
 class NoScrollbarScrollBehavior extends ScrollBehavior {
+  const NoScrollbarScrollBehavior();
   @override
   Widget buildScrollbar(BuildContext context, Widget child, ScrollableDetails details) {
     return child;
+  }
+}
+
+class _MenuEntry {
+  final String? title;
+  final GameDef? game;
+  final int? index;
+  final bool isSpacer;
+  const _MenuEntry._({this.title, this.game, this.index, this.isSpacer = false});
+  const _MenuEntry.header(String this.title) : game = null, index = null, isSpacer = false;
+  const _MenuEntry.game(GameDef this.game, int this.index) : title = null, isSpacer = false;
+  const _MenuEntry.spacer() : title = null, game = null, index = null, isSpacer = true;
+}
+
+class _MenuGameList extends StatelessWidget {
+  final ScrollController controller;
+  final List<_MenuEntry> entries;
+  final String emptyLabel;
+  const _MenuGameList({required this.controller, required this.entries, required this.emptyLabel});
+
+  @override
+  Widget build(BuildContext context) {
+    if (entries.isEmpty) {
+      return ListView(
+        controller: controller,
+        padding: const EdgeInsets.only(bottom: 24),
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 32),
+            child: Center(
+              child: Text(emptyLabel, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Colors.grey)),
+            ),
+          ),
+        ],
+      );
+    }
+    return ListView.builder(
+      controller: controller,
+      padding: const EdgeInsets.only(bottom: 24),
+      itemCount: entries.length,
+      itemBuilder: (context, i) {
+        final e = entries[i];
+        if (e.isSpacer) return const SizedBox(height: 12);
+        if (e.title != null) return _CategoryHeader(title: e.title!);
+        final g = e.game!;
+        final l10n = AppLocalizations.of(context)!;
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _StaggerIn(
+            index: e.index!,
+            child: RepaintBoundary(
+              child: _MenuButton(
+                title: g.title(l10n),
+                subtitle: g.subtitle(l10n),
+                icon: g.icon,
+                gradient: g.gradient,
+                onTap: () => _openMenuGame(context, g),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+void _openMenuGame(BuildContext context, GameDef game) {
+  final state = context.findAncestorStateOfType<_MenuScreenState>();
+  state?._openGame(game);
+}
+
+class _CategoryHeader extends StatelessWidget {
+  final String title;
+  const _CategoryHeader({required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    final isLight = Theme.of(context).brightness == Brightness.light;
+    return Padding(
+      padding: const EdgeInsets.only(left: 4, bottom: 12, top: 8),
+      child: Text(
+        title,
+        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+              color: isLight ? const Color(0xFF0284C7).withOpacity(0.8) : const Color(0xFF38BDF8).withOpacity(0.7),
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1.5,
+            ),
+      ),
+    );
   }
 }

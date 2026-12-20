@@ -14,7 +14,9 @@ import 'core/soundfont_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await HighScoreService.instance.init();
+  // Fire-and-forget: scores are only needed when the scoreboard opens.
+  // ignore: discarded_futures
+  HighScoreService.instance.init();
   // Prewarm low-latency SFX players so button sounds are instant.
   // Fire-and-forget: must not block app startup.
   // ignore: discarded_futures
@@ -74,15 +76,17 @@ class MyApp extends ConsumerWidget {
     final isLight = settings.themeMode == ThemeMode.light;
 
     final baseTextTheme = ThemeData(brightness: isLight ? Brightness.light : Brightness.dark).textTheme;
-    var customTextTheme = _getTextTheme(settings.fontFamily, baseTextTheme).copyWith(
-      displayLarge: TextStyle(fontSize: 48 * settings.fontSizeMultiplier, fontWeight: FontWeight.w900),
-      displayMedium: TextStyle(fontSize: 38 * settings.fontSizeMultiplier, fontWeight: FontWeight.w800),
-      displaySmall: TextStyle(fontSize: 32 * settings.fontSizeMultiplier, fontWeight: FontWeight.w800),
-      headlineLarge: TextStyle(fontSize: 28 * settings.fontSizeMultiplier, fontWeight: FontWeight.bold),
-      headlineMedium: TextStyle(fontSize: 24 * settings.fontSizeMultiplier, fontWeight: FontWeight.bold),
-      titleLarge: TextStyle(fontSize: 22 * settings.fontSizeMultiplier, fontWeight: FontWeight.bold),
-      bodyLarge: TextStyle(fontSize: 18 * settings.fontSizeMultiplier),
-      bodyMedium: TextStyle(fontSize: 16 * settings.fontSizeMultiplier),
+    final baseSizeTheme = _getTextTheme(settings.fontFamily, baseTextTheme);
+    final m = settings.fontSizeMultiplier;
+    final customTextTheme = baseSizeTheme.copyWith(
+      displayLarge: (baseSizeTheme.displayLarge ?? baseTextTheme.displayLarge)?.copyWith(fontSize: 48 * m, fontWeight: FontWeight.w900),
+      displayMedium: (baseSizeTheme.displayMedium ?? baseTextTheme.displayMedium)?.copyWith(fontSize: 38 * m, fontWeight: FontWeight.w800),
+      displaySmall: (baseSizeTheme.displaySmall ?? baseTextTheme.displaySmall)?.copyWith(fontSize: 32 * m, fontWeight: FontWeight.w800),
+      headlineLarge: (baseSizeTheme.headlineLarge ?? baseTextTheme.headlineLarge)?.copyWith(fontSize: 28 * m, fontWeight: FontWeight.bold),
+      headlineMedium: (baseSizeTheme.headlineMedium ?? baseTextTheme.headlineMedium)?.copyWith(fontSize: 24 * m, fontWeight: FontWeight.bold),
+      titleLarge: (baseSizeTheme.titleLarge ?? baseTextTheme.titleLarge)?.copyWith(fontSize: 22 * m, fontWeight: FontWeight.bold),
+      bodyLarge: (baseSizeTheme.bodyLarge ?? baseTextTheme.bodyLarge)?.copyWith(fontSize: 18 * m),
+      bodyMedium: (baseSizeTheme.bodyMedium ?? baseTextTheme.bodyMedium)?.copyWith(fontSize: 16 * m),
     ).apply(
       bodyColor: isLight ? const Color(0xFF0F172A) : Colors.white,
       displayColor: isLight ? const Color(0xFF0F172A) : Colors.white,
@@ -120,6 +124,7 @@ class MyApp extends ConsumerWidget {
       darkTheme: ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xFF030712),
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF38BDF8),
           primary: const Color(0xFF38BDF8),
@@ -136,13 +141,7 @@ class MyApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      supportedLocales: const [
-        Locale('en'),
-        Locale('id'),
-        Locale('zh'),
-        Locale('ja'),
-        Locale('ru'),
-      ],
+      supportedLocales: AppLocalizations.supportedLocales,
       home: const MenuScreen(),
     );
   }
