@@ -124,12 +124,13 @@ class _AbacusScreenState extends State<AbacusScreen> {
   void _onNumberPadTap(String val) {
     if (isGameOver || mode == AbacusGameMode.numberToAbacus) return;
     SoundFontService.instance.playClick();
+    final l10n = AppLocalizations.of(context)!;
     setState(() {
-      if (val == "DEL") {
+      if (val == l10n.deleteKey) {
         if (userInput.isNotEmpty) {
           userInput = userInput.substring(0, userInput.length - 1);
         }
-      } else if (val == "ENTER") {
+      } else if (val == l10n.enterKey) {
         if (userInput.isEmpty) return;
         int parsed = int.tryParse(userInput) ?? -1;
         if (parsed == targetNumber) {
@@ -249,7 +250,7 @@ class _AbacusScreenState extends State<AbacusScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    "Score: $score",
+                    l10n.scoreLabel(score),
                     style: theme.textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 48),
@@ -309,13 +310,13 @@ class _AbacusScreenState extends State<AbacusScreen> {
                   children: [
                     Text(l10n.scoreLabel(score), style: theme.textTheme.titleLarge),
                     if (mode == AbacusGameMode.numberToAbacus)
-                      Text(
-                        "Target: $targetNumber",
-                        style: theme.textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.w900,
-                          color: const Color(0xFF38BDF8),
-                        ),
-                      )
+                    Text(
+                      l10n.abacusTarget(targetNumber),
+                      style: theme.textTheme.headlineMedium?.copyWith(
+                        fontWeight: FontWeight.w900,
+                        color: const Color(0xFF38BDF8),
+                      ),
+                    )
                     else
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
@@ -394,9 +395,9 @@ class _AbacusScreenState extends State<AbacusScreen> {
                     children: [
                       for (int i = 1; i <= 9; i++)
                         _buildNumButton(i.toString(), theme),
-                      _buildNumButton("DEL", theme, color: Colors.redAccent),
+                      _buildNumButton(l10n.deleteKey, theme, color: Colors.redAccent),
                       _buildNumButton("0", theme),
-                      _buildNumButton("ENTER", theme, color: const Color(0xFF38BDF8)),
+                      _buildNumButton(l10n.enterKey, theme, color: const Color(0xFF38BDF8)),
                     ],
                   ),
                 ),

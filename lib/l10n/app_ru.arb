@@ -582,30 +582,30 @@
   "major7th": "Большая септима",
   "perfectOctave": "Чистая октава",
   "search": "Поиск",
-  "simonSays": "Simon Says",
-  "simonSaysDesc": "Memorize and repeat the audio-visual sequence.",
-  "reactionTime": "Reaction Time",
-  "reactionTimeDesc": "Tap as quickly as possible when the color turns green.",
-  "movingCups": "Moving Cups",
-  "movingCupsDesc": "Keep track of the target object as the cups move.",
-  "targetSum": "Target Sum",
-  "targetSumDesc": "Select numbers that add up to the target value.",
-  "abacusGame": "Abacus Game",
-  "abacusGameDesc": "Learn and calculate using a virtual abacus",
-  "abacusSettings": "Abacus Settings",
-  "columns": "Columns",
-  "gameMode": "Game Mode",
-  "abacusToNumber": "Abacus -> Number",
-  "numberToAbacus": "Number -> Abacus",
-  "submit": "Submit",
-  "digitSpan": "Digit Span",
-  "digitSpanDesc": "Memorize and recall number sequences",
-  "digitSpanForward": "Forward",
-  "digitSpanBackward": "Backward",
-  "digitSpanMode": "Mode",
-  "digitSpanEnterDigits": "Enter the digits in order",
-  "digitSpanEnterReverse": "Enter the digits in reverse order",
-  "digitSpanSequence": "Sequence Length: {count}",
+  "simonSays": "Саймон говорит",
+  "simonSaysDesc": "Запомните и повторите аудио-визуальную последовательность.",
+  "reactionTime": "Время реакции",
+  "reactionTimeDesc": "Нажмите как можно быстрее, когда цвет станет зелёным.",
+  "movingCups": "Движущиеся стаканы",
+  "movingCupsDesc": "Следите за целью, пока стаканы двигаются.",
+  "targetSum": "Целевая сумма",
+  "targetSumDesc": "Выберите числа, сумма которых равна целевому значению.",
+  "abacusGame": "Абак",
+  "abacusGameDesc": "Учитесь и считайте на виртуальном абаке",
+  "abacusSettings": "Настройки абака",
+  "columns": "Столбцы",
+  "gameMode": "Режим игры",
+  "abacusToNumber": "Абак -> Число",
+  "numberToAbacus": "Число -> Абак",
+  "submit": "Отправить",
+  "digitSpan": "Объём цифр",
+  "digitSpanDesc": "Запомните и повторите последовательность цифр",
+  "digitSpanForward": "Прямой",
+  "digitSpanBackward": "Обратный",
+  "digitSpanMode": "Режим",
+  "digitSpanEnterDigits": "Введите цифры по порядку",
+  "digitSpanEnterReverse": "Введите цифры в обратном порядке",
+  "digitSpanSequence": "Последовательность",
   "@digitSpanSequence": {
     "placeholders": {
       "count": {
@@ -613,7 +613,7 @@
       }
     }
   },
-  "digitSpanCorrectWas": "Correct answer: {answer}",
+  "digitSpanCorrectWas": "Правильный ответ",
   "@digitSpanCorrectWas": {
     "placeholders": {
       "answer": {
@@ -621,8 +621,8 @@
       }
     }
   },
-  "flashAnzan": "Flash Anzan",
-  "flashAnzanDesc": "Sum the flashing numbers in your head",
+  "flashAnzan": "Флэш-анзан",
+  "flashAnzanDesc": "Складывайте мигающие числа в уме",
   "flashAnzanNumbers": "Numbers: {count}",
   "@flashAnzanNumbers": {
     "placeholders": {
@@ -631,7 +631,7 @@
       }
     }
   },
-  "flashAnzanSpeed": "Flash Speed",
+  "flashAnzanSpeed": "Скорость (мс)",
   "flashAnzanYourSum": "Your Sum",
   "flashAnzanCorrectSum": "Correct sum: {sum}",
   "@flashAnzanCorrectSum": {
@@ -642,15 +642,15 @@
     }
   },
   "flashAnzanWatch": "Watch the numbers!",
-  "patternMatrix": "Pattern Matrix",
-  "patternMatrixDesc": "Find the missing piece in the pattern",
-  "patternMatrixPick": "Pick the piece that completes the pattern",
+  "patternMatrix": "Матрица паттернов",
+  "patternMatrixDesc": "Найдите недостающую фигуру в сетке",
+  "patternMatrixPick": "Выберите недостающий элемент",
   "patternMatrixCorrect": "Pattern solved!",
   "patternMatrixWrong": "Wrong pattern",
-  "numberSeries": "Number Series",
-  "numberSeriesDesc": "Find the next number in the sequence",
+  "numberSeries": "Числовой ряд",
+  "numberSeriesDesc": "Найдите следующее число в последовательности",
   "numberSeriesWhatNext": "What comes next?",
-  "numberSeriesHint": "Hint: Look for arithmetic, geometric, or alternating patterns",
+  "numberSeriesHint": "Подсказка",
   "cryptarithm": "Cryptarithm",
   "cryptarithmDesc": "Decode the letters into digits",
   "cryptarithmHint": "Each letter is a unique digit. Leading letters cannot be zero.",
@@ -700,8 +700,8 @@
       }
     }
   },
-  "mentalRotation": "Mental Rotation",
-  "mentalRotationDesc": "Find the rotated match of the shape",
+  "mentalRotation": "Мысленное вращение",
+  "mentalRotationDesc": "Совпадают ли фигуры после вращения?",
   "mentalRotationPrompt": "Which shape is the same, just rotated?",
   "mentalRotationMirror": "Mirror (Not a Match)",
   "arithmeticChain": "Arithmetic Chain",
@@ -718,8 +718,8 @@
       }
     }
   },
-  "yourAnswer": "Your Answer",
-  "enterNumber": "Enter a number",
+  "yourAnswer": "Ваш ответ",
+  "enterNumber": "Введите число",
   "next": "Next",
   "start": "Start",
   "roundLabel": "Round {current}/{total}",
@@ -741,8 +741,8 @@
       }
     }
   },
-  "discoMath": "Disco Math",
-  "discoMathDesc": "Track multi-color running totals in your head",
+  "discoMath": "Диско-математика",
+  "discoMathDesc": "Решайте задачи, пока элементы меняют цвет!",
   "discoMathHowTo": "How it works",
   "discoMathHowToBody": "Operations flash one by one, each in a color. Keep a separate running total per color. Apply each operation to that color's total (left-to-right, no PEMDAS). At the end, enter all totals.",
   "discoMathColors": "Colors: {count}",
@@ -945,7 +945,7 @@
       }
     }
   },
-  "loadingSoundFont": "Loading sound...",
+  "loadingSoundFont": "Загрузка банка звуков...",
   "randomizeInstrument": "Randomize Instrument",
   "randomizeInstrumentDesc": "Change instrument each round",
   "randomizeOctave": "Randomize Octave",
@@ -960,7 +960,7 @@
     }
   },
   "targetLabel": "Target",
-  "levelScore": "{game} (Score: {score})",
+  "levelScore": "Уровень {level} | Счёт: {score}",
   "@levelScore": {
     "placeholders": {
       "game": {
@@ -971,8 +971,8 @@
       }
     }
   },
-  "nextLevel": "Next Level",
-  "nextPuzzle": "Next Puzzle",
+  "nextLevel": "Следующий уровень",
+  "nextPuzzle": "Следующая задача",
   "continueLabel": "Continue",
   "resetShuffling": "Reset Shuffling",
   "readyRecallNow": "Ready! Recall Now",
@@ -1032,5 +1032,270 @@
         "type": "int"
       }
     }
-  }
+  },
+  "settings": "Настройки",
+  "synthesizerSettings": "Настройки синтезатора",
+  "chooseInstrument": "Выберите инструмент",
+  "score": "Счёт",
+  "streak": "Серия",
+  "watchTheBall": "Следите за шариком!",
+  "followTheCup": "Следите за стаканом!",
+  "whereIsIt": "Где он?",
+  "simonDidntSayIt": "Саймон не говорил!",
+  "averageReactionMs": "Среднее: {ms} мс",
+  "@averageReactionMs": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "wait": "Ждите...",
+  "tapWhenGreen": "Нажмите, когда станет зелёным",
+  "tap": "ЖМИ!",
+  "tapToContinue": "Нажмите, чтобы продолжить",
+  "tooSoon": "Слишком рано!",
+  "tapToTryAgain": "Нажмите, чтобы попробовать снова",
+  "attemptOf": "Попытка {current} из {total}",
+  "@attemptOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "beatOf": "Удар {current} / {total}",
+  "@beatOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tapsCount": "Нажатия: {current} / {total}",
+  "@tapsCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ready": "Готово",
+  "avgErrorSeconds": "Сред. ошибка: {seconds}с",
+  "@avgErrorSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "actual": "Фактически",
+  "errorLabel": "Ошибка",
+  "pointsShort": "Очки",
+  "abacusTarget": "Цель: {value}",
+  "@abacusTarget": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteKey": "УДАЛИТЬ",
+  "enterKey": "ВВОД",
+  "simonSaysPrompt": "Саймон говорит...",
+  "simonWatchListen": "Смотрите и слушайте...",
+  "simonRepeatPattern": "Повторите узор...",
+  "simonDoThis": "Сделайте так...",
+  "simonFollowMe": "Повторяйте за мной...",
+  "gameOverTitle": "Игра окончена",
+  "synthesizerSettingsLabel": "Настройки синтезатора",
+  "fontInter": "Inter",
+  "fontRoboto": "Roboto",
+  "fontPoppins": "Poppins",
+  "fontOrbitron": "Orbitron",
+  "fontLato": "Lato",
+  "timeSeconds": "Время: {seconds} с",
+  "@timeSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "casualPlay": "Свободная игра",
+  "gameOverExclaim": "Игра окончена!",
+  "yourFinalScorePoints": "Ваш итоговый счёт: {score} очков",
+  "@yourFinalScorePoints": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "completeExclaim": "Готово!",
+  "timeTakenSeconds": "Время: {seconds} сек.",
+  "@timeTakenSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "finalScoreLabel": "Итоговый счёт: {score}",
+  "@finalScoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "sortedGradientInMoves": "Вы отсортировали градиент за {moves} ходов!",
+  "@sortedGradientInMoves": {
+    "placeholders": {
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "factorizeThisNumber": "Разложите это число на множители",
+  "primesCountLabel": "{count} простых чисел",
+  "@primesCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "estimating": "Оценка...",
+  "result": "Результат",
+  "avgError": "Сред. ошибка",
+  "scorePts": "{score} очк.",
+  "@scorePts": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gameOverSolvedSummary": "Игра окончена!\nВы решили {puzzles} задач.\nИтоговый счёт: {score}",
+  "@gameOverSolvedSummary": {
+    "placeholders": {
+      "puzzles": {
+        "type": "int"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "nBackChallenge": "Задача {n}-Назад",
+  "@nBackChallenge": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "instrumentPiano": "Фортепиано",
+  "instrumentVibraphone": "Вибрафон",
+  "instrumentNylonGuitar": "Нейлоновая гитара",
+  "instrumentSynthLead": "Синт-лид",
+  "instrumentAccordion": "Аккордеон",
+  "instrumentViolin": "Скрипка",
+  "instrumentTrumpet": "Труба",
+  "instrumentFlute": "Флейта",
+  "currentSumValue": "Текущая сумма: {value}",
+  "@currentSumValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "levelLabelShort": "Уровень {level}",
+  "@levelLabelShort": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsShort": "{seconds} с",
+  "@secondsShort": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@nBackLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "millisecondsShort": "{ms} мс",
+  "@millisecondsShort": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsPerOp": "{seconds}с/оп",
+  "@secondsPerOp": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "baseToDecimalLabel": "Основание {base} → Десятичная",
+  "@baseToDecimalLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "decimalToBaseLabel": "Десятичная → Основание {base}",
+  "@decimalToBaseLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "@digitSpanLength": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@flashAnzanCorrectWas": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "@towerOfHanoiMovesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "appTitle": "Когнитивный сад"
 }

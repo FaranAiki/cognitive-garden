@@ -190,7 +190,7 @@ class _GradientSortScreenState extends State<GradientSortScreen> {
                       Column(
                         children: [
                           Text(
-                            l10n.movesCount(moves),
+                            l10n.movesCount(moves, moves),
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -282,10 +282,10 @@ class _GradientSortScreenState extends State<GradientSortScreen> {
                           ),
                         ),
                         const SizedBox(height: 8),
-                        Text(
-                          "You sorted the gradient in $moves moves!",
-                          style: theme.textTheme.bodyMedium,
-                        ),
+                    Text(
+                      l10n.sortedGradientInMoves(moves),
+                      style: theme.textTheme.bodyMedium,
+                    ),
                         const SizedBox(height: 20),
                         ElevatedButton(
                           onPressed: _nextLevel,

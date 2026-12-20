@@ -142,12 +142,12 @@ class _TargetSumScreenState extends State<TargetSumScreen> {
                   Icon(Icons.timer_off_outlined, size: 80, color: theme.colorScheme.error),
                   const SizedBox(height: 24),
                   Text(
-                    "Time's Up!",
+                    l10n.timeUp,
                     style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    "Score: $score",
+                    l10n.scoreLabel(score),
                     style: theme.textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 48),
@@ -208,7 +208,7 @@ class _TargetSumScreenState extends State<TargetSumScreen> {
                   children: [
                     Text(l10n.scoreLabel(score), style: theme.textTheme.titleLarge),
                     Text(
-                      "Target: $targetSum",
+                      '${l10n.targetLabel}: $targetSum',
                       style: theme.textTheme.headlineSmall?.copyWith(
                         fontWeight: FontWeight.w900,
                         color: const Color(0xFF38BDF8),
@@ -226,7 +226,7 @@ class _TargetSumScreenState extends State<TargetSumScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  "Current Sum: $currentSum",
+                  l10n.currentSumValue(currentSum),
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: currentSum > targetSum ? Colors.redAccent : Colors.white70,
                   ),

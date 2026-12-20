@@ -303,7 +303,7 @@ class _WordMemoryScreenState extends State<WordMemoryScreen> with SingleTickerPr
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '$timeLeft s',
+                    l10n.secondsShort(timeLeft),
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: timeLeft <= 3 ? Colors.redAccent : primary,
                       fontWeight: FontWeight.bold,

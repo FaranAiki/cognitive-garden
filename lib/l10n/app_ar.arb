@@ -1,38 +1,38 @@
 {
-  "miniGamesHub": "Cognitive Garden Hub",
-  "visualGames": "Visual Games",
-  "audioGames": "Audio Games",
-  "brainGames": "Brain Games",
-  "memoryGames": "Memory Games",
-  "spatialGames": "Spatial Games",
-  "tebakHexRgb": "Guess HEX/RGB",
-  "pointDiffSystem": "Color difference point system",
-  "tebakHexCmyk": "Guess HEX/CMYK",
-  "cmykChallenge": "CMYK color challenge",
-  "tebakHexRyb": "Guess HEX/RYB",
-  "rybChallenge": "RYB color challenge",
-  "perfectPitch": "Perfect Pitch",
-  "trainMusicPitch": "Train your music pitch hearing",
-  "brainReflex": "Brain Reflex",
-  "stroopTestDesc": "Stroop Test: Train focus & accuracy",
-  "target": "Target",
-  "yourResult": "Your Result",
-  "previewActive": "Preview Active",
-  "hidden": "Hidden",
-  "red": "Red",
-  "green": "Green",
-  "blue": "Blue",
-  "cyan": "Cyan",
-  "pink": "Pink",
-  "yellow": "Yellow",
-  "white": "White",
-  "difference": "Difference",
-  "playAgain": "Play Again",
-  "checkScore": "Check Score",
-  "gameSettings": "Game Settings",
-  "showUserPreview": "Show Your Color Preview",
-  "showTargetHex": "Show Target HEX Code",
-  "inputHexFor": "Input HEX for {label}",
+  "miniGamesHub": "مركز Cognitive Garden",
+  "visualGames": "ألعاب بصرية",
+  "audioGames": "ألعاب صوتية",
+  "brainGames": "ألعاب ذهنية",
+  "memoryGames": "ألعاب الذاكرة",
+  "spatialGames": "ألعاب مكانية",
+  "tebakHexRgb": "خمن HEX/RGB",
+  "pointDiffSystem": "نظام نقاط فرق اللون",
+  "tebakHexCmyk": "خمن HEX/CMYK",
+  "cmykChallenge": "تحدي ألوان CMYK",
+  "tebakHexRyb": "خمن HEX/RYB",
+  "rybChallenge": "تحدي ألوان RYB",
+  "perfectPitch": "الأذن المطلقة",
+  "trainMusicPitch": "درّب أذنك الموسيقية",
+  "brainReflex": "رد فعل ذهني",
+  "stroopTestDesc": "اختبار ستروب: درّب التركيز والدقة",
+  "target": "الهدف",
+  "yourResult": "نتيجتك",
+  "previewActive": "المعاينة مفعّلة",
+  "hidden": "مخفي",
+  "red": "أحمر",
+  "green": "أخضر",
+  "blue": "أزرق",
+  "cyan": "سماوي",
+  "pink": "وردي",
+  "yellow": "أصفر",
+  "white": "أبيض",
+  "difference": "الفرق",
+  "playAgain": "العب مجددًا",
+  "checkScore": "تحقق من النتيجة",
+  "gameSettings": "إعدادات اللعبة",
+  "showUserPreview": "إظهار معاينة لونك",
+  "showTargetHex": "إظهار كود HEX الهدف",
+  "inputHexFor": "أدخل HEX لـ {label}",
   "@inputHexFor": {
     "placeholders": {
       "label": {
@@ -40,13 +40,13 @@
       }
     }
   },
-  "hexHint": "e.g. FF or 80",
-  "cancel": "Cancel",
-  "ok": "Ok",
-  "perfectPitchTrainer": "Perfect Pitch Trainer",
-  "listenAndGuess": "Listen to the note and guess!",
-  "correct": "Correct!",
-  "wrongNote": "Wrong! It was {targetNote}",
+  "hexHint": "مثال FF أو 80",
+  "cancel": "إلغاء",
+  "ok": "حسنًا",
+  "perfectPitchTrainer": "مدرب الأذن المطلقة",
+  "listenAndGuess": "استمع إلى النغمة وخمّن!",
+  "correct": "صحيح!",
+  "wrongNote": "خطأ! كانت {targetNote}",
   "@wrongNote": {
     "placeholders": {
       "targetNote": {
@@ -54,9 +54,9 @@
       }
     }
   },
-  "nextNote": "Next note",
-  "brainReflexStroop": "Brain Reflex: Stroop",
-  "timeLabel": "Time: {timeLeft}",
+  "nextNote": "النغمة التالية",
+  "brainReflexStroop": "رد فعل ذهني: ستروب",
+  "timeLabel": "الوقت: {timeLeft}",
   "@timeLabel": {
     "placeholders": {
       "timeLeft": {
@@ -64,7 +64,7 @@
       }
     }
   },
-  "scoreLabel": "Score: {score}",
+  "scoreLabel": "النتيجة: {score}",
   "@scoreLabel": {
     "placeholders": {
       "score": {
@@ -72,19 +72,19 @@
       }
     }
   },
-  "pickInkColor": "Pick ink color",
-  "pickWordMeaning": "Pick word meaning",
-  "timeUp": "Time's up!",
-  "yourFinalScore": "Your Final Score:",
-  "tryAgain": "Try again",
-  "backToMenu": "Back to menu",
-  "language": "Language",
-  "selectLanguage": "Select Language",
-  "memorySequence": "Memory Sequence",
-  "memorySequenceDesc": "Remember and repeat the color sequence",
-  "watchSequence": "Watch the sequence!",
-  "yourTurn": "Your turn!",
-  "levelLabel": "Level: {level}",
+  "pickInkColor": "اختر لون الحبر",
+  "pickWordMeaning": "اختر معنى الكلمة",
+  "timeUp": "انتهى الوقت!",
+  "yourFinalScore": "نتيجتك النهائية:",
+  "tryAgain": "حاول مرة أخرى",
+  "backToMenu": "العودة للقائمة",
+  "language": "اللغة",
+  "selectLanguage": "اختر اللغة",
+  "memorySequence": "تسلسل الذاكرة",
+  "memorySequenceDesc": "احفظ وكرر تسلسل الألوان",
+  "watchSequence": "شاهد التسلسل...",
+  "yourTurn": "دورك! كرر التسلسل.",
+  "levelLabel": "المستوى: {level}",
   "@levelLabel": {
     "placeholders": {
       "level": {
@@ -92,27 +92,27 @@
       }
     }
   },
-  "tileCount": "Tile Count",
-  "gameSpeed": "Game Speed",
-  "fast": "Fast",
-  "medium": "Medium",
-  "slow": "Slow",
-  "superFast": "Super Fast",
-  "spatialIq": "Spatial IQ",
-  "spatialIqDesc": "Train mental rotation and 3D space cognition",
-  "gridSize": "Grid Size",
-  "optionsCount": "Options Count",
-  "matchRotatedShape": "Find the correct matching shape!",
-  "mazeGame": "Neon Maze",
-  "mazeGameDesc": "Find the correct path out of the neon grid",
-  "reachTheExit": "Reach the exit!",
-  "levelComplete": "Level Complete!",
-  "advancedSettings": "Advanced Settings",
-  "themeMode": "Theme Mode",
-  "dark": "Dark",
-  "light": "White / Light",
-  "fontStyle": "Font Style",
-  "fontSize": "Font Size: {percent}%",
+  "tileCount": "عدد المربعات",
+  "gameSpeed": "سرعة اللعبة",
+  "fast": "سريع",
+  "medium": "متوسط",
+  "slow": "بطيء",
+  "superFast": "سريع جدًا",
+  "spatialIq": "الذكاء المكاني",
+  "spatialIqDesc": "دوّر الشكل ثلاثي الأبعاد في ذهنك",
+  "gridSize": "حجم الشبكة",
+  "optionsCount": "الخيارات:",
+  "matchRotatedShape": "طابق الشكل المُدار",
+  "mazeGame": "المتاهة",
+  "mazeGameDesc": "اعثر على الطريق إلى المخرج",
+  "reachTheExit": "صل إلى المخرج!",
+  "levelComplete": "اكتمل المستوى!",
+  "advancedSettings": "إعدادات متقدمة",
+  "themeMode": "وضع السمة",
+  "dark": "داكن",
+  "light": "فاتح",
+  "fontStyle": "نمط الخط",
+  "fontSize": "حجم الخط",
   "@fontSize": {
     "placeholders": {
       "percent": {
@@ -120,12 +120,12 @@
       }
     }
   },
-  "suddenDeath": "Sudden Death (Hit = Die)",
-  "suddenDeathDesc": "Return to start position if you hit a wall",
-  "suddenDeathMessage": "Bummer! Sudden Death Activated - Back to Start!",
-  "memorizationMode": "Memorization Mode",
-  "memorizationModeDesc": "Walls disappear after countdown",
-  "memorizeMaze": "Memorize the Maze: {seconds} s",
+  "suddenDeath": "موت مفاجئ",
+  "suddenDeathDesc": "المس جدارًا وستعود إلى البداية",
+  "suddenDeathMessage": "اصطدمت بجدار! العودة للبداية.",
+  "memorizationMode": "وضع الحفظ",
+  "memorizationModeDesc": "احفظ المتاهة قبل أن تختفي الجدران!",
+  "memorizeMaze": "احفظ المتاهة! ({countdown})",
   "@memorizeMaze": {
     "placeholders": {
       "seconds": {
@@ -133,10 +133,10 @@
       }
     }
   },
-  "resetShowAgain": "Reset / Show Again",
-  "chimpGame": "Chimp Memory",
-  "chimpGameDesc": "Remember and tap hidden numbers in order",
-  "livesLabel": "Lives: {count}",
+  "resetShowAgain": "إعادة ضبط / عرض مجددًا",
+  "chimpGame": "اختبار الشمبانزي",
+  "chimpGameDesc": "تذكر ترتيب الأرقام ثم اضغطها بالتسلسل",
+  "livesLabel": "الأرواح: {lives}",
   "@livesLabel": {
     "placeholders": {
       "count": {
@@ -144,7 +144,7 @@
       }
     }
   },
-  "numbersCount": "Numbers: {count}",
+  "numbersCount": "الأرقام: {count}",
   "@numbersCount": {
     "placeholders": {
       "count": {
@@ -152,9 +152,9 @@
       }
     }
   },
-  "chimpTestStart": "Tap 1 to begin and hide numbers!",
-  "chimpTestInstructions": "Tap the squares in ascending order (1, 2, 3...)",
-  "gameOverChimp": "Game Over! Your final memory level was {level} numbers.",
+  "chimpTestStart": "ابدأ اختبار الشمبانزي",
+  "chimpTestInstructions": "اضغط الأرقام بالترتيب (1، 2، 3...).\nبعد ضغط 1 ستُخفى البقية.",
+  "gameOverChimp": "انتهت اللعبة",
   "@gameOverChimp": {
     "placeholders": {
       "level": {
@@ -162,12 +162,12 @@
       }
     }
   },
-  "blindMode": "Blind Mode",
-  "blindModeDesc": "Hide tile outlines after tapping 1",
-  "startingNumbers": "Starting Numbers",
-  "reflexGame": "Reflex Tap",
-  "reflexGameDesc": "Tap the glowing tiles as fast as you can",
-  "gameOverReflex": "Game Over! Your final score was {score}.",
+  "blindMode": "الوضع الأعمى",
+  "blindModeDesc": "تختفي الأرقام بعد أول نقرة صحيحة",
+  "startingNumbers": "أرقام البداية: {count}",
+  "reflexGame": "رد فعل الاتجاه",
+  "reflexGameDesc": "اسحب أو اضغط حسب تعليمات الاتجاه.",
+  "gameOverReflex": "انتهت اللعبة",
   "@gameOverReflex": {
     "placeholders": {
       "score": {
@@ -175,9 +175,9 @@
       }
     }
   },
-  "operatorGame": "Operator Rush",
-  "operatorGameDesc": "Find the missing math operators quickly",
-  "gameOverOperator": "Game Over! Your final score was {score}.",
+  "operatorGame": "عامل سريع",
+  "operatorGameDesc": "أكمل العوامل الرياضية المفقودة",
+  "gameOverOperator": "انتهت اللعبة",
   "@gameOverOperator": {
     "placeholders": {
       "score": {
@@ -185,16 +185,16 @@
       }
     }
   },
-  "numericalGames": "Numerical Games",
-  "game24": "Game 24",
-  "game24Desc": "Decide if cards can be combined to reach target",
-  "speedMath": "Speed Math",
-  "speedMathDesc": "Calculate fast flashing numbers & operators",
-  "hideOutlines": "Hide Outlines",
-  "hideOutlinesDesc": "Hide all grid outlines once numbers disappear",
-  "game24Yes": "Yes",
-  "game24No": "No",
-  "game24CanBeMade": "Can you make {target}?",
+  "numericalGames": "ألعاب رقمية",
+  "game24": "لعبة 24",
+  "game24Desc": "اجمع 4 أرقام لتحصل على 24",
+  "speedMath": "حساب سريع",
+  "speedMathDesc": "حل أكبر عدد ممكن من المسائل",
+  "hideOutlines": "إخفاء الحدود",
+  "hideOutlinesDesc": "إخفاء المربعات الفارغة لزيادة التحدي",
+  "game24Yes": "نعم (24)",
+  "game24No": "لا",
+  "game24CanBeMade": "هل يمكن تكوين 24؟",
   "@game24CanBeMade": {
     "placeholders": {
       "target": {
@@ -202,7 +202,7 @@
       }
     }
   },
-  "game24CorrectSolvable": "Correct! Here is a solution:\n{solution}",
+  "game24CorrectSolvable": "صحيح! يمكن تكوين 24.",
   "@game24CorrectSolvable": {
     "placeholders": {
       "solution": {
@@ -210,8 +210,8 @@
       }
     }
   },
-  "game24CorrectUnsolvable": "Correct! No solution exists.",
-  "game24WrongSolvable": "Wrong! It is possible. Solution:\n{solution}",
+  "game24CorrectUnsolvable": "صحيح! لا يمكن تكوين 24.",
+  "game24WrongSolvable": "خطأ! في الواقع يمكن تكوين 24.",
   "@game24WrongSolvable": {
     "placeholders": {
       "solution": {
@@ -219,13 +219,13 @@
       }
     }
   },
-  "game24WrongUnsolvable": "Wrong! No mathematical solution exists.",
-  "diceGame": "Spatial Dice",
-  "diceGameDesc": "Find the valid dice where opposite faces sum to 7",
-  "diceGameInstruction": "Rotate the dice to inspect all faces. Opposite faces must sum to 7!",
-  "all": "All",
-  "scoreboard": "Scoreboard",
-  "highScore": "High Score: {score}",
+  "game24WrongUnsolvable": "خطأ! لا يمكن تكوين 24.",
+  "diceGame": "عد النرد",
+  "diceGameDesc": "احسب مجموع نقاط النرد بأسرع ما يمكن",
+  "diceGameInstruction": "ما المجموع؟",
+  "all": "الكل",
+  "scoreboard": "لوحة النتائج",
+  "highScore": "أعلى نتيجة",
   "@highScore": {
     "placeholders": {
       "score": {
@@ -233,16 +233,16 @@
       }
     }
   },
-  "noScoresYet": "No scores recorded yet!",
-  "allowRotation": "Allow Rotation",
-  "allowRotationDesc": "Disable to prevent rotating the shapes",
-  "showGrid": "Show Grid Boundaries",
+  "noScoresYet": "لا توجد نتائج بعد!",
+  "allowRotation": "السماح بالتدوير",
+  "allowRotationDesc": "قد يكون الشكل المطلوب مطابقته مُدارًا",
+  "showGrid": "إظهار شبكة ثلاثية الأبعاد",
   "showGridDesc": "Show neon grid lines to help visualize blocks",
   "schulteGame": "Schulte Focus",
   "schulteGameDesc": "Tap numbers in order as fast as possible to train focus",
   "schulteOrder": "Number Order",
-  "ascending": "Ascending",
-  "descending": "Descending",
+  "ascending": "تصاعدي",
+  "descending": "تنازلي",
   "gridColorMode": "Color Mode",
   "monochrome": "Monochrome",
   "rainbow": "Rainbow",
@@ -268,11 +268,11 @@
   "rhythmSyncTap": "Tap on beats 4, 5, 6, 7, 8!",
   "gradientSort": "Gradient Sort",
   "gradientSortDesc": "Arrange colors to form a smooth transition",
-  "oddOneOut": "Odd One Out",
-  "oddOneOutDesc": "Find the box with a slightly different color",
+  "oddOneOut": "المختلف",
+  "oddOneOutDesc": "اعثر على اللون المختلف قبل انتهاء الوقت",
   "shadowMatching": "Shadow Matching",
   "shadowMatchingDesc": "Match the 3D object to its correct 2D shadow",
-  "movesCount": "Moves: {count}",
+  "movesCount": "الحركات: {moves}",
   "@movesCount": {
     "placeholders": {
       "count": {
@@ -291,9 +291,9 @@
   "shadowTop": "Top",
   "shadowFront": "Front",
   "shadowSide": "Side",
-  "colorMemory": "Color Memory",
-  "colorMemoryDesc": "Memorize the sequence of colors and match them from similar options",
-  "memorizeColors": "Memorize the colors!",
+  "colorMemory": "ذاكرة الألوان",
+  "colorMemoryDesc": "احفظ الألوان ثم اختر المطابقة الصحيحة",
+  "memorizeColors": "احفظ الألوان!",
   "selectColorForSlot": "Select color for slot {slot}",
   "@selectColorForSlot": {
     "placeholders": {
@@ -344,7 +344,7 @@
       }
     }
   },
-  "finalScorePoints": "Final Score: {score} points",
+  "finalScorePoints": "النتيجة النهائية: {score} نقطة",
   "@finalScorePoints": {
     "placeholders": {
       "score": {
@@ -352,7 +352,7 @@
       }
     }
   },
-  "gameOver": "Game Over!",
+  "gameOver": "انتهت اللعبة!",
   "wrong": "Wrong!",
   "wrongWithCorrect": "Wrong! Correct answer: {answer}",
   "@wrongWithCorrect": {
@@ -375,7 +375,7 @@
     }
   },
   "flashSpeed": "Flash Speed",
-  "speedSlow": "Slow ({time}s)",
+  "speedSlow": "بطيء ({time}ث)",
   "@speedSlow": {
     "placeholders": {
       "time": {
@@ -383,7 +383,7 @@
       }
     }
   },
-  "speedNormal": "Normal ({time}s)",
+  "speedNormal": "عادي ({time}ث)",
   "@speedNormal": {
     "placeholders": {
       "time": {
@@ -391,7 +391,7 @@
       }
     }
   },
-  "speedFast": "Fast ({time}s)",
+  "speedFast": "سريع ({time}ث)",
   "@speedFast": {
     "placeholders": {
       "time": {
@@ -407,7 +407,7 @@
       }
     }
   },
-  "startGame": "Start Game",
+  "startGame": "ابدأ اللعبة",
   "getReady": "Get Ready!",
   "tempoLabel": "Tempo: {bpm} BPM",
   "@tempoLabel": {
@@ -453,8 +453,8 @@
   },
   "whatIsResult": "What is the final result?",
   "activeRules": "Active Color Rules",
-  "nBack": "N-Back",
-  "nBackDesc": "Test working memory by identifying if the current position matches N steps ago",
+  "nBack": "ن-باك",
+  "nBackDesc": "اختبر ذاكرة العمل بتذكر N خطوات للخلف",
   "nBackLevel": "N-Back Level",
   "nBackHowTo": "Each round, a square lights up on the grid. Press 'Match' if the current position matches the position from {n} steps ago.",
   "@nBackHowTo": {
@@ -534,7 +534,7 @@
   "speedCountWatch": "Watch carefully!",
   "speedCountHowMany": "How many dots were there?",
   "speedCountEasy": "Easy",
-  "speedCountNormal": "Normal",
+  "speedCountNormal": "عادي",
   "speedCountHard": "Hard",
   "speedCountFlashTime": "Flash duration: {ms}ms",
   "@speedCountFlashTime": {
@@ -544,12 +544,12 @@
       }
     }
   },
-  "soundIntervalGame": "Sound Interval Trainer",
-  "soundIntervalGameDesc": "Train your ears by identifying the musical interval between two notes",
-  "playInterval": "Play Interval",
-  "firstNote": "First Note",
-  "secondNote": "Second Note",
-  "correctInterval": "Correct! It was {interval}",
+  "soundIntervalGame": "الفاصل الموسيقي",
+  "soundIntervalGameDesc": "خمّن الفاصل بين نغمتين",
+  "playInterval": "تشغيل الفاصل",
+  "firstNote": "النغمة الأولى",
+  "secondNote": "النغمة الثانية",
+  "correctInterval": "صحيح! كان {interval}",
   "@correctInterval": {
     "placeholders": {
       "interval": {
@@ -557,7 +557,7 @@
       }
     }
   },
-  "wrongInterval": "Wrong! It was {interval}",
+  "wrongInterval": "خطأ! كان {interval}",
   "@wrongInterval": {
     "placeholders": {
       "interval": {
@@ -565,39 +565,39 @@
       }
     }
   },
-  "nextInterval": "Next Interval",
-  "intervalAscending": "Ascending",
-  "intervalDescending": "Descending",
-  "intervalDirection": "Play Direction",
-  "minor2nd": "Minor 2nd",
-  "major2nd": "Major 2nd",
-  "minor3rd": "Minor 3rd",
-  "major3rd": "Major 3rd",
-  "perfect4th": "Perfect 4th",
-  "tritone": "Tritone",
-  "perfect5th": "Perfect 5th",
-  "minor6th": "Minor 6th",
-  "major6th": "Major 6th",
-  "minor7th": "Minor 7th",
-  "major7th": "Major 7th",
-  "perfectOctave": "Perfect Octave",
+  "nextInterval": "الفاصل التالي",
+  "intervalAscending": "تصاعدي",
+  "intervalDescending": "تنازلي",
+  "intervalDirection": "الاتجاه",
+  "minor2nd": "ثانية صغيرة",
+  "major2nd": "ثانية كبيرة",
+  "minor3rd": "ثالثة صغيرة",
+  "major3rd": "ثالثة كبيرة",
+  "perfect4th": "رابعة تامة",
+  "tritone": "تريتون",
+  "perfect5th": "خامسة تامة",
+  "minor6th": "سادسة صغيرة",
+  "major6th": "سادسة كبيرة",
+  "minor7th": "سابعة صغيرة",
+  "major7th": "سابعة كبيرة",
+  "perfectOctave": "أوكتاف تام",
   "search": "بحث",
-  "simonSays": "Simon Says",
-  "simonSaysDesc": "Memorize and repeat the audio-visual sequence.",
-  "reactionTime": "Reaction Time",
-  "reactionTimeDesc": "Tap as quickly as possible when the color turns green.",
-  "movingCups": "Moving Cups",
-  "movingCupsDesc": "Keep track of the target object as the cups move.",
-  "targetSum": "Target Sum",
-  "targetSumDesc": "Select numbers that add up to the target value.",
-  "abacusGame": "Abacus Game",
-  "abacusGameDesc": "Learn and calculate using a virtual abacus",
-  "abacusSettings": "Abacus Settings",
-  "columns": "Columns",
-  "gameMode": "Game Mode",
-  "abacusToNumber": "Abacus -> Number",
-  "numberToAbacus": "Number -> Abacus",
-  "submit": "Submit",
+  "simonSays": "سايمون يقول",
+  "simonSaysDesc": "احفظ وكرر التسلسل السمعي البصري.",
+  "reactionTime": "زمن رد الفعل",
+  "reactionTimeDesc": "اضغط بأسرع ما يمكن عندما يتحول اللون إلى الأخضر.",
+  "movingCups": "الأكواب المتحركة",
+  "movingCupsDesc": "تتبع الهدف بينما تتحرك الأكواب.",
+  "targetSum": "المجموع المستهدف",
+  "targetSumDesc": "اختر أرقامًا مجموعها يساوي القيمة المستهدفة.",
+  "abacusGame": "المعداد",
+  "abacusGameDesc": "تعلّم واحسب باستخدام عداد افتراضي",
+  "abacusSettings": "إعدادات المعداد",
+  "columns": "الأعمدة",
+  "gameMode": "وضع اللعب",
+  "abacusToNumber": "معداد -> رقم",
+  "numberToAbacus": "رقم -> عداد",
+  "submit": "إرسال",
   "digitSpan": "Digit Span",
   "digitSpanDesc": "Memorize and recall number sequences",
   "digitSpanForward": "Forward",
@@ -718,8 +718,8 @@
       }
     }
   },
-  "yourAnswer": "Your Answer",
-  "enterNumber": "Enter a number",
+  "yourAnswer": "إجابتك",
+  "enterNumber": "أدخل رقمًا",
   "next": "Next",
   "start": "Start",
   "roundLabel": "Round {current}/{total}",
@@ -741,8 +741,8 @@
       }
     }
   },
-  "discoMath": "Disco Math",
-  "discoMathDesc": "Track multi-color running totals in your head",
+  "discoMath": "رياضيات الديسكو",
+  "discoMathDesc": "حل المسائل بينما تتغير ألوان العناصر!",
   "discoMathHowTo": "How it works",
   "discoMathHowToBody": "Operations flash one by one, each in a color. Keep a separate running total per color. Apply each operation to that color's total (left-to-right, no PEMDAS). At the end, enter all totals.",
   "discoMathColors": "Colors: {count}",
@@ -945,7 +945,7 @@
       }
     }
   },
-  "loadingSoundFont": "Loading sound...",
+  "loadingSoundFont": "جارٍ تحميل بنك الأصوات...",
   "randomizeInstrument": "Randomize Instrument",
   "randomizeInstrumentDesc": "Change instrument each round",
   "randomizeOctave": "Randomize Octave",
@@ -960,7 +960,7 @@
     }
   },
   "targetLabel": "Target",
-  "levelScore": "{game} (Score: {score})",
+  "levelScore": "المستوى {level} | النتيجة: {score}",
   "@levelScore": {
     "placeholders": {
       "game": {
@@ -971,8 +971,8 @@
       }
     }
   },
-  "nextLevel": "Next Level",
-  "nextPuzzle": "Next Puzzle",
+  "nextLevel": "المستوى التالي",
+  "nextPuzzle": "اللغز التالي",
   "continueLabel": "Continue",
   "resetShuffling": "Reset Shuffling",
   "readyRecallNow": "Ready! Recall Now",
@@ -1032,5 +1032,249 @@
         "type": "int"
       }
     }
-  }
+  },
+  "settings": "الإعدادات",
+  "synthesizerSettings": "إعدادات المُركِّب الصوتي",
+  "chooseInstrument": "اختر آلة",
+  "score": "النتيجة",
+  "streak": "سلسلة",
+  "watchTheBall": "راقب الكرة!",
+  "followTheCup": "اتبع الكوب!",
+  "whereIsIt": "أين هي؟",
+  "simonDidntSayIt": "سايمون لم يقل!",
+  "averageReactionMs": "المتوسط: {ms} مللي ثانية",
+  "@averageReactionMs": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "wait": "انتظر...",
+  "tapWhenGreen": "اضغط عندما يتحول للأخضر",
+  "tap": "اضغط!",
+  "tapToContinue": "اضغط للمتابعة",
+  "tooSoon": "مبكر جدًا!",
+  "tapToTryAgain": "اضغط للمحاولة مرة أخرى",
+  "attemptOf": "المحاولة {current} من {total}",
+  "@attemptOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "beatOf": "النغمة {current} / {total}",
+  "@beatOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tapsCount": "النقرات: {current} / {total}",
+  "@tapsCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ready": "جاهز",
+  "avgErrorSeconds": "متوسط الخطأ: {seconds}ث",
+  "@avgErrorSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "actual": "الفعلي",
+  "errorLabel": "الخطأ",
+  "pointsShort": "نقاط",
+  "abacusTarget": "الهدف: {value}",
+  "@abacusTarget": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteKey": "حذف",
+  "enterKey": "إدخال",
+  "simonSaysPrompt": "سايمون يقول...",
+  "simonWatchListen": "شاهد واستمع...",
+  "simonRepeatPattern": "كرّر النمط...",
+  "simonDoThis": "افعل هذا...",
+  "simonFollowMe": "اتبعني...",
+  "gameOverTitle": "انتهت اللعبة",
+  "synthesizerSettingsLabel": "إعدادات المُركِّب الصوتي",
+  "fontInter": "Inter",
+  "fontRoboto": "Roboto",
+  "fontPoppins": "Poppins",
+  "fontOrbitron": "Orbitron",
+  "fontLato": "Lato",
+  "timeSeconds": "الوقت: {seconds} ث",
+  "@timeSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "casualPlay": "لعب حر",
+  "gameOverExclaim": "انتهت اللعبة!",
+  "yourFinalScorePoints": "نتيجتك النهائية: {score} نقطة",
+  "@yourFinalScorePoints": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "completeExclaim": "اكتمل!",
+  "timeTakenSeconds": "الوقت المستغرق: {seconds} ثانية",
+  "@timeTakenSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "finalScoreLabel": "النتيجة النهائية: {score}",
+  "@finalScoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "sortedGradientInMoves": "لقد رتبت التدرج في {moves} حركات!",
+  "@sortedGradientInMoves": {
+    "placeholders": {
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "factorizeThisNumber": "حلّل هذا العدد",
+  "primesCountLabel": "{count} أعداد أولية",
+  "@primesCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "estimating": "جارٍ التقدير...",
+  "result": "النتيجة",
+  "avgError": "متوسط الخطأ",
+  "scorePts": "{score} نقطة",
+  "@scorePts": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gameOverSolvedSummary": "انتهت اللعبة!\nلقد حللت {puzzles} ألغاز.\nالنتيجة النهائية: {score}",
+  "@gameOverSolvedSummary": {
+    "placeholders": {
+      "puzzles": {
+        "type": "int"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "nBackChallenge": "تحدي {n}-Back",
+  "@nBackChallenge": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "instrumentPiano": "بيانو",
+  "instrumentVibraphone": "فيبرافون",
+  "instrumentNylonGuitar": "غيتار نايلون",
+  "instrumentSynthLead": "سينث ليد",
+  "instrumentAccordion": "أكورديون",
+  "instrumentViolin": "كمان",
+  "instrumentTrumpet": "بوق",
+  "instrumentFlute": "ناي",
+  "currentSumValue": "المجموع الحالي: {value}",
+  "@currentSumValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "levelLabelShort": "المستوى {level}",
+  "@levelLabelShort": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsShort": "{seconds} ث",
+  "@secondsShort": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@nBackLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "millisecondsShort": "{ms} مللي ثانية",
+  "@millisecondsShort": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsPerOp": "{seconds}ث/عملية",
+  "@secondsPerOp": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "baseToDecimalLabel": "الأساس {base} → عشري",
+  "@baseToDecimalLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "decimalToBaseLabel": "عشري → الأساس {base}",
+  "@decimalToBaseLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "appTitle": "الحديقة المعرفية"
 }

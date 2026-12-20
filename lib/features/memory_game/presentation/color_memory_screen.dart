@@ -558,7 +558,7 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              "Game Over!",
+                              l10n.gameOverExclaim,
                               style: theme.textTheme.titleLarge?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: Colors.redAccent,
@@ -566,7 +566,7 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              "Your final score: $score points",
+                              l10n.yourFinalScorePoints(score),
                               style: theme.textTheme.bodyMedium,
                             ),
                             const SizedBox(height: 20),

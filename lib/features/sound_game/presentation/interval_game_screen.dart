@@ -39,15 +39,29 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
   ];
 
   final List<Map<String, dynamic>> instruments = const [
-    {'id': 0, 'name': 'Grand Piano', 'icon': Icons.piano},
-    {'id': 11, 'name': 'Vibraphone', 'icon': Icons.music_note},
-    {'id': 24, 'name': 'Nylon Guitar', 'icon': Icons.music_video},
-    {'id': 80, 'name': 'Synth Lead', 'icon': Icons.keyboard},
-    {'id': 21, 'name': 'Accordion', 'icon': Icons.piano_off},
-    {'id': 40, 'name': 'Violin', 'icon': Icons.music_note_outlined},
-    {'id': 56, 'name': 'Trumpet', 'icon': Icons.audiotrack},
-    {'id': 73, 'name': 'Flute', 'icon': Icons.waves},
+    {'id': 0, 'nameKey': 'piano', 'icon': Icons.piano},
+    {'id': 11, 'nameKey': 'vibraphone', 'icon': Icons.music_note},
+    {'id': 24, 'nameKey': 'nylonGuitar', 'icon': Icons.music_video},
+    {'id': 80, 'nameKey': 'synthLead', 'icon': Icons.keyboard},
+    {'id': 21, 'nameKey': 'accordion', 'icon': Icons.piano_off},
+    {'id': 40, 'nameKey': 'violin', 'icon': Icons.music_note_outlined},
+    {'id': 56, 'nameKey': 'trumpet', 'icon': Icons.audiotrack},
+    {'id': 73, 'nameKey': 'flute', 'icon': Icons.waves},
   ];
+
+  String _instrumentName(AppLocalizations l10n, String key) {
+    return switch (key) {
+      'piano' => l10n.instrumentPiano,
+      'vibraphone' => l10n.instrumentVibraphone,
+      'nylonGuitar' => l10n.instrumentNylonGuitar,
+      'synthLead' => l10n.instrumentSynthLead,
+      'accordion' => l10n.instrumentAccordion,
+      'violin' => l10n.instrumentViolin,
+      'trumpet' => l10n.instrumentTrumpet,
+      'flute' => l10n.instrumentFlute,
+      _ => key,
+    };
+  }
 
   late IntervalInfo correctIntervalInfo;
   late int note1MidiKey;
@@ -280,8 +294,8 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      _StatTile(label: "Score", value: "$score", color: neonBlue),
-                      _StatTile(label: "Streak", value: "$streak🔥", color: Colors.orangeAccent),
+                      _StatTile(label: l10n.score, value: "$score", color: neonBlue),
+                      _StatTile(label: l10n.streak, value: "$streak🔥", color: Colors.orangeAccent),
                     ],
                   ),
                   const SizedBox(height: 24),
@@ -298,15 +312,15 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          "Settings",
-                          style: TextStyle(color: neonBlue, fontWeight: FontWeight.bold, fontSize: 14),
+                        Text(
+                          l10n.settings,
+                          style: const TextStyle(color: neonBlue, fontWeight: FontWeight.bold, fontSize: 14),
                         ),
                         const SizedBox(height: 12),
                         // Scrollable Instruments List
-                        const Text(
-                          "Choose Instrument",
-                          style: TextStyle(color: Colors.white70, fontSize: 12),
+                        Text(
+                          l10n.chooseInstrument,
+                          style: const TextStyle(color: Colors.white70, fontSize: 12),
                         ),
                         const SizedBox(height: 8),
                         SizedBox(
@@ -324,7 +338,7 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
                                       size: 16, 
                                       color: isSelected ? Colors.black : Colors.white70
                                     ),
-                                    label: Text(inst['name'] as String),
+                                    label: Text(_instrumentName(l10n, inst['nameKey'] as String)),
                                     selected: isSelected,
                                     selectedColor: neonBlue,
                                     backgroundColor: Colors.white.withOpacity(0.05),

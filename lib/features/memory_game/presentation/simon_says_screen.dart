@@ -40,7 +40,9 @@ class _SimonSaysScreenState extends State<SimonSaysScreen> {
   @override
   void initState() {
     super.initState();
-    _startNewGame();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _startNewGame();
+    });
   }
   
   @override
@@ -60,6 +62,7 @@ class _SimonSaysScreenState extends State<SimonSaysScreen> {
   }
 
   void _nextRound() {
+    final l10n = AppLocalizations.of(context)!;
     setState(() {
       sequence.add(_random.nextInt(gridCount));
       userSequenceIndex = 0;
@@ -67,13 +70,13 @@ class _SimonSaysScreenState extends State<SimonSaysScreen> {
       // 30% chance it's a trick
       isSimonSays = _random.nextDouble() > 0.3;
       if (isSimonSays) {
-        promptText = "Simon says...";
+        promptText = l10n.simonSaysPrompt;
       } else {
-        List<String> tricks = [
-          "Watch and listen...",
-          "Repeat the pattern...",
-          "Do this...",
-          "Follow me..."
+        final tricks = <String>[
+          l10n.simonWatchListen,
+          l10n.simonRepeatPattern,
+          l10n.simonDoThis,
+          l10n.simonFollowMe,
         ];
         promptText = tricks[_random.nextInt(tricks.length)];
       }
@@ -199,13 +202,13 @@ class _SimonSaysScreenState extends State<SimonSaysScreen> {
                   const SizedBox(height: 24),
                   Text(
                     !isSimonSays && userSequenceIndex == 0 
-                        ? "Simon didn't say it!" 
-                        : "Game Over",
+                        ? l10n.simonDidntSayIt 
+                        : l10n.gameOverTitle,
                     style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    "Score: $score",
+                    l10n.scoreLabel(score),
                     style: theme.textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 48),
@@ -246,7 +249,7 @@ class _SimonSaysScreenState extends State<SimonSaysScreen> {
                 Text(l10n.scoreLabel(score), style: theme.textTheme.headlineSmall),
                 const SizedBox(height: 16),
                 Text(
-                  isPlayingSequence ? promptText : "Your turn!",
+                  isPlayingSequence ? promptText : l10n.yourTurn,
                   style: theme.textTheme.headlineMedium?.copyWith(
                     color: isPlayingSequence ? Colors.orangeAccent : Colors.greenAccent,
                     fontWeight: FontWeight.bold,

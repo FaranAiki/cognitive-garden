@@ -428,7 +428,7 @@ class _AnagramScreenState extends State<AnagramScreen> {
                   color: timeLeft <= 10 ? Colors.redAccent.withOpacity(0.2) : primary.withOpacity(0.15),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text('${timeLeft}s',
+                child: Text(l10n.secondsShort(timeLeft),
                     style: TextStyle(color: timeLeft <= 10 ? Colors.redAccent : primary, fontWeight: FontWeight.bold)),
               ),
             ],

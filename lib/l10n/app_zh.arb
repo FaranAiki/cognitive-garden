@@ -1,5 +1,5 @@
 {
-  "miniGamesHub": "Cognitive Garden Hub",
+  "miniGamesHub": "Cognitive Garden 中心",
   "visualGames": "视觉游戏",
   "audioGames": "音频游戏",
   "brainGames": "益智游戏",
@@ -582,30 +582,30 @@
   "major7th": "大七度",
   "perfectOctave": "纯八度",
   "search": "搜索",
-  "simonSays": "Simon Says",
-  "simonSaysDesc": "Memorize and repeat the audio-visual sequence.",
-  "reactionTime": "Reaction Time",
-  "reactionTimeDesc": "Tap as quickly as possible when the color turns green.",
-  "movingCups": "Moving Cups",
-  "movingCupsDesc": "Keep track of the target object as the cups move.",
-  "targetSum": "Target Sum",
-  "targetSumDesc": "Select numbers that add up to the target value.",
-  "abacusGame": "Abacus Game",
-  "abacusGameDesc": "Learn and calculate using a virtual abacus",
-  "abacusSettings": "Abacus Settings",
-  "columns": "Columns",
-  "gameMode": "Game Mode",
-  "abacusToNumber": "Abacus -> Number",
-  "numberToAbacus": "Number -> Abacus",
-  "submit": "Submit",
-  "digitSpan": "Digit Span",
-  "digitSpanDesc": "Memorize and recall number sequences",
-  "digitSpanForward": "Forward",
-  "digitSpanBackward": "Backward",
-  "digitSpanMode": "Mode",
-  "digitSpanEnterDigits": "Enter the digits in order",
-  "digitSpanEnterReverse": "Enter the digits in reverse order",
-  "digitSpanSequence": "Sequence Length: {count}",
+  "simonSays": "西蒙说",
+  "simonSaysDesc": "记住并重复视听序列。",
+  "reactionTime": "反应时间",
+  "reactionTimeDesc": "颜色变绿时尽快点击。",
+  "movingCups": "移动杯子",
+  "movingCupsDesc": "杯子移动时跟踪目标物体。",
+  "targetSum": "目标和",
+  "targetSumDesc": "选择相加等于目标值的数字。",
+  "abacusGame": "算盘",
+  "abacusGameDesc": "使用虚拟算盘学习和计算",
+  "abacusSettings": "算盘设置",
+  "columns": "列数",
+  "gameMode": "游戏模式",
+  "abacusToNumber": "算盘 -> 数字",
+  "numberToAbacus": "数字 -> 算盘",
+  "submit": "提交",
+  "digitSpan": "数字广度",
+  "digitSpanDesc": "记住并重复数字序列",
+  "digitSpanForward": "顺序",
+  "digitSpanBackward": "倒序",
+  "digitSpanMode": "模式",
+  "digitSpanEnterDigits": "按顺序输入数字",
+  "digitSpanEnterReverse": "按倒序输入数字",
+  "digitSpanSequence": "序列",
   "@digitSpanSequence": {
     "placeholders": {
       "count": {
@@ -613,7 +613,7 @@
       }
     }
   },
-  "digitSpanCorrectWas": "Correct answer: {answer}",
+  "digitSpanCorrectWas": "正确答案",
   "@digitSpanCorrectWas": {
     "placeholders": {
       "answer": {
@@ -621,8 +621,8 @@
       }
     }
   },
-  "flashAnzan": "Flash Anzan",
-  "flashAnzanDesc": "Sum the flashing numbers in your head",
+  "flashAnzan": "闪电心算",
+  "flashAnzanDesc": "在脑中累加闪现的数字",
   "flashAnzanNumbers": "Numbers: {count}",
   "@flashAnzanNumbers": {
     "placeholders": {
@@ -631,7 +631,7 @@
       }
     }
   },
-  "flashAnzanSpeed": "Flash Speed",
+  "flashAnzanSpeed": "速度（毫秒）",
   "flashAnzanYourSum": "Your Sum",
   "flashAnzanCorrectSum": "Correct sum: {sum}",
   "@flashAnzanCorrectSum": {
@@ -642,15 +642,15 @@
     }
   },
   "flashAnzanWatch": "Watch the numbers!",
-  "patternMatrix": "Pattern Matrix",
-  "patternMatrixDesc": "Find the missing piece in the pattern",
-  "patternMatrixPick": "Pick the piece that completes the pattern",
+  "patternMatrix": "图形矩阵",
+  "patternMatrixDesc": "找出网格中缺失的图形",
+  "patternMatrixPick": "选择缺失的一块",
   "patternMatrixCorrect": "Pattern solved!",
   "patternMatrixWrong": "Wrong pattern",
-  "numberSeries": "Number Series",
-  "numberSeriesDesc": "Find the next number in the sequence",
+  "numberSeries": "数字序列",
+  "numberSeriesDesc": "找出序列中的下一个数字",
   "numberSeriesWhatNext": "What comes next?",
-  "numberSeriesHint": "Hint: Look for arithmetic, geometric, or alternating patterns",
+  "numberSeriesHint": "提示",
   "cryptarithm": "Cryptarithm",
   "cryptarithmDesc": "Decode the letters into digits",
   "cryptarithmHint": "Each letter is a unique digit. Leading letters cannot be zero.",
@@ -700,8 +700,8 @@
       }
     }
   },
-  "mentalRotation": "Mental Rotation",
-  "mentalRotationDesc": "Find the rotated match of the shape",
+  "mentalRotation": "心理旋转",
+  "mentalRotationDesc": "旋转后形状是否相同？",
   "mentalRotationPrompt": "Which shape is the same, just rotated?",
   "mentalRotationMirror": "Mirror (Not a Match)",
   "arithmeticChain": "Arithmetic Chain",
@@ -718,8 +718,8 @@
       }
     }
   },
-  "yourAnswer": "Your Answer",
-  "enterNumber": "Enter a number",
+  "yourAnswer": "你的答案",
+  "enterNumber": "输入数字",
   "next": "Next",
   "start": "Start",
   "roundLabel": "Round {current}/{total}",
@@ -741,8 +741,8 @@
       }
     }
   },
-  "discoMath": "Disco Math",
-  "discoMathDesc": "Track multi-color running totals in your head",
+  "discoMath": "迪斯科数学",
+  "discoMathDesc": "在元素变色时解题！",
   "discoMathHowTo": "How it works",
   "discoMathHowToBody": "Operations flash one by one, each in a color. Keep a separate running total per color. Apply each operation to that color's total (left-to-right, no PEMDAS). At the end, enter all totals.",
   "discoMathColors": "Colors: {count}",
@@ -945,7 +945,7 @@
       }
     }
   },
-  "loadingSoundFont": "Loading sound...",
+  "loadingSoundFont": "正在加载音色库...",
   "randomizeInstrument": "Randomize Instrument",
   "randomizeInstrumentDesc": "Change instrument each round",
   "randomizeOctave": "Randomize Octave",
@@ -960,7 +960,7 @@
     }
   },
   "targetLabel": "Target",
-  "levelScore": "{game} (Score: {score})",
+  "levelScore": "等级 {level} | 分数：{score}",
   "@levelScore": {
     "placeholders": {
       "game": {
@@ -971,8 +971,8 @@
       }
     }
   },
-  "nextLevel": "Next Level",
-  "nextPuzzle": "Next Puzzle",
+  "nextLevel": "下一关",
+  "nextPuzzle": "下一题",
   "continueLabel": "Continue",
   "resetShuffling": "Reset Shuffling",
   "readyRecallNow": "Ready! Recall Now",
@@ -1032,5 +1032,270 @@
         "type": "int"
       }
     }
-  }
+  },
+  "settings": "设置",
+  "synthesizerSettings": "合成器设置",
+  "chooseInstrument": "选择乐器",
+  "score": "分数",
+  "streak": "连击",
+  "watchTheBall": "看好小球！",
+  "followTheCup": "跟着杯子！",
+  "whereIsIt": "球在哪里？",
+  "simonDidntSayIt": "西蒙没说！",
+  "averageReactionMs": "平均：{ms}毫秒",
+  "@averageReactionMs": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "wait": "等待...",
+  "tapWhenGreen": "变绿时点击",
+  "tap": "点！",
+  "tapToContinue": "点击继续",
+  "tooSoon": "太早了！",
+  "tapToTryAgain": "点击重试",
+  "attemptOf": "第 {current} 次，共 {total} 次",
+  "@attemptOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "beatOf": "节拍 {current} / {total}",
+  "@beatOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tapsCount": "点击：{current} / {total}",
+  "@tapsCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ready": "准备",
+  "avgErrorSeconds": "平均误差：{seconds}秒",
+  "@avgErrorSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "actual": "实际",
+  "errorLabel": "误差",
+  "pointsShort": "分",
+  "abacusTarget": "目标：{value}",
+  "@abacusTarget": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteKey": "删除",
+  "enterKey": "确认",
+  "simonSaysPrompt": "西蒙说...",
+  "simonWatchListen": "看并听...",
+  "simonRepeatPattern": "重复这个模式...",
+  "simonDoThis": "这样做...",
+  "simonFollowMe": "跟着我做...",
+  "gameOverTitle": "游戏结束",
+  "synthesizerSettingsLabel": "合成器设置",
+  "fontInter": "Inter",
+  "fontRoboto": "Roboto",
+  "fontPoppins": "Poppins",
+  "fontOrbitron": "Orbitron",
+  "fontLato": "Lato",
+  "timeSeconds": "时间：{seconds} 秒",
+  "@timeSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "casualPlay": "休闲模式",
+  "gameOverExclaim": "游戏结束！",
+  "yourFinalScorePoints": "你的最终得分：{score} 分",
+  "@yourFinalScorePoints": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "completeExclaim": "完成！",
+  "timeTakenSeconds": "用时：{seconds} 秒",
+  "@timeTakenSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "finalScoreLabel": "最终得分：{score}",
+  "@finalScoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "sortedGradientInMoves": "你用了 {moves} 步完成了渐变排序！",
+  "@sortedGradientInMoves": {
+    "placeholders": {
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "factorizeThisNumber": "分解这个数字",
+  "primesCountLabel": "{count} 个质数",
+  "@primesCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "estimating": "估计中...",
+  "result": "结果",
+  "avgError": "平均误差",
+  "scorePts": "{score} 分",
+  "@scorePts": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gameOverSolvedSummary": "游戏结束！\n你解决了 {puzzles} 道题。\n最终得分：{score}",
+  "@gameOverSolvedSummary": {
+    "placeholders": {
+      "puzzles": {
+        "type": "int"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "nBackChallenge": "{n}-Back 挑战",
+  "@nBackChallenge": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "instrumentPiano": "钢琴",
+  "instrumentVibraphone": "颤音琴",
+  "instrumentNylonGuitar": "尼龙吉他",
+  "instrumentSynthLead": "合成主音",
+  "instrumentAccordion": "手风琴",
+  "instrumentViolin": "小提琴",
+  "instrumentTrumpet": "小号",
+  "instrumentFlute": "长笛",
+  "currentSumValue": "当前总和：{value}",
+  "@currentSumValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "levelLabelShort": "等级 {level}",
+  "@levelLabelShort": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsShort": "{seconds} 秒",
+  "@secondsShort": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@nBackLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "millisecondsShort": "{ms} 毫秒",
+  "@millisecondsShort": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsPerOp": "{seconds}秒/次",
+  "@secondsPerOp": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "baseToDecimalLabel": "{base} 进制 → 十进制",
+  "@baseToDecimalLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "decimalToBaseLabel": "十进制 → {base} 进制",
+  "@decimalToBaseLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "@digitSpanLength": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@flashAnzanCorrectWas": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "@towerOfHanoiMovesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "appTitle": "认知花园"
 }

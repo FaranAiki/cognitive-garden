@@ -1,5 +1,5 @@
 {
-  "miniGamesHub": "Cognitive Garden Hub",
+  "miniGamesHub": "Pusat Cognitive Garden",
   "visualGames": "Game Visual",
   "audioGames": "Game Audio",
   "brainGames": "Game Otak",
@@ -11,14 +11,14 @@
   "cmykChallenge": "Tantangan warna CMYK",
   "tebakHexRyb": "Tebak HEX/RYB",
   "rybChallenge": "Tantangan warna RYB",
-  "perfectPitch": "Perfect Pitch",
+  "perfectPitch": "Nada Sempurna",
   "trainMusicPitch": "Latih pendengaran nada musik",
-  "brainReflex": "Brain Reflex",
+  "brainReflex": "Refleks Otak",
   "stroopTestDesc": "Stroop Test: Latih fokus & akurasi",
   "target": "Target",
   "yourResult": "Hasil Kamu",
   "previewActive": "Preview Aktif",
-  "hidden": "Hidden",
+  "hidden": "Tersembunyi",
   "red": "Merah",
   "green": "Hijau",
   "blue": "Biru",
@@ -42,7 +42,7 @@
   },
   "hexHint": "misal: FF atau 80",
   "cancel": "Batal",
-  "ok": "Ok",
+  "ok": "Oke",
   "perfectPitchTrainer": "Pelatih Perfect Pitch",
   "listenAndGuess": "Dengarkan nada dan tebak!",
   "correct": "Benar!",
@@ -55,7 +55,7 @@
     }
   },
   "nextNote": "Nada selanjutnya",
-  "brainReflexStroop": "Brain Reflex: Stroop",
+  "brainReflexStroop": "Refleks Otak: Stroop",
   "timeLabel": "Waktu: {timeLeft}",
   "@timeLabel": {
     "placeholders": {
@@ -383,7 +383,7 @@
       }
     }
   },
-  "speedNormal": "Normal ({time}s)",
+  "speedNormal": "Normal ({time}dtk)",
   "@speedNormal": {
     "placeholders": {
       "time": {
@@ -574,7 +574,7 @@
   "minor3rd": "Minor ke-3",
   "major3rd": "Mayor ke-3",
   "perfect4th": "Murni ke-4",
-  "tritone": "Tritone",
+  "tritone": "Tritonus",
   "perfect5th": "Murni ke-5",
   "minor6th": "Minor ke-6",
   "major6th": "Mayor ke-6",
@@ -583,21 +583,21 @@
   "perfectOctave": "Oktaf Murni",
   "search": "Cari",
   "simonSays": "Simon Says",
-  "simonSaysDesc": "Memorize and repeat the audio-visual sequence.",
-  "reactionTime": "Reaction Time",
-  "reactionTimeDesc": "Tap as quickly as possible when the color turns green.",
-  "movingCups": "Moving Cups",
-  "movingCupsDesc": "Keep track of the target object as the cups move.",
-  "targetSum": "Target Sum",
-  "targetSumDesc": "Select numbers that add up to the target value.",
-  "abacusGame": "Abacus Game",
-  "abacusGameDesc": "Learn and calculate using a virtual abacus",
-  "abacusSettings": "Abacus Settings",
-  "columns": "Columns",
-  "gameMode": "Game Mode",
-  "abacusToNumber": "Abacus -> Number",
-  "numberToAbacus": "Number -> Abacus",
-  "submit": "Submit",
+  "simonSaysDesc": "Hafalkan dan ulangi urutan audio-visual.",
+  "reactionTime": "Waktu Reaksi",
+  "reactionTimeDesc": "Ketuk secepat mungkin saat warna berubah hijau.",
+  "movingCups": "Gelas Bergerak",
+  "movingCupsDesc": "Ikuti objek target saat gelas bergerak.",
+  "targetSum": "Jumlah Target",
+  "targetSumDesc": "Pilih angka yang jumlahnya sama dengan target.",
+  "abacusGame": "Sempoa",
+  "abacusGameDesc": "Belajar dan berhitung dengan sempoa virtual",
+  "abacusSettings": "Pengaturan Sempoa",
+  "columns": "Kolom",
+  "gameMode": "Mode Permainan",
+  "abacusToNumber": "Sempoa -> Angka",
+  "numberToAbacus": "Angka -> Sempoa",
+  "submit": "Kirim",
   "digitSpan": "Rentang Digit",
   "digitSpanDesc": "Hafalkan dan ulangi deret angka",
   "digitSpanForward": "Maju",
@@ -1032,5 +1032,249 @@
         "type": "int"
       }
     }
-  }
+  },
+  "settings": "Pengaturan",
+  "synthesizerSettings": "Pengaturan Synthesizer",
+  "chooseInstrument": "Pilih Instrumen",
+  "score": "Skor",
+  "streak": "Beruntun",
+  "watchTheBall": "Perhatikan bolanya!",
+  "followTheCup": "Ikuti gelasnya!",
+  "whereIsIt": "Di mana bolanya?",
+  "simonDidntSayIt": "Simon tidak bilang!",
+  "averageReactionMs": "Rata-rata: {ms}md",
+  "@averageReactionMs": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "wait": "Tunggu...",
+  "tapWhenGreen": "Ketuk saat hijau",
+  "tap": "KETUK!",
+  "tapToContinue": "Ketuk untuk lanjut",
+  "tooSoon": "Terlalu cepat!",
+  "tapToTryAgain": "Ketuk untuk coba lagi",
+  "attemptOf": "Percobaan {current} dari {total}",
+  "@attemptOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "beatOf": "Ketukan {current} / {total}",
+  "@beatOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tapsCount": "Ketuk: {current} / {total}",
+  "@tapsCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ready": "Siap",
+  "avgErrorSeconds": "Rata-rata Error: {seconds}d",
+  "@avgErrorSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "actual": "Aktual",
+  "errorLabel": "Selisih",
+  "pointsShort": "Poin",
+  "abacusTarget": "Target: {value}",
+  "@abacusTarget": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteKey": "HAPUS",
+  "enterKey": "MASUK",
+  "simonSaysPrompt": "Simon bilang...",
+  "simonWatchListen": "Lihat dan dengarkan...",
+  "simonRepeatPattern": "Ulangi polanya...",
+  "simonDoThis": "Lakukan ini...",
+  "simonFollowMe": "Ikuti saya...",
+  "gameOverTitle": "Permainan Selesai",
+  "synthesizerSettingsLabel": "Pengaturan Synthesizer",
+  "fontInter": "Inter",
+  "fontRoboto": "Roboto",
+  "fontPoppins": "Poppins",
+  "fontOrbitron": "Orbitron",
+  "fontLato": "Lato",
+  "timeSeconds": "Waktu: {seconds} dtk",
+  "@timeSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "casualPlay": "Main Santai",
+  "gameOverExclaim": "Permainan Selesai!",
+  "yourFinalScorePoints": "Skor akhir kamu: {score} poin",
+  "@yourFinalScorePoints": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "completeExclaim": "Selesai!",
+  "timeTakenSeconds": "Waktu: {seconds} detik",
+  "@timeTakenSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "finalScoreLabel": "Skor Akhir: {score}",
+  "@finalScoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "sortedGradientInMoves": "Kamu mengurutkan gradasi dalam {moves} langkah!",
+  "@sortedGradientInMoves": {
+    "placeholders": {
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "factorizeThisNumber": "Faktorkan Angka Ini",
+  "primesCountLabel": "{count} Bilangan Prima",
+  "@primesCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "estimating": "Mengestimasi...",
+  "result": "Hasil",
+  "avgError": "Rata-rata Error",
+  "scorePts": "{score} Poin",
+  "@scorePts": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gameOverSolvedSummary": "Permainan Selesai!\nKamu menyelesaikan {puzzles} teka-teki.\nSkor Akhir: {score}",
+  "@gameOverSolvedSummary": {
+    "placeholders": {
+      "puzzles": {
+        "type": "int"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "nBackChallenge": "Tantangan {n}-Back",
+  "@nBackChallenge": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "instrumentPiano": "Piano",
+  "instrumentVibraphone": "Vibrafon",
+  "instrumentNylonGuitar": "Gitar Nilon",
+  "instrumentSynthLead": "Synth Lead",
+  "instrumentAccordion": "Akordeon",
+  "instrumentViolin": "Biola",
+  "instrumentTrumpet": "Terompet",
+  "instrumentFlute": "Seruling",
+  "currentSumValue": "Jumlah Saat Ini: {value}",
+  "@currentSumValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "levelLabelShort": "Level {level}",
+  "@levelLabelShort": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsShort": "{seconds} dtk",
+  "@secondsShort": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@nBackLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "millisecondsShort": "{ms} md",
+  "@millisecondsShort": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsPerOp": "{seconds} dtk/op",
+  "@secondsPerOp": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "baseToDecimalLabel": "Basis {base} → Desimal",
+  "@baseToDecimalLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "decimalToBaseLabel": "Desimal → Basis {base}",
+  "@decimalToBaseLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "appTitle": "Taman Kognitif"
 }

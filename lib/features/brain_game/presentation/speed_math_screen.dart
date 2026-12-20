@@ -433,7 +433,7 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(l10n.levelLabel(currentLevel.toString()), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: primaryColor)),
-                      Text(l10n.livesLabel(lives), style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.redAccent)),
+                      Text(l10n.livesLabel(lives, lives), style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.redAccent)),
                       Text(l10n.scoreLabel(score), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                     ],
                   ),

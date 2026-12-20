@@ -275,7 +275,7 @@ class _RhythmSyncScreenState extends State<RhythmSyncScreen> with TickerProvider
                             Icon(Icons.volume_up, color: primaryColor, size: 36),
                             const SizedBox(height: 8),
                             Text(
-                              "Beat $currentBeatIndex / 3",
+                              l10n.beatOf(currentBeatIndex, 3),
                               style: theme.textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: primaryColor,
@@ -285,7 +285,7 @@ class _RhythmSyncScreenState extends State<RhythmSyncScreen> with TickerProvider
                             const Icon(Icons.music_note, color: Colors.deepPurpleAccent, size: 40),
                             const SizedBox(height: 8),
                             Text(
-                              "Tap: ${userTapOffsets.length} / 5",
+                              l10n.tapsCount(userTapOffsets.length, 5),
                               style: theme.textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: Colors.deepPurpleAccent,
@@ -293,7 +293,7 @@ class _RhythmSyncScreenState extends State<RhythmSyncScreen> with TickerProvider
                             ),
                           ] else
                             Text(
-                              "Ready",
+                              l10n.ready,
                               style: theme.textTheme.headlineMedium?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: theme.textTheme.headlineMedium?.color?.withOpacity(0.4),
@@ -318,7 +318,7 @@ class _RhythmSyncScreenState extends State<RhythmSyncScreen> with TickerProvider
                     child: Column(
                       children: [
                         Text(
-                          "Avg Error: ${avgError.toStringAsFixed(3)}s",
+                          l10n.avgErrorSeconds(avgError.toStringAsFixed(3)),
                           style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(height: 12),
@@ -343,7 +343,7 @@ class _RhythmSyncScreenState extends State<RhythmSyncScreen> with TickerProvider
                             const Icon(Icons.emoji_events, color: Colors.amber, size: 24),
                             const SizedBox(width: 8),
                              Text(
-                               "${l10n.scoreLabel(calculatedScore)} Pts",
+                               "${l10n.scoreLabel(calculatedScore)} ${l10n.pointsShort}",
                                style: theme.textTheme.titleLarge?.copyWith(
                                  fontWeight: FontWeight.bold,
                                  color: Colors.amber,

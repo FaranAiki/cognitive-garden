@@ -295,7 +295,7 @@ class _Game24ScreenState extends State<Game24Screen> {
                   Icon(Icons.sentiment_very_dissatisfied, size: 80, color: theme.colorScheme.error),
                   const SizedBox(height: 24),
                   Text(
-                    "Game Over!\nYou solved $puzzlesSolved puzzles.\nFinal Score: $score",
+                    l10n.gameOverSolvedSummary(puzzlesSolved, score),
                     style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
                     textAlign: TextAlign.center,
                   ),
@@ -344,14 +344,14 @@ class _Game24ScreenState extends State<Game24Screen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      isTimeAttack ? "Time: $timeLeft s" : "Casual Play",
+                      isTimeAttack ? l10n.timeSeconds(timeLeft) : l10n.casualPlay,
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: isTimeAttack && timeLeft < 15 ? Colors.redAccent : primaryColor,
                       ),
                     ),
                     Text(
-                      "Score: $score",
+                      l10n.scoreLabel(score),
                       style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                     ),
                   ],

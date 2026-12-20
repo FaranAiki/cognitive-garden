@@ -321,7 +321,7 @@ class _PrimeFactorScreenState extends State<PrimeFactorScreen> with TickerProvid
                               style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold),
                             ),
                             Text(
-                              '${primeCountOption.round()} Primes',
+                              l10n.primesCountLabel(primeCountOption.round()),
                               style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold, color: primary),
                             ),
                           ],
@@ -415,7 +415,7 @@ class _PrimeFactorScreenState extends State<PrimeFactorScreen> with TickerProvid
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          'Level $level',
+                          l10n.levelLabelShort(level),
                           style: theme.textTheme.bodySmall?.copyWith(color: primary, fontWeight: FontWeight.bold),
                         ),
                       ),
@@ -439,7 +439,7 @@ class _PrimeFactorScreenState extends State<PrimeFactorScreen> with TickerProvid
                       child: Column(
                         children: [
                           Text(
-                            'Factorize This Number',
+                            l10n.factorizeThisNumber,
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: isLight ? Colors.black45 : Colors.white38,
                               letterSpacing: 1.2,

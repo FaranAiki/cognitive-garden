@@ -209,10 +209,8 @@ class _SchulteGameScreenState extends State<SchulteGameScreen> {
                         ),
                       ),
                       Text(
-                        "Time: ${_elapsedSeconds.toStringAsFixed(2)}s",
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                        l10n.timeTakenSeconds(_elapsedSeconds.toStringAsFixed(2)),
+                        style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
                       ),
                     ],
                   ),
@@ -303,13 +301,13 @@ class _SchulteGameScreenState extends State<SchulteGameScreen> {
                                 Icon(Icons.check_circle_outline, size: 80, color: Colors.green.shade500),
                                 const SizedBox(height: 24),
                                 Text(
-                                  "Complete!",
+                                  l10n.completeExclaim,
                                   style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
                                   textAlign: TextAlign.center,
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
-                                  "Time Taken: ${_elapsedSeconds.toStringAsFixed(2)} seconds\nFinal Score: ${(10000 / _elapsedSeconds).round()}",
+                                  '${l10n.timeTakenSeconds(_elapsedSeconds.toStringAsFixed(2))}\n${l10n.finalScoreLabel((10000 / _elapsedSeconds).round())}',
                                   style: theme.textTheme.titleMedium?.copyWith(color: Colors.grey),
                                   textAlign: TextAlign.center,
                                 ),

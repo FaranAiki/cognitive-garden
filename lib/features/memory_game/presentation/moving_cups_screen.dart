@@ -129,12 +129,12 @@ class _MovingCupsScreenState extends State<MovingCupsScreen> {
                   Icon(Icons.remove_red_eye_outlined, size: 80, color: theme.colorScheme.error),
                   const SizedBox(height: 24),
                   Text(
-                    "Game Over",
+                    l10n.gameOverTitle,
                     style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    "Score: $score",
+                    l10n.scoreLabel(score),
                     style: theme.textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 48),
@@ -178,8 +178,8 @@ class _MovingCupsScreenState extends State<MovingCupsScreen> {
               Text(l10n.scoreLabel(score), style: theme.textTheme.headlineSmall),
               const SizedBox(height: 32),
               Text(
-                _state == CupsGameState.showing ? "Watch the ball!" :
-                _state == CupsGameState.shuffling ? "Follow the cup!" : "Where is it?",
+                _state == CupsGameState.showing ? l10n.watchTheBall :
+                _state == CupsGameState.shuffling ? l10n.followTheCup : l10n.whereIsIt,
                 style: theme.textTheme.titleMedium?.copyWith(
                   color: const Color(0xFF38BDF8),
                 ),

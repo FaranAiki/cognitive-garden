@@ -185,7 +185,7 @@ class _SpatialIqScreenState extends State<SpatialIqScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.levelScore(l10n.spatialIq, score)),
+        title: Text(l10n.levelScore(l10n.spatialIq, score, score)),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings),

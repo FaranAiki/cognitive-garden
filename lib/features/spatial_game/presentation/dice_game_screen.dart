@@ -135,7 +135,7 @@ class _DiceGameScreenState extends State<DiceGameScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.levelScore(l10n.diceGame, score)),
+        title: Text(l10n.levelScore(l10n.diceGame, score, score)),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings),

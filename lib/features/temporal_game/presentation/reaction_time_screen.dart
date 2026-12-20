@@ -112,7 +112,7 @@ class _ReactionTimeScreenState extends State<ReactionTimeScreen> {
                   Icon(Icons.bolt, size: 80, color: theme.colorScheme.primary),
                   const SizedBox(height: 24),
                   Text(
-                    "Average: ${avg}ms",
+                    l10n.averageReactionMs(avg),
                     style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 48),
@@ -151,23 +151,23 @@ class _ReactionTimeScreenState extends State<ReactionTimeScreen> {
     switch (_state) {
       case ReactionState.waiting:
         bgColor = Colors.redAccent.shade700;
-        mainText = "Wait...";
-        subText = "Tap when it turns green";
+        mainText = l10n.wait;
+        subText = l10n.tapWhenGreen;
         break;
       case ReactionState.ready:
         bgColor = Colors.greenAccent.shade700;
-        mainText = "TAP!";
+        mainText = l10n.tap;
         subText = "";
         break;
       case ReactionState.tapped:
         bgColor = const Color(0xFF030712); // Dark background
-        mainText = "${_reactionTimes.last} ms";
-        subText = "Tap to continue";
+        mainText = l10n.millisecondsShort(_reactionTimes.last);
+        subText = l10n.tapToContinue;
         break;
       case ReactionState.early:
         bgColor = Colors.orangeAccent.shade700;
-        mainText = "Too soon!";
-        subText = "Tap to try again";
+        mainText = l10n.tooSoon;
+        subText = l10n.tapToTryAgain;
         break;
     }
 
@@ -212,7 +212,7 @@ class _ReactionTimeScreenState extends State<ReactionTimeScreen> {
                 ),
                 const SizedBox(height: 64),
                 Text(
-                  "Attempt ${_currentAttempt + 1} of $_maxAttempts",
+                  l10n.attemptOf(_currentAttempt + 1, _maxAttempts),
                   style: const TextStyle(
                     fontSize: 16,
                     color: Colors.white54,

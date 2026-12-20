@@ -208,7 +208,7 @@ class _NBackScreenState extends State<NBackScreen> with TickerProviderStateMixin
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(l10n.nBackLevel, style: theme.textTheme.titleSmall?.copyWith(color: primary)),
+                        Text(l10n.nBackLevel(nLevel), style: theme.textTheme.titleSmall?.copyWith(color: primary)),
                         const SizedBox(height: 12),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -366,7 +366,7 @@ class _NBackScreenState extends State<NBackScreen> with TickerProviderStateMixin
                     border: Border.all(color: primary.withOpacity(0.4)),
                   ),
                   child: Text(
-                    '$nLevel-Back Challenge',
+                    l10n.nBackChallenge(nLevel),
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: primary,
                       fontWeight: FontWeight.bold,

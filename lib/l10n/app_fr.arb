@@ -1,38 +1,38 @@
 {
-  "miniGamesHub": "Cognitive Garden Hub",
-  "visualGames": "Visual Games",
-  "audioGames": "Audio Games",
-  "brainGames": "Brain Games",
-  "memoryGames": "Memory Games",
-  "spatialGames": "Spatial Games",
-  "tebakHexRgb": "Guess HEX/RGB",
-  "pointDiffSystem": "Color difference point system",
-  "tebakHexCmyk": "Guess HEX/CMYK",
-  "cmykChallenge": "CMYK color challenge",
-  "tebakHexRyb": "Guess HEX/RYB",
-  "rybChallenge": "RYB color challenge",
-  "perfectPitch": "Perfect Pitch",
-  "trainMusicPitch": "Train your music pitch hearing",
-  "brainReflex": "Brain Reflex",
-  "stroopTestDesc": "Stroop Test: Train focus & accuracy",
-  "target": "Target",
-  "yourResult": "Your Result",
-  "previewActive": "Preview Active",
-  "hidden": "Hidden",
-  "red": "Red",
-  "green": "Green",
-  "blue": "Blue",
+  "miniGamesHub": "Centre Cognitive Garden",
+  "visualGames": "Jeux visuels",
+  "audioGames": "Jeux audio",
+  "brainGames": "Jeux cérébraux",
+  "memoryGames": "Jeux de mémoire",
+  "spatialGames": "Jeux spatiaux",
+  "tebakHexRgb": "Deviner HEX/RGB",
+  "pointDiffSystem": "Système de points par différence de couleur",
+  "tebakHexCmyk": "Deviner HEX/CMYK",
+  "cmykChallenge": "Défi couleur CMJN",
+  "tebakHexRyb": "Deviner HEX/RYB",
+  "rybChallenge": "Défi couleur RYB",
+  "perfectPitch": "Oreille absolue",
+  "trainMusicPitch": "Entraînez votre oreille musicale",
+  "brainReflex": "Réflexe cérébral",
+  "stroopTestDesc": "Test de Stroop : entraînez concentration et précision",
+  "target": "Cible",
+  "yourResult": "Votre résultat",
+  "previewActive": "Aperçu actif",
+  "hidden": "Masqué",
+  "red": "Rouge",
+  "green": "Vert",
+  "blue": "Bleu",
   "cyan": "Cyan",
-  "pink": "Pink",
-  "yellow": "Yellow",
-  "white": "White",
-  "difference": "Difference",
-  "playAgain": "Play Again",
-  "checkScore": "Check Score",
-  "gameSettings": "Game Settings",
-  "showUserPreview": "Show Your Color Preview",
-  "showTargetHex": "Show Target HEX Code",
-  "inputHexFor": "Input HEX for {label}",
+  "pink": "Rose",
+  "yellow": "Jaune",
+  "white": "Blanc",
+  "difference": "Différence",
+  "playAgain": "Rejouer",
+  "checkScore": "Voir le score",
+  "gameSettings": "Paramètres du jeu",
+  "showUserPreview": "Afficher l'aperçu de votre couleur",
+  "showTargetHex": "Afficher le code HEX cible",
+  "inputHexFor": "Saisir HEX pour {label}",
   "@inputHexFor": {
     "placeholders": {
       "label": {
@@ -40,13 +40,13 @@
       }
     }
   },
-  "hexHint": "e.g. FF or 80",
-  "cancel": "Cancel",
-  "ok": "Ok",
-  "perfectPitchTrainer": "Perfect Pitch Trainer",
-  "listenAndGuess": "Listen to the note and guess!",
-  "correct": "Correct!",
-  "wrongNote": "Wrong! It was {targetNote}",
+  "hexHint": "ex. FF ou 80",
+  "cancel": "Annuler",
+  "ok": "OK",
+  "perfectPitchTrainer": "Entraîneur d'oreille absolue",
+  "listenAndGuess": "Écoutez la note et devinez !",
+  "correct": "Correct !",
+  "wrongNote": "Faux ! C'était {targetNote}",
   "@wrongNote": {
     "placeholders": {
       "targetNote": {
@@ -54,9 +54,9 @@
       }
     }
   },
-  "nextNote": "Next note",
-  "brainReflexStroop": "Brain Reflex: Stroop",
-  "timeLabel": "Time: {timeLeft}",
+  "nextNote": "Note suivante",
+  "brainReflexStroop": "Réflexe cérébral : Stroop",
+  "timeLabel": "Temps : {timeLeft}",
   "@timeLabel": {
     "placeholders": {
       "timeLeft": {
@@ -64,7 +64,7 @@
       }
     }
   },
-  "scoreLabel": "Score: {score}",
+  "scoreLabel": "Score : {score}",
   "@scoreLabel": {
     "placeholders": {
       "score": {
@@ -72,19 +72,19 @@
       }
     }
   },
-  "pickInkColor": "Pick ink color",
-  "pickWordMeaning": "Pick word meaning",
-  "timeUp": "Time's up!",
-  "yourFinalScore": "Your Final Score:",
-  "tryAgain": "Try again",
-  "backToMenu": "Back to menu",
-  "language": "Language",
-  "selectLanguage": "Select Language",
-  "memorySequence": "Memory Sequence",
-  "memorySequenceDesc": "Remember and repeat the color sequence",
-  "watchSequence": "Watch the sequence!",
-  "yourTurn": "Your turn!",
-  "levelLabel": "Level: {level}",
+  "pickInkColor": "Choisissez la couleur de l'encre",
+  "pickWordMeaning": "Choisissez le sens du mot",
+  "timeUp": "Temps écoulé !",
+  "yourFinalScore": "Votre score final :",
+  "tryAgain": "Réessayer",
+  "backToMenu": "Retour au menu",
+  "language": "Langue",
+  "selectLanguage": "Choisir la langue",
+  "memorySequence": "Séquence mémoire",
+  "memorySequenceDesc": "Mémorisez et répétez la séquence de couleurs",
+  "watchSequence": "Regardez la séquence...",
+  "yourTurn": "À vous !",
+  "levelLabel": "Niveau : {level}",
   "@levelLabel": {
     "placeholders": {
       "level": {
@@ -92,27 +92,27 @@
       }
     }
   },
-  "tileCount": "Tile Count",
-  "gameSpeed": "Game Speed",
-  "fast": "Fast",
-  "medium": "Medium",
-  "slow": "Slow",
-  "superFast": "Super Fast",
-  "spatialIq": "Spatial IQ",
-  "spatialIqDesc": "Train mental rotation and 3D space cognition",
-  "gridSize": "Grid Size",
-  "optionsCount": "Options Count",
-  "matchRotatedShape": "Find the correct matching shape!",
-  "mazeGame": "Neon Maze",
-  "mazeGameDesc": "Find the correct path out of the neon grid",
-  "reachTheExit": "Reach the exit!",
-  "levelComplete": "Level Complete!",
-  "advancedSettings": "Advanced Settings",
-  "themeMode": "Theme Mode",
-  "dark": "Dark",
-  "light": "White / Light",
-  "fontStyle": "Font Style",
-  "fontSize": "Font Size: {percent}%",
+  "tileCount": "Nombre de tuiles",
+  "gameSpeed": "Vitesse du jeu",
+  "fast": "Rapide",
+  "medium": "Moyen",
+  "slow": "Lent",
+  "superFast": "Super rapide",
+  "spatialIq": "QI spatial",
+  "spatialIqDesc": "Faites pivoter la forme 3D dans votre tête",
+  "gridSize": "Taille de la grille",
+  "optionsCount": "Options :",
+  "matchRotatedShape": "Associez la forme tournée",
+  "mazeGame": "Labyrinthe",
+  "mazeGameDesc": "Trouvez le chemin vers la sortie",
+  "reachTheExit": "Atteignez la sortie !",
+  "levelComplete": "Niveau terminé !",
+  "advancedSettings": "Paramètres avancés",
+  "themeMode": "Mode du thème",
+  "dark": "Sombre",
+  "light": "Clair",
+  "fontStyle": "Style de police",
+  "fontSize": "Taille de police",
   "@fontSize": {
     "placeholders": {
       "percent": {
@@ -120,12 +120,12 @@
       }
     }
   },
-  "suddenDeath": "Sudden Death (Hit = Die)",
-  "suddenDeathDesc": "Return to start position if you hit a wall",
-  "suddenDeathMessage": "Bummer! Sudden Death Activated - Back to Start!",
-  "memorizationMode": "Memorization Mode",
-  "memorizationModeDesc": "Walls disappear after countdown",
-  "memorizeMaze": "Memorize the Maze: {seconds} s",
+  "suddenDeath": "Mort subite",
+  "suddenDeathDesc": "Touchez un mur et revenez au départ",
+  "suddenDeathMessage": "Mur touché ! Retour au départ.",
+  "memorizationMode": "Mode mémorisation",
+  "memorizationModeDesc": "Mémorisez le labyrinthe avant que les murs disparaissent !",
+  "memorizeMaze": "Mémorisez le labyrinthe ! ({countdown})",
   "@memorizeMaze": {
     "placeholders": {
       "seconds": {
@@ -133,10 +133,10 @@
       }
     }
   },
-  "resetShowAgain": "Reset / Show Again",
-  "chimpGame": "Chimp Memory",
-  "chimpGameDesc": "Remember and tap hidden numbers in order",
-  "livesLabel": "Lives: {count}",
+  "resetShowAgain": "Réinitialiser / Réafficher",
+  "chimpGame": "Test du chimpanzé",
+  "chimpGameDesc": "Mémorisez l'ordre des nombres puis touchez-les dans l'ordre",
+  "livesLabel": "Vies : {lives}",
   "@livesLabel": {
     "placeholders": {
       "count": {
@@ -144,7 +144,7 @@
       }
     }
   },
-  "numbersCount": "Numbers: {count}",
+  "numbersCount": "Nombres : {count}",
   "@numbersCount": {
     "placeholders": {
       "count": {
@@ -152,9 +152,9 @@
       }
     }
   },
-  "chimpTestStart": "Tap 1 to begin and hide numbers!",
-  "chimpTestInstructions": "Tap the squares in ascending order (1, 2, 3...)",
-  "gameOverChimp": "Game Over! Your final memory level was {level} numbers.",
+  "chimpTestStart": "Démarrer le test du chimpanzé",
+  "chimpTestInstructions": "Touchez les nombres dans l'ordre (1, 2, 3...).\nAprès avoir touché 1, les autres seront masqués.",
+  "gameOverChimp": "Partie terminée",
   "@gameOverChimp": {
     "placeholders": {
       "level": {
@@ -162,12 +162,12 @@
       }
     }
   },
-  "blindMode": "Blind Mode",
-  "blindModeDesc": "Hide tile outlines after tapping 1",
-  "startingNumbers": "Starting Numbers",
-  "reflexGame": "Reflex Tap",
-  "reflexGameDesc": "Tap the glowing tiles as fast as you can",
-  "gameOverReflex": "Game Over! Your final score was {score}.",
+  "blindMode": "Mode aveugle",
+  "blindModeDesc": "Les nombres disparaissent après le premier bon appui",
+  "startingNumbers": "Nombres de départ : {count}",
+  "reflexGame": "Réflexe directionnel",
+  "reflexGameDesc": "Glissez ou touchez selon l'indication de direction.",
+  "gameOverReflex": "Partie terminée",
   "@gameOverReflex": {
     "placeholders": {
       "score": {
@@ -175,9 +175,9 @@
       }
     }
   },
-  "operatorGame": "Operator Rush",
-  "operatorGameDesc": "Find the missing math operators quickly",
-  "gameOverOperator": "Game Over! Your final score was {score}.",
+  "operatorGame": "Opérateur rapide",
+  "operatorGameDesc": "Complétez les opérateurs mathématiques manquants",
+  "gameOverOperator": "Partie terminée",
   "@gameOverOperator": {
     "placeholders": {
       "score": {
@@ -185,16 +185,16 @@
       }
     }
   },
-  "numericalGames": "Numerical Games",
-  "game24": "Game 24",
-  "game24Desc": "Decide if cards can be combined to reach target",
-  "speedMath": "Speed Math",
-  "speedMathDesc": "Calculate fast flashing numbers & operators",
-  "hideOutlines": "Hide Outlines",
-  "hideOutlinesDesc": "Hide all grid outlines once numbers disappear",
-  "game24Yes": "Yes",
-  "game24No": "No",
-  "game24CanBeMade": "Can you make {target}?",
+  "numericalGames": "Jeux numériques",
+  "game24": "Jeu du 24",
+  "game24Desc": "Combinez 4 nombres pour obtenir 24",
+  "speedMath": "Calcul rapide",
+  "speedMathDesc": "Résolvez autant d'opérations que possible",
+  "hideOutlines": "Masquer les contours",
+  "hideOutlinesDesc": "Masque les cases vides pour plus de défi",
+  "game24Yes": "Oui (24)",
+  "game24No": "Non",
+  "game24CanBeMade": "Peut-on faire 24 ?",
   "@game24CanBeMade": {
     "placeholders": {
       "target": {
@@ -202,7 +202,7 @@
       }
     }
   },
-  "game24CorrectSolvable": "Correct! Here is a solution:\n{solution}",
+  "game24CorrectSolvable": "Correct ! On peut faire 24.",
   "@game24CorrectSolvable": {
     "placeholders": {
       "solution": {
@@ -210,8 +210,8 @@
       }
     }
   },
-  "game24CorrectUnsolvable": "Correct! No solution exists.",
-  "game24WrongSolvable": "Wrong! It is possible. Solution:\n{solution}",
+  "game24CorrectUnsolvable": "Correct ! On ne peut pas faire 24.",
+  "game24WrongSolvable": "Faux ! On peut en fait faire 24.",
   "@game24WrongSolvable": {
     "placeholders": {
       "solution": {
@@ -219,13 +219,13 @@
       }
     }
   },
-  "game24WrongUnsolvable": "Wrong! No mathematical solution exists.",
-  "diceGame": "Spatial Dice",
-  "diceGameDesc": "Find the valid dice where opposite faces sum to 7",
-  "diceGameInstruction": "Rotate the dice to inspect all faces. Opposite faces must sum to 7!",
-  "all": "All",
-  "scoreboard": "Scoreboard",
-  "highScore": "High Score: {score}",
+  "game24WrongUnsolvable": "Faux ! On ne peut pas faire 24.",
+  "diceGame": "Compte des dés",
+  "diceGameDesc": "Comptez le total des points le plus vite possible",
+  "diceGameInstruction": "Quel est le total ?",
+  "all": "Tout",
+  "scoreboard": "Tableau des scores",
+  "highScore": "Meilleur score",
   "@highScore": {
     "placeholders": {
       "score": {
@@ -233,16 +233,16 @@
       }
     }
   },
-  "noScoresYet": "No scores recorded yet!",
-  "allowRotation": "Allow Rotation",
-  "allowRotationDesc": "Disable to prevent rotating the shapes",
-  "showGrid": "Show Grid Boundaries",
+  "noScoresYet": "Aucun score pour l'instant !",
+  "allowRotation": "Autoriser la rotation",
+  "allowRotationDesc": "La forme à associer peut être tournée",
+  "showGrid": "Afficher la grille 3D",
   "showGridDesc": "Show neon grid lines to help visualize blocks",
   "schulteGame": "Schulte Focus",
   "schulteGameDesc": "Tap numbers in order as fast as possible to train focus",
   "schulteOrder": "Number Order",
-  "ascending": "Ascending",
-  "descending": "Descending",
+  "ascending": "Croissant",
+  "descending": "Décroissant",
   "gridColorMode": "Color Mode",
   "monochrome": "Monochrome",
   "rainbow": "Rainbow",
@@ -268,11 +268,11 @@
   "rhythmSyncTap": "Tap on beats 4, 5, 6, 7, 8!",
   "gradientSort": "Gradient Sort",
   "gradientSortDesc": "Arrange colors to form a smooth transition",
-  "oddOneOut": "Odd One Out",
-  "oddOneOutDesc": "Find the box with a slightly different color",
+  "oddOneOut": "L'intrus",
+  "oddOneOutDesc": "Trouvez la couleur différente avant la fin du temps",
   "shadowMatching": "Shadow Matching",
   "shadowMatchingDesc": "Match the 3D object to its correct 2D shadow",
-  "movesCount": "Moves: {count}",
+  "movesCount": "Coups : {moves}",
   "@movesCount": {
     "placeholders": {
       "count": {
@@ -291,9 +291,9 @@
   "shadowTop": "Top",
   "shadowFront": "Front",
   "shadowSide": "Side",
-  "colorMemory": "Color Memory",
-  "colorMemoryDesc": "Memorize the sequence of colors and match them from similar options",
-  "memorizeColors": "Memorize the colors!",
+  "colorMemory": "Mémoire des couleurs",
+  "colorMemoryDesc": "Mémorisez les couleurs puis choisissez la bonne correspondance",
+  "memorizeColors": "Mémorisez les couleurs !",
   "selectColorForSlot": "Select color for slot {slot}",
   "@selectColorForSlot": {
     "placeholders": {
@@ -344,7 +344,7 @@
       }
     }
   },
-  "finalScorePoints": "Final Score: {score} points",
+  "finalScorePoints": "Score final : {score} points",
   "@finalScorePoints": {
     "placeholders": {
       "score": {
@@ -352,7 +352,7 @@
       }
     }
   },
-  "gameOver": "Game Over!",
+  "gameOver": "Partie terminée !",
   "wrong": "Wrong!",
   "wrongWithCorrect": "Wrong! Correct answer: {answer}",
   "@wrongWithCorrect": {
@@ -375,7 +375,7 @@
     }
   },
   "flashSpeed": "Flash Speed",
-  "speedSlow": "Slow ({time}s)",
+  "speedSlow": "Lente ({time}s)",
   "@speedSlow": {
     "placeholders": {
       "time": {
@@ -383,7 +383,7 @@
       }
     }
   },
-  "speedNormal": "Normal ({time}s)",
+  "speedNormal": "Normale ({time}s)",
   "@speedNormal": {
     "placeholders": {
       "time": {
@@ -391,7 +391,7 @@
       }
     }
   },
-  "speedFast": "Fast ({time}s)",
+  "speedFast": "Rapide ({time}s)",
   "@speedFast": {
     "placeholders": {
       "time": {
@@ -407,7 +407,7 @@
       }
     }
   },
-  "startGame": "Start Game",
+  "startGame": "Commencer",
   "getReady": "Get Ready!",
   "tempoLabel": "Tempo: {bpm} BPM",
   "@tempoLabel": {
@@ -454,7 +454,7 @@
   "whatIsResult": "What is the final result?",
   "activeRules": "Active Color Rules",
   "nBack": "N-Back",
-  "nBackDesc": "Test working memory by identifying if the current position matches N steps ago",
+  "nBackDesc": "Testez votre mémoire de travail en vous souvenant de N pas en arrière",
   "nBackLevel": "N-Back Level",
   "nBackHowTo": "Each round, a square lights up on the grid. Press 'Match' if the current position matches the position from {n} steps ago.",
   "@nBackHowTo": {
@@ -544,12 +544,12 @@
       }
     }
   },
-  "soundIntervalGame": "Sound Interval Trainer",
-  "soundIntervalGameDesc": "Train your ears by identifying the musical interval between two notes",
-  "playInterval": "Play Interval",
-  "firstNote": "First Note",
-  "secondNote": "Second Note",
-  "correctInterval": "Correct! It was {interval}",
+  "soundIntervalGame": "Intervalle musical",
+  "soundIntervalGameDesc": "Devinez l'intervalle entre deux notes",
+  "playInterval": "Jouer l'intervalle",
+  "firstNote": "1re note",
+  "secondNote": "2e note",
+  "correctInterval": "Correct ! C'était {interval}",
   "@correctInterval": {
     "placeholders": {
       "interval": {
@@ -557,7 +557,7 @@
       }
     }
   },
-  "wrongInterval": "Wrong! It was {interval}",
+  "wrongInterval": "Faux ! C'était {interval}",
   "@wrongInterval": {
     "placeholders": {
       "interval": {
@@ -565,39 +565,39 @@
       }
     }
   },
-  "nextInterval": "Next Interval",
-  "intervalAscending": "Ascending",
-  "intervalDescending": "Descending",
-  "intervalDirection": "Play Direction",
-  "minor2nd": "Minor 2nd",
-  "major2nd": "Major 2nd",
-  "minor3rd": "Minor 3rd",
-  "major3rd": "Major 3rd",
-  "perfect4th": "Perfect 4th",
-  "tritone": "Tritone",
-  "perfect5th": "Perfect 5th",
-  "minor6th": "Minor 6th",
-  "major6th": "Major 6th",
-  "minor7th": "Minor 7th",
-  "major7th": "Major 7th",
-  "perfectOctave": "Perfect Octave",
+  "nextInterval": "Intervalle suivant",
+  "intervalAscending": "Ascendant",
+  "intervalDescending": "Descendant",
+  "intervalDirection": "Direction",
+  "minor2nd": "Seconde mineure",
+  "major2nd": "Seconde majeure",
+  "minor3rd": "Tierce mineure",
+  "major3rd": "Tierce majeure",
+  "perfect4th": "Quarte juste",
+  "tritone": "Triton",
+  "perfect5th": "Quinte juste",
+  "minor6th": "Sixte mineure",
+  "major6th": "Sixte majeure",
+  "minor7th": "Septième mineure",
+  "major7th": "Septième majeure",
+  "perfectOctave": "Octave juste",
   "search": "Rechercher",
-  "simonSays": "Simon Says",
-  "simonSaysDesc": "Memorize and repeat the audio-visual sequence.",
-  "reactionTime": "Reaction Time",
-  "reactionTimeDesc": "Tap as quickly as possible when the color turns green.",
-  "movingCups": "Moving Cups",
-  "movingCupsDesc": "Keep track of the target object as the cups move.",
-  "targetSum": "Target Sum",
-  "targetSumDesc": "Select numbers that add up to the target value.",
-  "abacusGame": "Abacus Game",
-  "abacusGameDesc": "Learn and calculate using a virtual abacus",
-  "abacusSettings": "Abacus Settings",
-  "columns": "Columns",
-  "gameMode": "Game Mode",
-  "abacusToNumber": "Abacus -> Number",
-  "numberToAbacus": "Number -> Abacus",
-  "submit": "Submit",
+  "simonSays": "Simon dit",
+  "simonSaysDesc": "Mémorisez et répétez la séquence audiovisuelle.",
+  "reactionTime": "Temps de réaction",
+  "reactionTimeDesc": "Touchez le plus vite possible quand la couleur devient verte.",
+  "movingCups": "Gobelets en mouvement",
+  "movingCupsDesc": "Suivez l'objet cible pendant que les gobelets bougent.",
+  "targetSum": "Somme cible",
+  "targetSumDesc": "Sélectionnez des nombres dont la somme atteint la cible.",
+  "abacusGame": "Boulier",
+  "abacusGameDesc": "Apprenez et calculez avec un boulier virtuel",
+  "abacusSettings": "Paramètres du boulier",
+  "columns": "Colonnes",
+  "gameMode": "Mode de jeu",
+  "abacusToNumber": "Boulier -> Nombre",
+  "numberToAbacus": "Nombre -> Boulier",
+  "submit": "Valider",
   "digitSpan": "Digit Span",
   "digitSpanDesc": "Memorize and recall number sequences",
   "digitSpanForward": "Forward",
@@ -718,8 +718,8 @@
       }
     }
   },
-  "yourAnswer": "Your Answer",
-  "enterNumber": "Enter a number",
+  "yourAnswer": "Votre réponse",
+  "enterNumber": "Entrer un nombre",
   "next": "Next",
   "start": "Start",
   "roundLabel": "Round {current}/{total}",
@@ -741,8 +741,8 @@
       }
     }
   },
-  "discoMath": "Disco Math",
-  "discoMathDesc": "Track multi-color running totals in your head",
+  "discoMath": "Maths disco",
+  "discoMathDesc": "Résolvez des problèmes pendant que les éléments changent de couleur !",
   "discoMathHowTo": "How it works",
   "discoMathHowToBody": "Operations flash one by one, each in a color. Keep a separate running total per color. Apply each operation to that color's total (left-to-right, no PEMDAS). At the end, enter all totals.",
   "discoMathColors": "Colors: {count}",
@@ -945,7 +945,7 @@
       }
     }
   },
-  "loadingSoundFont": "Loading sound...",
+  "loadingSoundFont": "Chargement de la banque de sons...",
   "randomizeInstrument": "Randomize Instrument",
   "randomizeInstrumentDesc": "Change instrument each round",
   "randomizeOctave": "Randomize Octave",
@@ -960,7 +960,7 @@
     }
   },
   "targetLabel": "Target",
-  "levelScore": "{game} (Score: {score})",
+  "levelScore": "Niveau {level} | Score : {score}",
   "@levelScore": {
     "placeholders": {
       "game": {
@@ -971,8 +971,8 @@
       }
     }
   },
-  "nextLevel": "Next Level",
-  "nextPuzzle": "Next Puzzle",
+  "nextLevel": "Niveau suivant",
+  "nextPuzzle": "Puzzle suivant",
   "continueLabel": "Continue",
   "resetShuffling": "Reset Shuffling",
   "readyRecallNow": "Ready! Recall Now",
@@ -1032,5 +1032,249 @@
         "type": "int"
       }
     }
-  }
+  },
+  "settings": "Paramètres",
+  "synthesizerSettings": "Paramètres du synthétiseur",
+  "chooseInstrument": "Choisir un instrument",
+  "score": "Score",
+  "streak": "Série",
+  "watchTheBall": "Regardez la balle !",
+  "followTheCup": "Suivez le gobelet !",
+  "whereIsIt": "Où est-elle ?",
+  "simonDidntSayIt": "Simon ne l'a pas dit !",
+  "averageReactionMs": "Moyenne : {ms} ms",
+  "@averageReactionMs": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "wait": "Attendez...",
+  "tapWhenGreen": "Touchez quand c'est vert",
+  "tap": "TOUCHEZ !",
+  "tapToContinue": "Touchez pour continuer",
+  "tooSoon": "Trop tôt !",
+  "tapToTryAgain": "Touchez pour réessayer",
+  "attemptOf": "Essai {current} sur {total}",
+  "@attemptOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "beatOf": "Temps {current} / {total}",
+  "@beatOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tapsCount": "Touches : {current} / {total}",
+  "@tapsCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ready": "Prêt",
+  "avgErrorSeconds": "Erreur moy. : {seconds}s",
+  "@avgErrorSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "actual": "Réel",
+  "errorLabel": "Erreur",
+  "pointsShort": "Pts",
+  "abacusTarget": "Cible : {value}",
+  "@abacusTarget": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteKey": "SUPPR",
+  "enterKey": "ENTRÉE",
+  "simonSaysPrompt": "Simon dit...",
+  "simonWatchListen": "Regardez et écoutez...",
+  "simonRepeatPattern": "Répétez le motif...",
+  "simonDoThis": "Faites ceci...",
+  "simonFollowMe": "Suivez-moi...",
+  "gameOverTitle": "Partie terminée",
+  "synthesizerSettingsLabel": "Paramètres du synthétiseur",
+  "fontInter": "Inter",
+  "fontRoboto": "Roboto",
+  "fontPoppins": "Poppins",
+  "fontOrbitron": "Orbitron",
+  "fontLato": "Lato",
+  "timeSeconds": "Temps : {seconds} s",
+  "@timeSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "casualPlay": "Partie libre",
+  "gameOverExclaim": "Partie terminée !",
+  "yourFinalScorePoints": "Votre score final : {score} points",
+  "@yourFinalScorePoints": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "completeExclaim": "Terminé !",
+  "timeTakenSeconds": "Temps : {seconds} secondes",
+  "@timeTakenSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "finalScoreLabel": "Score final : {score}",
+  "@finalScoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "sortedGradientInMoves": "Vous avez trié le dégradé en {moves} coups !",
+  "@sortedGradientInMoves": {
+    "placeholders": {
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "factorizeThisNumber": "Factorisez ce nombre",
+  "primesCountLabel": "{count} nombres premiers",
+  "@primesCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "estimating": "Estimation...",
+  "result": "Résultat",
+  "avgError": "Erreur moy.",
+  "scorePts": "{score} pts",
+  "@scorePts": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gameOverSolvedSummary": "Partie terminée !\nVous avez résolu {puzzles} puzzles.\nScore final : {score}",
+  "@gameOverSolvedSummary": {
+    "placeholders": {
+      "puzzles": {
+        "type": "int"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "nBackChallenge": "Défi {n}-Back",
+  "@nBackChallenge": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "instrumentPiano": "Piano",
+  "instrumentVibraphone": "Vibraphone",
+  "instrumentNylonGuitar": "Guitare nylon",
+  "instrumentSynthLead": "Synthé lead",
+  "instrumentAccordion": "Accordéon",
+  "instrumentViolin": "Violon",
+  "instrumentTrumpet": "Trompette",
+  "instrumentFlute": "Flûte",
+  "currentSumValue": "Somme actuelle : {value}",
+  "@currentSumValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "levelLabelShort": "Niveau {level}",
+  "@levelLabelShort": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsShort": "{seconds} s",
+  "@secondsShort": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@nBackLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "millisecondsShort": "{ms} ms",
+  "@millisecondsShort": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsPerOp": "{seconds}s/op",
+  "@secondsPerOp": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "baseToDecimalLabel": "Base {base} → Décimal",
+  "@baseToDecimalLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "decimalToBaseLabel": "Décimal → Base {base}",
+  "@decimalToBaseLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "appTitle": "Jardin Cognitif"
 }

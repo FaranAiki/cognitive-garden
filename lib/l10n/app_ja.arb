@@ -1,5 +1,5 @@
 {
-  "miniGamesHub": "Cognitive Garden Hub",
+  "miniGamesHub": "Cognitive Garden ハブ",
   "visualGames": "視覚ゲーム",
   "audioGames": "オーディオゲーム",
   "brainGames": "脳トレゲーム",
@@ -582,30 +582,30 @@
   "major7th": "長七度",
   "perfectOctave": "完全八度",
   "search": "検索",
-  "simonSays": "Simon Says",
-  "simonSaysDesc": "Memorize and repeat the audio-visual sequence.",
-  "reactionTime": "Reaction Time",
-  "reactionTimeDesc": "Tap as quickly as possible when the color turns green.",
-  "movingCups": "Moving Cups",
-  "movingCupsDesc": "Keep track of the target object as the cups move.",
-  "targetSum": "Target Sum",
-  "targetSumDesc": "Select numbers that add up to the target value.",
-  "abacusGame": "Abacus Game",
-  "abacusGameDesc": "Learn and calculate using a virtual abacus",
-  "abacusSettings": "Abacus Settings",
-  "columns": "Columns",
-  "gameMode": "Game Mode",
-  "abacusToNumber": "Abacus -> Number",
-  "numberToAbacus": "Number -> Abacus",
-  "submit": "Submit",
-  "digitSpan": "Digit Span",
-  "digitSpanDesc": "Memorize and recall number sequences",
-  "digitSpanForward": "Forward",
-  "digitSpanBackward": "Backward",
-  "digitSpanMode": "Mode",
-  "digitSpanEnterDigits": "Enter the digits in order",
-  "digitSpanEnterReverse": "Enter the digits in reverse order",
-  "digitSpanSequence": "Sequence Length: {count}",
+  "simonSays": "サイモンが言った",
+  "simonSaysDesc": "音と光の順番を覚えて繰り返そう。",
+  "reactionTime": "反応時間",
+  "reactionTimeDesc": "色が緑に変わったらできるだけ早くタップ。",
+  "movingCups": "動くカップ",
+  "movingCupsDesc": "カップが動く間、対象物を追いかけよう。",
+  "targetSum": "目標合計",
+  "targetSumDesc": "合計が目標値になる数字を選ぼう。",
+  "abacusGame": "そろばん",
+  "abacusGameDesc": "仮想そろばんで学んで計算しよう",
+  "abacusSettings": "そろばん設定",
+  "columns": "桁数",
+  "gameMode": "ゲームモード",
+  "abacusToNumber": "そろばん -> 数字",
+  "numberToAbacus": "数字 -> そろばん",
+  "submit": "送信",
+  "digitSpan": "数字スパン",
+  "digitSpanDesc": "数字の列を覚えて繰り返そう",
+  "digitSpanForward": "順方向",
+  "digitSpanBackward": "逆方向",
+  "digitSpanMode": "モード",
+  "digitSpanEnterDigits": "順番に数字を入力",
+  "digitSpanEnterReverse": "逆順に数字を入力",
+  "digitSpanSequence": "シーケンス",
   "@digitSpanSequence": {
     "placeholders": {
       "count": {
@@ -613,7 +613,7 @@
       }
     }
   },
-  "digitSpanCorrectWas": "Correct answer: {answer}",
+  "digitSpanCorrectWas": "正解",
   "@digitSpanCorrectWas": {
     "placeholders": {
       "answer": {
@@ -621,8 +621,8 @@
       }
     }
   },
-  "flashAnzan": "Flash Anzan",
-  "flashAnzanDesc": "Sum the flashing numbers in your head",
+  "flashAnzan": "フラッシュ暗算",
+  "flashAnzanDesc": "表示される数字を頭の中で足そう",
   "flashAnzanNumbers": "Numbers: {count}",
   "@flashAnzanNumbers": {
     "placeholders": {
@@ -631,7 +631,7 @@
       }
     }
   },
-  "flashAnzanSpeed": "Flash Speed",
+  "flashAnzanSpeed": "速度（ms）",
   "flashAnzanYourSum": "Your Sum",
   "flashAnzanCorrectSum": "Correct sum: {sum}",
   "@flashAnzanCorrectSum": {
@@ -642,15 +642,15 @@
     }
   },
   "flashAnzanWatch": "Watch the numbers!",
-  "patternMatrix": "Pattern Matrix",
-  "patternMatrixDesc": "Find the missing piece in the pattern",
-  "patternMatrixPick": "Pick the piece that completes the pattern",
+  "patternMatrix": "パターンマトリックス",
+  "patternMatrixDesc": "グリッドの欠けた図形を見つけよう",
+  "patternMatrixPick": "欠けているピースを選ぶ",
   "patternMatrixCorrect": "Pattern solved!",
   "patternMatrixWrong": "Wrong pattern",
-  "numberSeries": "Number Series",
-  "numberSeriesDesc": "Find the next number in the sequence",
+  "numberSeries": "数列",
+  "numberSeriesDesc": "数列の次の数字を見つけよう",
   "numberSeriesWhatNext": "What comes next?",
-  "numberSeriesHint": "Hint: Look for arithmetic, geometric, or alternating patterns",
+  "numberSeriesHint": "ヒント",
   "cryptarithm": "Cryptarithm",
   "cryptarithmDesc": "Decode the letters into digits",
   "cryptarithmHint": "Each letter is a unique digit. Leading letters cannot be zero.",
@@ -700,8 +700,8 @@
       }
     }
   },
-  "mentalRotation": "Mental Rotation",
-  "mentalRotationDesc": "Find the rotated match of the shape",
+  "mentalRotation": "メンタルローテーション",
+  "mentalRotationDesc": "回転後に形は同じ？",
   "mentalRotationPrompt": "Which shape is the same, just rotated?",
   "mentalRotationMirror": "Mirror (Not a Match)",
   "arithmeticChain": "Arithmetic Chain",
@@ -718,8 +718,8 @@
       }
     }
   },
-  "yourAnswer": "Your Answer",
-  "enterNumber": "Enter a number",
+  "yourAnswer": "あなたの答え",
+  "enterNumber": "数字を入力",
   "next": "Next",
   "start": "Start",
   "roundLabel": "Round {current}/{total}",
@@ -741,8 +741,8 @@
       }
     }
   },
-  "discoMath": "Disco Math",
-  "discoMathDesc": "Track multi-color running totals in your head",
+  "discoMath": "ディスコ算数",
+  "discoMathDesc": "要素の色が変わる中で問題を解こう！",
   "discoMathHowTo": "How it works",
   "discoMathHowToBody": "Operations flash one by one, each in a color. Keep a separate running total per color. Apply each operation to that color's total (left-to-right, no PEMDAS). At the end, enter all totals.",
   "discoMathColors": "Colors: {count}",
@@ -945,7 +945,7 @@
       }
     }
   },
-  "loadingSoundFont": "Loading sound...",
+  "loadingSoundFont": "サウンドフォント読み込み中...",
   "randomizeInstrument": "Randomize Instrument",
   "randomizeInstrumentDesc": "Change instrument each round",
   "randomizeOctave": "Randomize Octave",
@@ -960,7 +960,7 @@
     }
   },
   "targetLabel": "Target",
-  "levelScore": "{game} (Score: {score})",
+  "levelScore": "レベル {level} | スコア：{score}",
   "@levelScore": {
     "placeholders": {
       "game": {
@@ -971,8 +971,8 @@
       }
     }
   },
-  "nextLevel": "Next Level",
-  "nextPuzzle": "Next Puzzle",
+  "nextLevel": "次のレベル",
+  "nextPuzzle": "次の問題",
   "continueLabel": "Continue",
   "resetShuffling": "Reset Shuffling",
   "readyRecallNow": "Ready! Recall Now",
@@ -1032,5 +1032,270 @@
         "type": "int"
       }
     }
-  }
+  },
+  "settings": "設定",
+  "synthesizerSettings": "シンセサイザー設定",
+  "chooseInstrument": "楽器を選択",
+  "score": "スコア",
+  "streak": "連続",
+  "watchTheBall": "ボールを見て！",
+  "followTheCup": "カップを追って！",
+  "whereIsIt": "どこにある？",
+  "simonDidntSayIt": "サイモンは言ってない！",
+  "averageReactionMs": "平均：{ms}ms",
+  "@averageReactionMs": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "wait": "待って...",
+  "tapWhenGreen": "緑になったらタップ",
+  "tap": "タップ！",
+  "tapToContinue": "タップして続行",
+  "tooSoon": "早すぎ！",
+  "tapToTryAgain": "タップしてもう一度",
+  "attemptOf": "{total}回中{current}回目",
+  "@attemptOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "beatOf": "ビート {current} / {total}",
+  "@beatOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tapsCount": "タップ：{current} / {total}",
+  "@tapsCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ready": "準備完了",
+  "avgErrorSeconds": "平均誤差：{seconds}秒",
+  "@avgErrorSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "actual": "実際",
+  "errorLabel": "誤差",
+  "pointsShort": "点",
+  "abacusTarget": "目標：{value}",
+  "@abacusTarget": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteKey": "削除",
+  "enterKey": "入力",
+  "simonSaysPrompt": "サイモンが言いました...",
+  "simonWatchListen": "見て聞いて...",
+  "simonRepeatPattern": "パターンを繰り返して...",
+  "simonDoThis": "こうして...",
+  "simonFollowMe": "私についてきて...",
+  "gameOverTitle": "ゲームオーバー",
+  "synthesizerSettingsLabel": "シンセサイザー設定",
+  "fontInter": "Inter",
+  "fontRoboto": "Roboto",
+  "fontPoppins": "Poppins",
+  "fontOrbitron": "Orbitron",
+  "fontLato": "Lato",
+  "timeSeconds": "時間：{seconds} 秒",
+  "@timeSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "casualPlay": "カジュアル",
+  "gameOverExclaim": "ゲームオーバー！",
+  "yourFinalScorePoints": "最終スコア：{score} 点",
+  "@yourFinalScorePoints": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "completeExclaim": "完了！",
+  "timeTakenSeconds": "所要時間：{seconds} 秒",
+  "@timeTakenSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "finalScoreLabel": "最終スコア：{score}",
+  "@finalScoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "sortedGradientInMoves": "{moves} 手でグラデーションを並べ替えました！",
+  "@sortedGradientInMoves": {
+    "placeholders": {
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "factorizeThisNumber": "この数を素因数分解しよう",
+  "primesCountLabel": "素数 {count} 個",
+  "@primesCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "estimating": "計測中...",
+  "result": "結果",
+  "avgError": "平均誤差",
+  "scorePts": "{score} 点",
+  "@scorePts": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gameOverSolvedSummary": "ゲームオーバー！\n{puzzles} 問解きました。\n最終スコア：{score}",
+  "@gameOverSolvedSummary": {
+    "placeholders": {
+      "puzzles": {
+        "type": "int"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "nBackChallenge": "{n}-Back チャレンジ",
+  "@nBackChallenge": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "instrumentPiano": "ピアノ",
+  "instrumentVibraphone": "ビブラフォン",
+  "instrumentNylonGuitar": "ナイロンギター",
+  "instrumentSynthLead": "シンセリード",
+  "instrumentAccordion": "アコーディオン",
+  "instrumentViolin": "バイオリン",
+  "instrumentTrumpet": "トランペット",
+  "instrumentFlute": "フルート",
+  "currentSumValue": "現在の合計：{value}",
+  "@currentSumValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "levelLabelShort": "レベル {level}",
+  "@levelLabelShort": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsShort": "{seconds}秒",
+  "@secondsShort": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@nBackLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "millisecondsShort": "{ms} ms",
+  "@millisecondsShort": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsPerOp": "{seconds}秒/回",
+  "@secondsPerOp": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "baseToDecimalLabel": "{base}進数 → 10進数",
+  "@baseToDecimalLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "decimalToBaseLabel": "10進数 → {base}進数",
+  "@decimalToBaseLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "@digitSpanLength": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@flashAnzanCorrectWas": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "@towerOfHanoiMovesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "appTitle": "コグニティブガーデン"
 }

@@ -1,38 +1,38 @@
 {
-  "miniGamesHub": "Cognitive Garden Hub",
-  "visualGames": "Visual Games",
-  "audioGames": "Audio Games",
-  "brainGames": "Brain Games",
-  "memoryGames": "Memory Games",
-  "spatialGames": "Spatial Games",
-  "tebakHexRgb": "Guess HEX/RGB",
-  "pointDiffSystem": "Color difference point system",
-  "tebakHexCmyk": "Guess HEX/CMYK",
-  "cmykChallenge": "CMYK color challenge",
-  "tebakHexRyb": "Guess HEX/RYB",
-  "rybChallenge": "RYB color challenge",
-  "perfectPitch": "Perfect Pitch",
-  "trainMusicPitch": "Train your music pitch hearing",
-  "brainReflex": "Brain Reflex",
-  "stroopTestDesc": "Stroop Test: Train focus & accuracy",
-  "target": "Target",
-  "yourResult": "Your Result",
-  "previewActive": "Preview Active",
-  "hidden": "Hidden",
-  "red": "Red",
-  "green": "Green",
-  "blue": "Blue",
-  "cyan": "Cyan",
-  "pink": "Pink",
-  "yellow": "Yellow",
-  "white": "White",
-  "difference": "Difference",
-  "playAgain": "Play Again",
-  "checkScore": "Check Score",
-  "gameSettings": "Game Settings",
-  "showUserPreview": "Show Your Color Preview",
-  "showTargetHex": "Show Target HEX Code",
-  "inputHexFor": "Input HEX for {label}",
+  "miniGamesHub": "Cognitive Garden हब",
+  "visualGames": "दृश्य खेल",
+  "audioGames": "ऑडियो खेल",
+  "brainGames": "दिमागी खेल",
+  "memoryGames": "स्मृति खेल",
+  "spatialGames": "स्थानिक खेल",
+  "tebakHexRgb": "HEX/RGB अनुमान लगाएँ",
+  "pointDiffSystem": "रंग अंतर अंक प्रणाली",
+  "tebakHexCmyk": "HEX/CMYK अनुमान लगाएँ",
+  "cmykChallenge": "CMYK रंग चुनौती",
+  "tebakHexRyb": "HEX/RYB अनुमान लगाएँ",
+  "rybChallenge": "RYB रंग चुनौती",
+  "perfectPitch": "परफेक्ट पिच",
+  "trainMusicPitch": "अपनी संगीत सुनने की क्षमता प्रशिक्षित करें",
+  "brainReflex": "ब्रेन रिफ्लेक्स",
+  "stroopTestDesc": "स्ट्रूप टेस्ट: फोकस और सटीकता प्रशिक्षित करें",
+  "target": "लक्ष्य",
+  "yourResult": "आपका परिणाम",
+  "previewActive": "प्रीव्यू सक्रिय",
+  "hidden": "छिपा हुआ",
+  "red": "लाल",
+  "green": "हरा",
+  "blue": "नीला",
+  "cyan": "सियान",
+  "pink": "गुलाबी",
+  "yellow": "पीला",
+  "white": "सफेद",
+  "difference": "अंतर",
+  "playAgain": "फिर से खेलें",
+  "checkScore": "स्कोर देखें",
+  "gameSettings": "गेम सेटिंग्स",
+  "showUserPreview": "अपना रंग प्रीव्यू दिखाएँ",
+  "showTargetHex": "लक्ष्य HEX कोड दिखाएँ",
+  "inputHexFor": "{label} के लिए HEX दर्ज करें",
   "@inputHexFor": {
     "placeholders": {
       "label": {
@@ -40,13 +40,13 @@
       }
     }
   },
-  "hexHint": "e.g. FF or 80",
-  "cancel": "Cancel",
-  "ok": "Ok",
-  "perfectPitchTrainer": "Perfect Pitch Trainer",
-  "listenAndGuess": "Listen to the note and guess!",
-  "correct": "Correct!",
-  "wrongNote": "Wrong! It was {targetNote}",
+  "hexHint": "जैसे FF या 80",
+  "cancel": "रद्द करें",
+  "ok": "ठीक है",
+  "perfectPitchTrainer": "परफेक्ट पिच ट्रेनर",
+  "listenAndGuess": "नोट सुनें और अनुमान लगाएँ!",
+  "correct": "सही!",
+  "wrongNote": "गलत! यह {targetNote} था",
   "@wrongNote": {
     "placeholders": {
       "targetNote": {
@@ -54,9 +54,9 @@
       }
     }
   },
-  "nextNote": "Next note",
-  "brainReflexStroop": "Brain Reflex: Stroop",
-  "timeLabel": "Time: {timeLeft}",
+  "nextNote": "अगला नोट",
+  "brainReflexStroop": "ब्रेन रिफ्लेक्स: स्ट्रूप",
+  "timeLabel": "समय: {timeLeft}",
   "@timeLabel": {
     "placeholders": {
       "timeLeft": {
@@ -64,7 +64,7 @@
       }
     }
   },
-  "scoreLabel": "Score: {score}",
+  "scoreLabel": "स्कोर: {score}",
   "@scoreLabel": {
     "placeholders": {
       "score": {
@@ -72,19 +72,19 @@
       }
     }
   },
-  "pickInkColor": "Pick ink color",
-  "pickWordMeaning": "Pick word meaning",
-  "timeUp": "Time's up!",
-  "yourFinalScore": "Your Final Score:",
-  "tryAgain": "Try again",
-  "backToMenu": "Back to menu",
-  "language": "Language",
-  "selectLanguage": "Select Language",
-  "memorySequence": "Memory Sequence",
-  "memorySequenceDesc": "Remember and repeat the color sequence",
-  "watchSequence": "Watch the sequence!",
-  "yourTurn": "Your turn!",
-  "levelLabel": "Level: {level}",
+  "pickInkColor": "स्याही का रंग चुनें",
+  "pickWordMeaning": "शब्द का अर्थ चुनें",
+  "timeUp": "समय समाप्त!",
+  "yourFinalScore": "आपका अंतिम स्कोर:",
+  "tryAgain": "फिर से कोशिश करें",
+  "backToMenu": "मेनू पर वापस",
+  "language": "भाषा",
+  "selectLanguage": "भाषा चुनें",
+  "memorySequence": "स्मृति क्रम",
+  "memorySequenceDesc": "रंग क्रम याद रखें और दोहराएँ",
+  "watchSequence": "क्रम देखें...",
+  "yourTurn": "आपकी बारी! क्रम दोहराएँ।",
+  "levelLabel": "स्तर: {level}",
   "@levelLabel": {
     "placeholders": {
       "level": {
@@ -92,27 +92,27 @@
       }
     }
   },
-  "tileCount": "Tile Count",
-  "gameSpeed": "Game Speed",
-  "fast": "Fast",
-  "medium": "Medium",
-  "slow": "Slow",
-  "superFast": "Super Fast",
-  "spatialIq": "Spatial IQ",
-  "spatialIqDesc": "Train mental rotation and 3D space cognition",
-  "gridSize": "Grid Size",
-  "optionsCount": "Options Count",
-  "matchRotatedShape": "Find the correct matching shape!",
-  "mazeGame": "Neon Maze",
-  "mazeGameDesc": "Find the correct path out of the neon grid",
-  "reachTheExit": "Reach the exit!",
-  "levelComplete": "Level Complete!",
-  "advancedSettings": "Advanced Settings",
-  "themeMode": "Theme Mode",
-  "dark": "Dark",
-  "light": "White / Light",
-  "fontStyle": "Font Style",
-  "fontSize": "Font Size: {percent}%",
+  "tileCount": "टाइल संख्या",
+  "gameSpeed": "गेम गति",
+  "fast": "तेज़",
+  "medium": "मध्यम",
+  "slow": "धीमा",
+  "superFast": "बहुत तेज़",
+  "spatialIq": "स्थानिक IQ",
+  "spatialIqDesc": "3D आकार को मन में घुमाएँ",
+  "gridSize": "ग्रिड आकार",
+  "optionsCount": "विकल्प:",
+  "matchRotatedShape": "घुमाए गए आकार का मिलान करें",
+  "mazeGame": "भूलभुलैया",
+  "mazeGameDesc": "बाहर निकलने का रास्ता खोजें",
+  "reachTheExit": "निकास तक पहुँचें!",
+  "levelComplete": "स्तर पूरा!",
+  "advancedSettings": "उन्नत सेटिंग्स",
+  "themeMode": "थीम मोड",
+  "dark": "डार्क",
+  "light": "लाइट",
+  "fontStyle": "फ़ॉन्ट शैली",
+  "fontSize": "फ़ॉन्ट आकार",
   "@fontSize": {
     "placeholders": {
       "percent": {
@@ -120,12 +120,12 @@
       }
     }
   },
-  "suddenDeath": "Sudden Death (Hit = Die)",
-  "suddenDeathDesc": "Return to start position if you hit a wall",
-  "suddenDeathMessage": "Bummer! Sudden Death Activated - Back to Start!",
-  "memorizationMode": "Memorization Mode",
-  "memorizationModeDesc": "Walls disappear after countdown",
-  "memorizeMaze": "Memorize the Maze: {seconds} s",
+  "suddenDeath": "तुरंत हार",
+  "suddenDeathDesc": "दीवार छूते ही शुरू पर लौटें",
+  "suddenDeathMessage": "दीवार से टकराए! शुरू पर लौट रहे हैं।",
+  "memorizationMode": "याद रखने का मोड",
+  "memorizationModeDesc": "दीवारें गायब होने से पहले भूलभुलैया याद करें!",
+  "memorizeMaze": "भूलभुलैया याद करें! ({countdown})",
   "@memorizeMaze": {
     "placeholders": {
       "seconds": {
@@ -133,10 +133,10 @@
       }
     }
   },
-  "resetShowAgain": "Reset / Show Again",
-  "chimpGame": "Chimp Memory",
-  "chimpGameDesc": "Remember and tap hidden numbers in order",
-  "livesLabel": "Lives: {count}",
+  "resetShowAgain": "रीसेट / फिर दिखाएँ",
+  "chimpGame": "चिंपैंज़ी टेस्ट",
+  "chimpGameDesc": "संख्याओं का क्रम याद रखें और क्रम से टैप करें",
+  "livesLabel": "जीवन: {lives}",
   "@livesLabel": {
     "placeholders": {
       "count": {
@@ -144,7 +144,7 @@
       }
     }
   },
-  "numbersCount": "Numbers: {count}",
+  "numbersCount": "संख्याएँ: {count}",
   "@numbersCount": {
     "placeholders": {
       "count": {
@@ -152,9 +152,9 @@
       }
     }
   },
-  "chimpTestStart": "Tap 1 to begin and hide numbers!",
-  "chimpTestInstructions": "Tap the squares in ascending order (1, 2, 3...)",
-  "gameOverChimp": "Game Over! Your final memory level was {level} numbers.",
+  "chimpTestStart": "चिंपैंज़ी टेस्ट शुरू करें",
+  "chimpTestInstructions": "संख्याओं को क्रम में टैप करें (1, 2, 3...)।\n1 टैप करने के बाद बाकी छिप जाएँगी।",
+  "gameOverChimp": "गेम ओवर",
   "@gameOverChimp": {
     "placeholders": {
       "level": {
@@ -162,12 +162,12 @@
       }
     }
   },
-  "blindMode": "Blind Mode",
-  "blindModeDesc": "Hide tile outlines after tapping 1",
-  "startingNumbers": "Starting Numbers",
-  "reflexGame": "Reflex Tap",
-  "reflexGameDesc": "Tap the glowing tiles as fast as you can",
-  "gameOverReflex": "Game Over! Your final score was {score}.",
+  "blindMode": "ब्लाइंड मोड",
+  "blindModeDesc": "पहले सही टैप के बाद संख्याएँ गायब हो जाती हैं",
+  "startingNumbers": "शुरुआती संख्याएँ: {count}",
+  "reflexGame": "दिशा रिफ्लेक्स",
+  "reflexGameDesc": "दिशा निर्देश के अनुसार स्वाइप या टैप करें।",
+  "gameOverReflex": "गेम ओवर",
   "@gameOverReflex": {
     "placeholders": {
       "score": {
@@ -175,9 +175,9 @@
       }
     }
   },
-  "operatorGame": "Operator Rush",
-  "operatorGameDesc": "Find the missing math operators quickly",
-  "gameOverOperator": "Game Over! Your final score was {score}.",
+  "operatorGame": "ऑपरेटर रश",
+  "operatorGameDesc": "गायब गणित ऑपरेटर भरें",
+  "gameOverOperator": "गेम ओवर",
   "@gameOverOperator": {
     "placeholders": {
       "score": {
@@ -185,16 +185,16 @@
       }
     }
   },
-  "numericalGames": "Numerical Games",
-  "game24": "Game 24",
-  "game24Desc": "Decide if cards can be combined to reach target",
-  "speedMath": "Speed Math",
-  "speedMathDesc": "Calculate fast flashing numbers & operators",
-  "hideOutlines": "Hide Outlines",
-  "hideOutlinesDesc": "Hide all grid outlines once numbers disappear",
-  "game24Yes": "Yes",
-  "game24No": "No",
-  "game24CanBeMade": "Can you make {target}?",
+  "numericalGames": "संख्यात्मक खेल",
+  "game24": "गेम 24",
+  "game24Desc": "24 बनाने के लिए 4 संख्याएँ मिलाएँ",
+  "speedMath": "तेज़ गणित",
+  "speedMathDesc": "जितना हो सके उतने प्रश्न हल करें",
+  "hideOutlines": "आउटलाइन छिपाएँ",
+  "hideOutlinesDesc": "अधिक चुनौती के लिए खाली बॉक्स छिपाएँ",
+  "game24Yes": "हाँ (24)",
+  "game24No": "नहीं",
+  "game24CanBeMade": "क्या 24 बन सकता है?",
   "@game24CanBeMade": {
     "placeholders": {
       "target": {
@@ -202,7 +202,7 @@
       }
     }
   },
-  "game24CorrectSolvable": "Correct! Here is a solution:\n{solution}",
+  "game24CorrectSolvable": "सही! 24 बन सकता है।",
   "@game24CorrectSolvable": {
     "placeholders": {
       "solution": {
@@ -210,8 +210,8 @@
       }
     }
   },
-  "game24CorrectUnsolvable": "Correct! No solution exists.",
-  "game24WrongSolvable": "Wrong! It is possible. Solution:\n{solution}",
+  "game24CorrectUnsolvable": "सही! 24 नहीं बन सकता।",
+  "game24WrongSolvable": "गलत! वास्तव में 24 बन सकता है।",
   "@game24WrongSolvable": {
     "placeholders": {
       "solution": {
@@ -219,13 +219,13 @@
       }
     }
   },
-  "game24WrongUnsolvable": "Wrong! No mathematical solution exists.",
-  "diceGame": "Spatial Dice",
-  "diceGameDesc": "Find the valid dice where opposite faces sum to 7",
-  "diceGameInstruction": "Rotate the dice to inspect all faces. Opposite faces must sum to 7!",
-  "all": "All",
-  "scoreboard": "Scoreboard",
-  "highScore": "High Score: {score}",
+  "game24WrongUnsolvable": "गलत! 24 नहीं बन सकता।",
+  "diceGame": "पासा गिनती",
+  "diceGameDesc": "पासे के कुल बिंदु जल्दी से गिनें",
+  "diceGameInstruction": "कुल कितना है?",
+  "all": "सभी",
+  "scoreboard": "स्कोरबोर्ड",
+  "highScore": "उच्च स्कोर",
   "@highScore": {
     "placeholders": {
       "score": {
@@ -233,16 +233,16 @@
       }
     }
   },
-  "noScoresYet": "No scores recorded yet!",
-  "allowRotation": "Allow Rotation",
-  "allowRotationDesc": "Disable to prevent rotating the shapes",
-  "showGrid": "Show Grid Boundaries",
+  "noScoresYet": "अभी तक कोई स्कोर नहीं!",
+  "allowRotation": "घुमाव की अनुमति दें",
+  "allowRotationDesc": "मिलाने वाला आकार घुमा हुआ हो सकता है",
+  "showGrid": "3D ग्रिड दिखाएँ",
   "showGridDesc": "Show neon grid lines to help visualize blocks",
   "schulteGame": "Schulte Focus",
   "schulteGameDesc": "Tap numbers in order as fast as possible to train focus",
   "schulteOrder": "Number Order",
-  "ascending": "Ascending",
-  "descending": "Descending",
+  "ascending": "आरोही",
+  "descending": "अवरोही",
   "gridColorMode": "Color Mode",
   "monochrome": "Monochrome",
   "rainbow": "Rainbow",
@@ -268,11 +268,11 @@
   "rhythmSyncTap": "Tap on beats 4, 5, 6, 7, 8!",
   "gradientSort": "Gradient Sort",
   "gradientSortDesc": "Arrange colors to form a smooth transition",
-  "oddOneOut": "Odd One Out",
-  "oddOneOutDesc": "Find the box with a slightly different color",
+  "oddOneOut": "अलग कौन",
+  "oddOneOutDesc": "समय खत्म होने से पहले अलग रंग खोजें",
   "shadowMatching": "Shadow Matching",
   "shadowMatchingDesc": "Match the 3D object to its correct 2D shadow",
-  "movesCount": "Moves: {count}",
+  "movesCount": "चालें: {moves}",
   "@movesCount": {
     "placeholders": {
       "count": {
@@ -291,9 +291,9 @@
   "shadowTop": "Top",
   "shadowFront": "Front",
   "shadowSide": "Side",
-  "colorMemory": "Color Memory",
-  "colorMemoryDesc": "Memorize the sequence of colors and match them from similar options",
-  "memorizeColors": "Memorize the colors!",
+  "colorMemory": "रंग स्मृति",
+  "colorMemoryDesc": "रंग याद रखें और सही मिलान चुनें",
+  "memorizeColors": "रंग याद करें!",
   "selectColorForSlot": "Select color for slot {slot}",
   "@selectColorForSlot": {
     "placeholders": {
@@ -344,7 +344,7 @@
       }
     }
   },
-  "finalScorePoints": "Final Score: {score} points",
+  "finalScorePoints": "अंतिम स्कोर: {score} अंक",
   "@finalScorePoints": {
     "placeholders": {
       "score": {
@@ -352,7 +352,7 @@
       }
     }
   },
-  "gameOver": "Game Over!",
+  "gameOver": "गेम ओवर!",
   "wrong": "Wrong!",
   "wrongWithCorrect": "Wrong! Correct answer: {answer}",
   "@wrongWithCorrect": {
@@ -375,7 +375,7 @@
     }
   },
   "flashSpeed": "Flash Speed",
-  "speedSlow": "Slow ({time}s)",
+  "speedSlow": "धीमी ({time}से)",
   "@speedSlow": {
     "placeholders": {
       "time": {
@@ -383,7 +383,7 @@
       }
     }
   },
-  "speedNormal": "Normal ({time}s)",
+  "speedNormal": "सामान्य ({time}से)",
   "@speedNormal": {
     "placeholders": {
       "time": {
@@ -391,7 +391,7 @@
       }
     }
   },
-  "speedFast": "Fast ({time}s)",
+  "speedFast": "तेज़ ({time}से)",
   "@speedFast": {
     "placeholders": {
       "time": {
@@ -407,7 +407,7 @@
       }
     }
   },
-  "startGame": "Start Game",
+  "startGame": "गेम शुरू करें",
   "getReady": "Get Ready!",
   "tempoLabel": "Tempo: {bpm} BPM",
   "@tempoLabel": {
@@ -453,8 +453,8 @@
   },
   "whatIsResult": "What is the final result?",
   "activeRules": "Active Color Rules",
-  "nBack": "N-Back",
-  "nBackDesc": "Test working memory by identifying if the current position matches N steps ago",
+  "nBack": "N-बैक",
+  "nBackDesc": "N कदम पीछे याद रखकर अपनी कार्यशील स्मृति जाँचें",
   "nBackLevel": "N-Back Level",
   "nBackHowTo": "Each round, a square lights up on the grid. Press 'Match' if the current position matches the position from {n} steps ago.",
   "@nBackHowTo": {
@@ -534,7 +534,7 @@
   "speedCountWatch": "Watch carefully!",
   "speedCountHowMany": "How many dots were there?",
   "speedCountEasy": "Easy",
-  "speedCountNormal": "Normal",
+  "speedCountNormal": "सामान्य",
   "speedCountHard": "Hard",
   "speedCountFlashTime": "Flash duration: {ms}ms",
   "@speedCountFlashTime": {
@@ -544,12 +544,12 @@
       }
     }
   },
-  "soundIntervalGame": "Sound Interval Trainer",
-  "soundIntervalGameDesc": "Train your ears by identifying the musical interval between two notes",
-  "playInterval": "Play Interval",
-  "firstNote": "First Note",
-  "secondNote": "Second Note",
-  "correctInterval": "Correct! It was {interval}",
+  "soundIntervalGame": "संगीत अंतराल",
+  "soundIntervalGameDesc": "दो नोट्स के बीच अंतराल का अनुमान लगाएँ",
+  "playInterval": "अंतराल चलाएँ",
+  "firstNote": "पहला नोट",
+  "secondNote": "दूसरा नोट",
+  "correctInterval": "सही! यह {interval} था",
   "@correctInterval": {
     "placeholders": {
       "interval": {
@@ -557,7 +557,7 @@
       }
     }
   },
-  "wrongInterval": "Wrong! It was {interval}",
+  "wrongInterval": "गलत! यह {interval} था",
   "@wrongInterval": {
     "placeholders": {
       "interval": {
@@ -565,39 +565,39 @@
       }
     }
   },
-  "nextInterval": "Next Interval",
-  "intervalAscending": "Ascending",
-  "intervalDescending": "Descending",
-  "intervalDirection": "Play Direction",
-  "minor2nd": "Minor 2nd",
-  "major2nd": "Major 2nd",
-  "minor3rd": "Minor 3rd",
-  "major3rd": "Major 3rd",
-  "perfect4th": "Perfect 4th",
-  "tritone": "Tritone",
-  "perfect5th": "Perfect 5th",
-  "minor6th": "Minor 6th",
-  "major6th": "Major 6th",
-  "minor7th": "Minor 7th",
-  "major7th": "Major 7th",
-  "perfectOctave": "Perfect Octave",
+  "nextInterval": "अगला अंतराल",
+  "intervalAscending": "आरोही",
+  "intervalDescending": "अवरोही",
+  "intervalDirection": "दिशा",
+  "minor2nd": "माइनर सेकंड",
+  "major2nd": "मेजर सेकंड",
+  "minor3rd": "माइनर थर्ड",
+  "major3rd": "मेजर थर्ड",
+  "perfect4th": "परफेक्ट फोर्थ",
+  "tritone": "ट्राइटोन",
+  "perfect5th": "परफेक्ट फिफ्थ",
+  "minor6th": "माइनर सिक्स्थ",
+  "major6th": "मेजर सिक्स्थ",
+  "minor7th": "माइनर सेवन्थ",
+  "major7th": "मेजर सेवन्थ",
+  "perfectOctave": "परफेक्ट ऑक्टेव",
   "search": "खोजें",
-  "simonSays": "Simon Says",
-  "simonSaysDesc": "Memorize and repeat the audio-visual sequence.",
-  "reactionTime": "Reaction Time",
-  "reactionTimeDesc": "Tap as quickly as possible when the color turns green.",
-  "movingCups": "Moving Cups",
-  "movingCupsDesc": "Keep track of the target object as the cups move.",
-  "targetSum": "Target Sum",
-  "targetSumDesc": "Select numbers that add up to the target value.",
-  "abacusGame": "Abacus Game",
-  "abacusGameDesc": "Learn and calculate using a virtual abacus",
-  "abacusSettings": "Abacus Settings",
-  "columns": "Columns",
-  "gameMode": "Game Mode",
-  "abacusToNumber": "Abacus -> Number",
-  "numberToAbacus": "Number -> Abacus",
-  "submit": "Submit",
+  "simonSays": "साइमन कहता है",
+  "simonSaysDesc": "ऑडियो-विज़ुअल क्रम याद रखें और दोहराएँ।",
+  "reactionTime": "प्रतिक्रिया समय",
+  "reactionTimeDesc": "रंग हरा होते ही जितना जल्दी हो सके टैप करें।",
+  "movingCups": "चलते कप",
+  "movingCupsDesc": "कप हिलने पर लक्ष्य वस्तु का पीछा करें।",
+  "targetSum": "लक्ष्य योग",
+  "targetSumDesc": "ऐसी संख्याएँ चुनें जिनका योग लक्ष्य मान हो।",
+  "abacusGame": "अबेकस",
+  "abacusGameDesc": "वर्चुअल अबेकस से सीखें और गणना करें",
+  "abacusSettings": "अबेकस सेटिंग्स",
+  "columns": "कॉलम",
+  "gameMode": "गेम मोड",
+  "abacusToNumber": "अबेकस -> संख्या",
+  "numberToAbacus": "संख्या -> अबेकस",
+  "submit": "जमा करें",
   "digitSpan": "Digit Span",
   "digitSpanDesc": "Memorize and recall number sequences",
   "digitSpanForward": "Forward",
@@ -718,8 +718,8 @@
       }
     }
   },
-  "yourAnswer": "Your Answer",
-  "enterNumber": "Enter a number",
+  "yourAnswer": "आपका उत्तर",
+  "enterNumber": "संख्या दर्ज करें",
   "next": "Next",
   "start": "Start",
   "roundLabel": "Round {current}/{total}",
@@ -741,8 +741,8 @@
       }
     }
   },
-  "discoMath": "Disco Math",
-  "discoMathDesc": "Track multi-color running totals in your head",
+  "discoMath": "डिस्को मैथ",
+  "discoMathDesc": "तत्वों के रंग बदलते समय समस्याएँ हल करें!",
   "discoMathHowTo": "How it works",
   "discoMathHowToBody": "Operations flash one by one, each in a color. Keep a separate running total per color. Apply each operation to that color's total (left-to-right, no PEMDAS). At the end, enter all totals.",
   "discoMathColors": "Colors: {count}",
@@ -945,7 +945,7 @@
       }
     }
   },
-  "loadingSoundFont": "Loading sound...",
+  "loadingSoundFont": "साउंडफॉन्ट लोड हो रहा है...",
   "randomizeInstrument": "Randomize Instrument",
   "randomizeInstrumentDesc": "Change instrument each round",
   "randomizeOctave": "Randomize Octave",
@@ -960,7 +960,7 @@
     }
   },
   "targetLabel": "Target",
-  "levelScore": "{game} (Score: {score})",
+  "levelScore": "स्तर {level} | स्कोर: {score}",
   "@levelScore": {
     "placeholders": {
       "game": {
@@ -971,8 +971,8 @@
       }
     }
   },
-  "nextLevel": "Next Level",
-  "nextPuzzle": "Next Puzzle",
+  "nextLevel": "अगला स्तर",
+  "nextPuzzle": "अगली पहेली",
   "continueLabel": "Continue",
   "resetShuffling": "Reset Shuffling",
   "readyRecallNow": "Ready! Recall Now",
@@ -1032,5 +1032,249 @@
         "type": "int"
       }
     }
-  }
+  },
+  "settings": "सेटिंग्स",
+  "synthesizerSettings": "सिंथेसाइज़र सेटिंग्स",
+  "chooseInstrument": "वाद्ययंत्र चुनें",
+  "score": "स्कोर",
+  "streak": "लगातार",
+  "watchTheBall": "गेंद को देखो!",
+  "followTheCup": "कप का पीछा करो!",
+  "whereIsIt": "यह कहाँ है?",
+  "simonDidntSayIt": "साइमन ने नहीं कहा!",
+  "averageReactionMs": "औसत: {ms}मि.से.",
+  "@averageReactionMs": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "wait": "रुको...",
+  "tapWhenGreen": "हरा होने पर टैप करें",
+  "tap": "टैप!",
+  "tapToContinue": "जारी रखने के लिए टैप करें",
+  "tooSoon": "बहुत जल्दी!",
+  "tapToTryAgain": "फिर से कोशिश करने के लिए टैप करें",
+  "attemptOf": "प्रयास {current} / {total}",
+  "@attemptOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "beatOf": "बीट {current} / {total}",
+  "@beatOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tapsCount": "टैप: {current} / {total}",
+  "@tapsCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ready": "तैयार",
+  "avgErrorSeconds": "औसत त्रुटि: {seconds}से.",
+  "@avgErrorSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "actual": "वास्तविक",
+  "errorLabel": "त्रुटि",
+  "pointsShort": "अंक",
+  "abacusTarget": "लक्ष्य: {value}",
+  "@abacusTarget": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteKey": "हटाएँ",
+  "enterKey": "एंटर",
+  "simonSaysPrompt": "साइमन कहता है...",
+  "simonWatchListen": "देखो और सुनो...",
+  "simonRepeatPattern": "पैटर्न दोहराएँ...",
+  "simonDoThis": "ऐसा करो...",
+  "simonFollowMe": "मेरा अनुसरण करो...",
+  "gameOverTitle": "गेम ओवर",
+  "synthesizerSettingsLabel": "सिंथेसाइज़र सेटिंग्स",
+  "fontInter": "Inter",
+  "fontRoboto": "Roboto",
+  "fontPoppins": "Poppins",
+  "fontOrbitron": "Orbitron",
+  "fontLato": "Lato",
+  "timeSeconds": "समय: {seconds} से.",
+  "@timeSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "casualPlay": "आसान खेल",
+  "gameOverExclaim": "गेम ओवर!",
+  "yourFinalScorePoints": "आपका अंतिम स्कोर: {score} अंक",
+  "@yourFinalScorePoints": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "completeExclaim": "पूरा हुआ!",
+  "timeTakenSeconds": "लगा समय: {seconds} सेकंड",
+  "@timeTakenSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "finalScoreLabel": "अंतिम स्कोर: {score}",
+  "@finalScoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "sortedGradientInMoves": "आपने ग्रेडिएंट {moves} चालों में सॉर्ट किया!",
+  "@sortedGradientInMoves": {
+    "placeholders": {
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "factorizeThisNumber": "इस संख्या का गुणनखंड करें",
+  "primesCountLabel": "{count} अभाज्य",
+  "@primesCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "estimating": "अनुमान लगा रहे हैं...",
+  "result": "परिणाम",
+  "avgError": "औसत त्रुटि",
+  "scorePts": "{score} अंक",
+  "@scorePts": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gameOverSolvedSummary": "गेम ओवर!\nआपने {puzzles} पहेलियाँ हल कीं।\nअंतिम स्कोर: {score}",
+  "@gameOverSolvedSummary": {
+    "placeholders": {
+      "puzzles": {
+        "type": "int"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "nBackChallenge": "{n}-Back चुनौती",
+  "@nBackChallenge": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "instrumentPiano": "पियानो",
+  "instrumentVibraphone": "वाइब्राफोन",
+  "instrumentNylonGuitar": "नायलॉन गिटार",
+  "instrumentSynthLead": "सिंथ लीड",
+  "instrumentAccordion": "अकॉर्डियन",
+  "instrumentViolin": "वायलिन",
+  "instrumentTrumpet": "तुरही",
+  "instrumentFlute": "बांसुरी",
+  "currentSumValue": "वर्तमान योग: {value}",
+  "@currentSumValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "levelLabelShort": "स्तर {level}",
+  "@levelLabelShort": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsShort": "{seconds} से.",
+  "@secondsShort": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@nBackLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "millisecondsShort": "{ms} मि.से.",
+  "@millisecondsShort": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsPerOp": "{seconds}से./संक्रिया",
+  "@secondsPerOp": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "baseToDecimalLabel": "आधार {base} → दशमलव",
+  "@baseToDecimalLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "decimalToBaseLabel": "दशमलव → आधार {base}",
+  "@decimalToBaseLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "appTitle": "संज्ञानात्मक उद्यान"
 }

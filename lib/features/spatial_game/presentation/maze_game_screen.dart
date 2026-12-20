@@ -315,7 +315,7 @@ class _MazeGameScreenState extends State<MazeGameScreen> with SingleTickerProvid
                     children: [
                       if (isCountingDown) ...[
                         Text(
-                          l10n.memorizeMaze(countdownSeconds),
+                          l10n.memorizeMaze(countdownSeconds, countdownSeconds),
                           style: theme.textTheme.headlineMedium?.copyWith(
                             color: Colors.orangeAccent,
                             fontWeight: FontWeight.bold,

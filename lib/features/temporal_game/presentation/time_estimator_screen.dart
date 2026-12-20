@@ -176,7 +176,7 @@ class _TimeEstimatorScreenState extends State<TimeEstimatorScreen> {
                               const Icon(Icons.visibility_off_outlined, color: Colors.amber, size: 36),
                               const SizedBox(height: 8),
                               Text(
-                                "Estimating...",
+                                l10n.estimating,
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: Colors.amber,
@@ -195,7 +195,7 @@ class _TimeEstimatorScreenState extends State<TimeEstimatorScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          "Result",
+                          l10n.result,
                           style: theme.textTheme.bodySmall?.copyWith(
                             fontWeight: FontWeight.bold,
                             color: Colors.green,
@@ -235,7 +235,7 @@ class _TimeEstimatorScreenState extends State<TimeEstimatorScreen> {
                               Column(
                                 children: [
                                   Text(
-                                    "Target",
+                                    l10n.targetLabel,
                                     style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
                                   ),
                                   const SizedBox(height: 4),
@@ -248,7 +248,7 @@ class _TimeEstimatorScreenState extends State<TimeEstimatorScreen> {
                               Column(
                                 children: [
                                   Text(
-                                    "Actual",
+                                    l10n.actual,
                                     style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
                                   ),
                                   const SizedBox(height: 4),
@@ -264,7 +264,7 @@ class _TimeEstimatorScreenState extends State<TimeEstimatorScreen> {
                               Column(
                                 children: [
                                   Text(
-                                    "Error",
+                                    l10n.errorLabel,
                                     style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
                                   ),
                                   const SizedBox(height: 4),
@@ -286,7 +286,7 @@ class _TimeEstimatorScreenState extends State<TimeEstimatorScreen> {
                               const Icon(Icons.emoji_events, color: Colors.amber, size: 24),
                               const SizedBox(width: 8),
                               Text(
-                                "${l10n.scoreLabel(calculatedScore)} Pts",
+                                "${l10n.scoreLabel(calculatedScore)} ${l10n.pointsShort}",
                                 style: theme.textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: Colors.amber,

@@ -29,7 +29,6 @@ class _BaseDecoderScreenState extends State<BaseDecoderScreen> with SingleTicker
 
   // Question State
   String questionDisplay = '';
-  String targetBaseLabel = '';
   List<String> options = [];
   String correctAnswer = '';
   String? selectedAnswer;
@@ -124,13 +123,11 @@ class _BaseDecoderScreenState extends State<BaseDecoderScreen> with SingleTicker
     }
 
     String qDisplay;
-    String label;
     String correctAns;
     final opts = <String>{};
 
     if (isBaseToDec) {
       qDisplay = formattedInBase(value);
-      label = 'Base $baseName → Decimal';
       correctAns = '$value';
       opts.add(correctAns);
 
@@ -142,7 +139,6 @@ class _BaseDecoderScreenState extends State<BaseDecoderScreen> with SingleTicker
       }
     } else {
       qDisplay = '$value';
-      label = 'Decimal → Base $baseName';
       correctAns = formattedInBase(value);
       opts.add(correctAns);
 
@@ -156,7 +152,6 @@ class _BaseDecoderScreenState extends State<BaseDecoderScreen> with SingleTicker
 
     setState(() {
       questionDisplay = qDisplay;
-      targetBaseLabel = label;
       correctAnswer = correctAns;
       options = opts.toList()..shuffle();
       selectedAnswer = null;
@@ -481,7 +476,7 @@ class _BaseDecoderScreenState extends State<BaseDecoderScreen> with SingleTicker
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          'Level $level',
+                          l10n.levelLabelShort(level),
                           style: theme.textTheme.bodySmall?.copyWith(color: primary, fontWeight: FontWeight.bold),
                         ),
                       ),
@@ -503,7 +498,9 @@ class _BaseDecoderScreenState extends State<BaseDecoderScreen> with SingleTicker
                     child: Column(
                       children: [
                         Text(
-                          targetBaseLabel,
+                          isBaseToDec
+                              ? l10n.baseToDecimalLabel(questionBase)
+                              : l10n.decimalToBaseLabel(questionBase),
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: isLight ? Colors.black45 : Colors.white38,
                             letterSpacing: 1.2,

@@ -310,7 +310,7 @@ class _ChimpGameScreenState extends State<ChimpGameScreen> with TickerProviderSt
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(l10n.livesLabel(lives), style: theme.textTheme.titleMedium?.copyWith(color: Colors.redAccent, fontWeight: FontWeight.bold)),
+                    Text(l10n.livesLabel(lives, lives), style: theme.textTheme.titleMedium?.copyWith(color: Colors.redAccent, fontWeight: FontWeight.bold)),
                     Text(l10n.numbersCount(totalNumbers), style: theme.textTheme.titleMedium?.copyWith(color: primaryColor, fontWeight: FontWeight.bold)),
                   ],
                 ),

@@ -1032,5 +1032,249 @@
         "type": "int"
       }
     }
-  }
+  },
+  "settings": "Settings",
+  "synthesizerSettings": "Synthesizer Settings",
+  "chooseInstrument": "Choose Instrument",
+  "score": "Score",
+  "streak": "Streak",
+  "watchTheBall": "Watch the ball!",
+  "followTheCup": "Follow the cup!",
+  "whereIsIt": "Where is it?",
+  "simonDidntSayIt": "Simon didn't say it!",
+  "averageReactionMs": "Average: {ms}ms",
+  "@averageReactionMs": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "wait": "Wait...",
+  "tapWhenGreen": "Tap when it turns green",
+  "tap": "TAP!",
+  "tapToContinue": "Tap to continue",
+  "tooSoon": "Too soon!",
+  "tapToTryAgain": "Tap to try again",
+  "attemptOf": "Attempt {current} of {total}",
+  "@attemptOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "beatOf": "Beat {current} / {total}",
+  "@beatOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tapsCount": "Tap: {current} / {total}",
+  "@tapsCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ready": "Ready",
+  "avgErrorSeconds": "Avg Error: {seconds}s",
+  "@avgErrorSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "actual": "Actual",
+  "errorLabel": "Error",
+  "pointsShort": "Pts",
+  "abacusTarget": "Target: {value}",
+  "@abacusTarget": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteKey": "DEL",
+  "enterKey": "ENTER",
+  "simonSaysPrompt": "Simon says...",
+  "simonWatchListen": "Watch and listen...",
+  "simonRepeatPattern": "Repeat the pattern...",
+  "simonDoThis": "Do this...",
+  "simonFollowMe": "Follow me...",
+  "gameOverTitle": "Game Over",
+  "synthesizerSettingsLabel": "Synthesizer Settings",
+  "fontInter": "Inter",
+  "fontRoboto": "Roboto",
+  "fontPoppins": "Poppins",
+  "fontOrbitron": "Orbitron",
+  "fontLato": "Lato",
+  "timeSeconds": "Time: {seconds} s",
+  "@timeSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "casualPlay": "Casual Play",
+  "gameOverExclaim": "Game Over!",
+  "yourFinalScorePoints": "Your final score: {score} points",
+  "@yourFinalScorePoints": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "completeExclaim": "Complete!",
+  "timeTakenSeconds": "Time Taken: {seconds} seconds",
+  "@timeTakenSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "finalScoreLabel": "Final Score: {score}",
+  "@finalScoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "sortedGradientInMoves": "You sorted the gradient in {moves} moves!",
+  "@sortedGradientInMoves": {
+    "placeholders": {
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "factorizeThisNumber": "Factorize This Number",
+  "primesCountLabel": "{count} Primes",
+  "@primesCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "estimating": "Estimating...",
+  "result": "Result",
+  "avgError": "Avg Error",
+  "scorePts": "{score} Pts",
+  "@scorePts": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gameOverSolvedSummary": "Game Over!\nYou solved {puzzles} puzzles.\nFinal Score: {score}",
+  "@gameOverSolvedSummary": {
+    "placeholders": {
+      "puzzles": {
+        "type": "int"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "nBackChallenge": "{n}-Back Challenge",
+  "@nBackChallenge": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "instrumentPiano": "Piano",
+  "instrumentVibraphone": "Vibraphone",
+  "instrumentNylonGuitar": "Nylon Guitar",
+  "instrumentSynthLead": "Synth Lead",
+  "instrumentAccordion": "Accordion",
+  "instrumentViolin": "Violin",
+  "instrumentTrumpet": "Trumpet",
+  "instrumentFlute": "Flute",
+  "currentSumValue": "Current Sum: {value}",
+  "@currentSumValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "levelLabelShort": "Level {level}",
+  "@levelLabelShort": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsShort": "{seconds}s",
+  "@secondsShort": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@nBackLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "millisecondsShort": "{ms} ms",
+  "@millisecondsShort": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsPerOp": "{seconds}s/op",
+  "@secondsPerOp": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "baseToDecimalLabel": "Base {base} → Decimal",
+  "@baseToDecimalLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "decimalToBaseLabel": "Decimal → Base {base}",
+  "@decimalToBaseLabel": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "appTitle": "Cognitive Garden"
 }
