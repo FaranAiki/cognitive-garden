@@ -1297,5 +1297,41 @@
       }
     }
   },
-  "appTitle": "认知花园"
+  "appTitle": "认知花园",
+  "arithmeticThreads": "算术线程",
+  "arithmeticThreadsDesc": "逆向运算，找出隐藏的起始数字",
+  "arithmeticThreadsHowTo": "每个箭头表示一次正向运算。只显示最终结果。用逆运算倒推，求出起始数字。点击中间节点可记下草稿。",
+  "arithmeticThreadsEasy": "简单",
+  "arithmeticThreadsEasyDesc": "4步，线性链，基础运算",
+  "arithmeticThreadsMedium": "中等",
+  "arithmeticThreadsMediumDesc": "6步，含 √、^、%",
+  "arithmeticThreadsHard": "困难",
+  "arithmeticThreadsHardDesc": "8步，交叉线程",
+  "arithmeticThreadsFindStart": "找出起始数字",
+  "arithmeticThreadsTapNode": "点击节点记笔记",
+  "arithmeticThreadsYourAnswer": "你的答案",
+  "arithmeticThreadsEnterStart": "输入每条线程的起始值",
+  "arithmeticThreadsStart": "起点",
+  "arithmeticThreadsEnd": "终点",
+  "arithmeticThreadsTapToNote": "点击添加草稿笔记",
+  "arithmeticThreadsScratchpad": "草稿",
+  "arithmeticThreadsScratchpadHint": "为此节点写下临时猜测（不计分）。",
+  "arithmeticThreadsNotePlaceholder": "例如 42",
+  "arithmeticThreadsWrongPenalty": "错误 — 扣 {seconds} 秒",
+  "@arithmeticThreadsWrongPenalty": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticThreadsFillAll": "请先填写所有起始值。",
+  "arithmeticThreadsGiveUp": "放弃",
+  "arithmeticThreadsCorrect": "正确！",
+  "arithmeticThreadsRoundOver": "本轮结束",
+  "arithmeticThreadsSolution": "解答图",
+  "arithmeticThreadsStepByStep": "逐步逆向解答",
+  "arithmeticThreadsForward": "正向",
+  "arithmeticThreadsReverse": "逆向",
+  "arithmeticThreadsThread": "线程"
 }

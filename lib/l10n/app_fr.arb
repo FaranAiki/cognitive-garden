@@ -1276,5 +1276,41 @@
       }
     }
   },
-  "appTitle": "Jardin Cognitif"
+  "appTitle": "Jardin Cognitif",
+  "arithmeticThreads": "Fils Arithmétiques",
+  "arithmeticThreadsDesc": "Inversez les opérations pour trouver le nombre de départ caché",
+  "arithmeticThreadsHowTo": "Chaque flèche applique une opération en avant. Seul le résultat final est affiché. Remontez à l'envers (opérations inverses) pour trouver le(s) nombre(s) de départ. Touchez les nœuds intermédiaires pour noter.",
+  "arithmeticThreadsEasy": "Facile",
+  "arithmeticThreadsEasyDesc": "4 étapes, chaîne linéaire, ops de base",
+  "arithmeticThreadsMedium": "Moyen",
+  "arithmeticThreadsMediumDesc": "6 étapes avec √, ^ et %",
+  "arithmeticThreadsHard": "Difficile",
+  "arithmeticThreadsHardDesc": "8 étapes, fils croisés",
+  "arithmeticThreadsFindStart": "Trouvez le nombre de départ",
+  "arithmeticThreadsTapNode": "Touchez un nœud pour noter",
+  "arithmeticThreadsYourAnswer": "Votre réponse",
+  "arithmeticThreadsEnterStart": "Entrez la valeur de départ de chaque fil",
+  "arithmeticThreadsStart": "DÉPART",
+  "arithmeticThreadsEnd": "FIN",
+  "arithmeticThreadsTapToNote": "Touchez pour ajouter une note",
+  "arithmeticThreadsScratchpad": "Brouillon",
+  "arithmeticThreadsScratchpadHint": "Écrivez une estimation temporaire (non notée).",
+  "arithmeticThreadsNotePlaceholder": "ex. 42",
+  "arithmeticThreadsWrongPenalty": "Faux — pénalité de {seconds}s",
+  "@arithmeticThreadsWrongPenalty": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticThreadsFillAll": "Remplissez d'abord toutes les valeurs de départ.",
+  "arithmeticThreadsGiveUp": "Abandonner",
+  "arithmeticThreadsCorrect": "Correct !",
+  "arithmeticThreadsRoundOver": "Manche terminée",
+  "arithmeticThreadsSolution": "Graphe solution",
+  "arithmeticThreadsStepByStep": "Solution inverse étape par étape",
+  "arithmeticThreadsForward": "Avant",
+  "arithmeticThreadsReverse": "Inverse",
+  "arithmeticThreadsThread": "Fil"
 }

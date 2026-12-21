@@ -1297,5 +1297,41 @@
       }
     }
   },
-  "appTitle": "コグニティブガーデン"
+  "appTitle": "コグニティブガーデン",
+  "arithmeticThreads": "算術スレッド",
+  "arithmeticThreadsDesc": "演算を逆算して隠された開始数を見つけよう",
+  "arithmeticThreadsHowTo": "各矢印は順方向の演算を表します。表示されるのは最終結果だけです。逆演算で逆算して開始数を求めましょう。途中のノードをタップしてメモできます。",
+  "arithmeticThreadsEasy": "かんたん",
+  "arithmeticThreadsEasyDesc": "4ステップ・直線・基本演算",
+  "arithmeticThreadsMedium": "ふつう",
+  "arithmeticThreadsMediumDesc": "6ステップ（√・^・%あり）",
+  "arithmeticThreadsHard": "むずかしい",
+  "arithmeticThreadsHardDesc": "8ステップ・交差するスレッド",
+  "arithmeticThreadsFindStart": "開始数を求めよう",
+  "arithmeticThreadsTapNode": "ノードをタップでメモ",
+  "arithmeticThreadsYourAnswer": "あなたの答え",
+  "arithmeticThreadsEnterStart": "各スレッドの開始値を入力",
+  "arithmeticThreadsStart": "開始",
+  "arithmeticThreadsEnd": "終了",
+  "arithmeticThreadsTapToNote": "タップしてメモを追加",
+  "arithmeticThreadsScratchpad": "メモ",
+  "arithmeticThreadsScratchpadHint": "このノードの仮メモ（採点対象外）。",
+  "arithmeticThreadsNotePlaceholder": "例: 42",
+  "arithmeticThreadsWrongPenalty": "不正解 — {seconds}秒ペナルティ",
+  "@arithmeticThreadsWrongPenalty": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticThreadsFillAll": "すべての開始値を入力してください。",
+  "arithmeticThreadsGiveUp": "あきらめる",
+  "arithmeticThreadsCorrect": "正解！",
+  "arithmeticThreadsRoundOver": "ラウンド終了",
+  "arithmeticThreadsSolution": "解答グラフ",
+  "arithmeticThreadsStepByStep": "逆算の手順",
+  "arithmeticThreadsForward": "順方向",
+  "arithmeticThreadsReverse": "逆算",
+  "arithmeticThreadsThread": "スレッド"
 }

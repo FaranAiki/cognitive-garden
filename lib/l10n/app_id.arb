@@ -1276,5 +1276,41 @@
       }
     }
   },
-  "appTitle": "Taman Kognitif"
+  "appTitle": "Taman Kognitif",
+  "arithmeticThreads": "Untaian Aritmatika",
+  "arithmeticThreadsDesc": "Balik operasi untuk menemukan angka awal yang tersembunyi",
+  "arithmeticThreadsHowTo": "Setiap panah menerapkan operasi maju. Hanya hasil akhir yang ditampilkan. Kerjakan mundur (pakai operasi kebalikan) untuk menemukan angka awal. Ketuk node tengah untuk mencatat coretan.",
+  "arithmeticThreadsEasy": "Mudah",
+  "arithmeticThreadsEasyDesc": "4 langkah, rantai linear, operasi dasar",
+  "arithmeticThreadsMedium": "Sedang",
+  "arithmeticThreadsMediumDesc": "6 langkah dengan √, ^, dan %",
+  "arithmeticThreadsHard": "Sulit",
+  "arithmeticThreadsHardDesc": "8 langkah, untaian berpotongan",
+  "arithmeticThreadsFindStart": "Temukan angka awal",
+  "arithmeticThreadsTapNode": "Ketuk node untuk catatan",
+  "arithmeticThreadsYourAnswer": "Jawabanmu",
+  "arithmeticThreadsEnterStart": "Masukkan nilai awal untuk setiap untaian",
+  "arithmeticThreadsStart": "MULAI",
+  "arithmeticThreadsEnd": "AKHIR",
+  "arithmeticThreadsTapToNote": "Ketuk untuk catatan coretan",
+  "arithmeticThreadsScratchpad": "Coretan",
+  "arithmeticThreadsScratchpadHint": "Tulis tebakan sementara untuk node ini (tidak dinilai).",
+  "arithmeticThreadsNotePlaceholder": "mis. 42",
+  "arithmeticThreadsWrongPenalty": "Salah — penalti {seconds} dtk",
+  "@arithmeticThreadsWrongPenalty": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticThreadsFillAll": "Isi semua nilai awal dulu.",
+  "arithmeticThreadsGiveUp": "Menyerah",
+  "arithmeticThreadsCorrect": "Benar!",
+  "arithmeticThreadsRoundOver": "Ronde selesai",
+  "arithmeticThreadsSolution": "Graf solusi",
+  "arithmeticThreadsStepByStep": "Solusi balik langkah demi langkah",
+  "arithmeticThreadsForward": "Maju",
+  "arithmeticThreadsReverse": "Mundur",
+  "arithmeticThreadsThread": "Untaian"
 }

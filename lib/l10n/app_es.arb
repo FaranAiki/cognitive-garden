@@ -1276,5 +1276,41 @@
       }
     }
   },
-  "appTitle": "Jardín Cognitivo"
+  "appTitle": "Jardín Cognitivo",
+  "arithmeticThreads": "Hilos Aritméticos",
+  "arithmeticThreadsDesc": "Invierte las operaciones para hallar el número inicial oculto",
+  "arithmeticThreadsHowTo": "Cada flecha aplica una operación hacia adelante. Solo se muestra el resultado final. Trabaja hacia atrás (usa operaciones inversas) para encontrar el/los número(s) inicial(es). Toca nodos intermedios para notas.",
+  "arithmeticThreadsEasy": "Fácil",
+  "arithmeticThreadsEasyDesc": "4 pasos, cadena lineal, ops básicas",
+  "arithmeticThreadsMedium": "Medio",
+  "arithmeticThreadsMediumDesc": "6 pasos con √, ^ y %",
+  "arithmeticThreadsHard": "Difícil",
+  "arithmeticThreadsHardDesc": "8 pasos, hilos que se cruzan",
+  "arithmeticThreadsFindStart": "Encuentra el número inicial",
+  "arithmeticThreadsTapNode": "Toca un nodo para anotar",
+  "arithmeticThreadsYourAnswer": "Tu respuesta",
+  "arithmeticThreadsEnterStart": "Ingresa el valor inicial de cada hilo",
+  "arithmeticThreadsStart": "INICIO",
+  "arithmeticThreadsEnd": "FIN",
+  "arithmeticThreadsTapToNote": "Toca para añadir una nota",
+  "arithmeticThreadsScratchpad": "Borrador",
+  "arithmeticThreadsScratchpadHint": "Escribe una suposición temporal para este nodo (no se califica).",
+  "arithmeticThreadsNotePlaceholder": "p. ej. 42",
+  "arithmeticThreadsWrongPenalty": "Incorrecto — penalización de {seconds}s",
+  "@arithmeticThreadsWrongPenalty": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticThreadsFillAll": "Completa todos los valores iniciales primero.",
+  "arithmeticThreadsGiveUp": "Rendirse",
+  "arithmeticThreadsCorrect": "¡Correcto!",
+  "arithmeticThreadsRoundOver": "Ronda terminada",
+  "arithmeticThreadsSolution": "Grafo de solución",
+  "arithmeticThreadsStepByStep": "Solución inversa paso a paso",
+  "arithmeticThreadsForward": "Adelante",
+  "arithmeticThreadsReverse": "Inverso",
+  "arithmeticThreadsThread": "Hilo"
 }

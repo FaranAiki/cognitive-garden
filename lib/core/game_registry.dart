@@ -29,6 +29,7 @@ import '../features/memory_game/presentation/moving_cups_screen.dart';
 import '../features/memory_game/presentation/simon_says_screen.dart';
 import '../features/memory_game/presentation/word_memory_screen.dart';
 import '../features/numerical_game/presentation/arithmetic_chain_screen.dart';
+import '../features/numerical_game/presentation/arithmetic_threads_screen.dart';
 import '../features/numerical_game/presentation/cryptarithm_screen.dart';
 import '../features/numerical_game/presentation/disco_math_screen.dart';
 import '../features/numerical_game/presentation/flash_anzan_screen.dart';
@@ -366,6 +367,17 @@ final List<GameDef> kGameRegistry = <GameDef>[
     icon: Icons.link,
     gradient: const [Color(0xFFF97316), Color(0xFFEA580C)],
     builder: () => const ArithmeticChainScreen(),
+  ),
+
+  GameDef(
+    id: 'arithmetic_threads',
+    scoreId: 'arithmetic_threads',
+    category: GameCategory.numerical,
+    title: (l) => l.arithmeticThreads,
+    subtitle: (l) => l.arithmeticThreadsDesc,
+    icon: Icons.account_tree_outlined,
+    gradient: const [Color(0xFF22D3EE), Color(0xFF6366F1)],
+    builder: () => const ArithmeticThreadsScreen(),
   ),
 
   // Memory

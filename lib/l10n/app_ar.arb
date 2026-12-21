@@ -1276,5 +1276,41 @@
       }
     }
   },
-  "appTitle": "الحديقة المعرفية"
+  "appTitle": "الحديقة المعرفية",
+  "arithmeticThreads": "خيوط الحساب",
+  "arithmeticThreadsDesc": "اعكس العمليات لإيجاد الرقم الابتدائي المخفي",
+  "arithmeticThreadsHowTo": "كل سهم يطبّق عملية للأمام. يظهر الناتج النهائي فقط. اعمل بالعكس (عمليات عكسية) لإيجاد الرقم/الأرقام الابتدائية. اضغط على العقد الوسطى لتدوين ملاحظات.",
+  "arithmeticThreadsEasy": "سهل",
+  "arithmeticThreadsEasyDesc": "4 خطوات، سلسلة خطية، عمليات أساسية",
+  "arithmeticThreadsMedium": "متوسط",
+  "arithmeticThreadsMediumDesc": "6 خطوات مع √ و ^ و %",
+  "arithmeticThreadsHard": "صعب",
+  "arithmeticThreadsHardDesc": "8 خطوات، خيوط متقاطعة",
+  "arithmeticThreadsFindStart": "أوجد الرقم الابتدائي",
+  "arithmeticThreadsTapNode": "اضغط على عقدة للملاحظة",
+  "arithmeticThreadsYourAnswer": "إجابتك",
+  "arithmeticThreadsEnterStart": "أدخل القيمة الابتدائية لكل خيط",
+  "arithmeticThreadsStart": "البداية",
+  "arithmeticThreadsEnd": "النهاية",
+  "arithmeticThreadsTapToNote": "اضغط لإضافة ملاحظة",
+  "arithmeticThreadsScratchpad": "مسودة",
+  "arithmeticThreadsScratchpadHint": "اكتب تخمينًا مؤقتًا لهذه العقدة (لا يُقيَّم).",
+  "arithmeticThreadsNotePlaceholder": "مثال 42",
+  "arithmeticThreadsWrongPenalty": "خطأ — خصم {seconds} ثانية",
+  "@arithmeticThreadsWrongPenalty": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticThreadsFillAll": "املأ جميع القيم الابتدائية أولاً.",
+  "arithmeticThreadsGiveUp": "استسلام",
+  "arithmeticThreadsCorrect": "صحيح!",
+  "arithmeticThreadsRoundOver": "انتهت الجولة",
+  "arithmeticThreadsSolution": "مخطط الحل",
+  "arithmeticThreadsStepByStep": "حل عكسي خطوة بخطوة",
+  "arithmeticThreadsForward": "أمامًا",
+  "arithmeticThreadsReverse": "عكسي",
+  "arithmeticThreadsThread": "خيط"
 }

@@ -1276,5 +1276,41 @@
       }
     }
   },
-  "appTitle": "Cognitive Garden"
+  "appTitle": "Cognitive Garden",
+  "arithmeticThreads": "Arithmetic Threads",
+  "arithmeticThreadsDesc": "Reverse the operations to find the hidden starting number",
+  "arithmeticThreadsHowTo": "Each arrow applies an operation forward. Only the final result is shown. Work backward (use inverse operations) to find the starting number(s). Tap intermediate nodes to jot scratch notes.",
+  "arithmeticThreadsEasy": "Easy",
+  "arithmeticThreadsEasyDesc": "4 steps, linear chain, basic ops",
+  "arithmeticThreadsMedium": "Medium",
+  "arithmeticThreadsMediumDesc": "6 steps with √, ^, and %",
+  "arithmeticThreadsHard": "Hard",
+  "arithmeticThreadsHardDesc": "8 steps, intersecting threads",
+  "arithmeticThreadsFindStart": "Find the starting number",
+  "arithmeticThreadsTapNode": "Tap a node to note",
+  "arithmeticThreadsYourAnswer": "Your answer",
+  "arithmeticThreadsEnterStart": "Enter the starting value for each thread",
+  "arithmeticThreadsStart": "START",
+  "arithmeticThreadsEnd": "END",
+  "arithmeticThreadsTapToNote": "Tap to add a scratch note",
+  "arithmeticThreadsScratchpad": "Scratchpad",
+  "arithmeticThreadsScratchpadHint": "Write a temporary guess for this node (not graded).",
+  "arithmeticThreadsNotePlaceholder": "e.g. 42",
+  "arithmeticThreadsWrongPenalty": "Wrong — {seconds}s penalty",
+  "@arithmeticThreadsWrongPenalty": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticThreadsFillAll": "Fill in all starting values first.",
+  "arithmeticThreadsGiveUp": "Give up",
+  "arithmeticThreadsCorrect": "Correct!",
+  "arithmeticThreadsRoundOver": "Round over",
+  "arithmeticThreadsSolution": "Solution graph",
+  "arithmeticThreadsStepByStep": "Step-by-step reverse solution",
+  "arithmeticThreadsForward": "Forward",
+  "arithmeticThreadsReverse": "Reverse",
+  "arithmeticThreadsThread": "Thread"
 }

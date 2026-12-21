@@ -1276,5 +1276,41 @@
       }
     }
   },
-  "appTitle": "संज्ञानात्मक उद्यान"
+  "appTitle": "संज्ञानात्मक उद्यान",
+  "arithmeticThreads": "अंकगणित धागे",
+  "arithmeticThreadsDesc": "छिपी शुरुआती संख्या पाने के लिए ऑपरेशन उलटें",
+  "arithmeticThreadsHowTo": "हर तीर एक आगे की क्रिया दिखाता है। सिर्फ अंतिम परिणाम दिखता है। उलटी क्रियाओं से पीछे चलकर शुरुआती संख्या(एँ) पाएँ। बीच के नोड पर टैप करके नोट लिखें।",
+  "arithmeticThreadsEasy": "आसान",
+  "arithmeticThreadsEasyDesc": "4 कदम, सीधी श्रृंखला, बुनियादी ऑपरेशन",
+  "arithmeticThreadsMedium": "मध्यम",
+  "arithmeticThreadsMediumDesc": "6 कदम, √, ^ और % के साथ",
+  "arithmeticThreadsHard": "कठिन",
+  "arithmeticThreadsHardDesc": "8 कदम, आपस में मिलते धागे",
+  "arithmeticThreadsFindStart": "शुरुआती संख्या खोजें",
+  "arithmeticThreadsTapNode": "नोट के लिए नोड टैप करें",
+  "arithmeticThreadsYourAnswer": "आपका उत्तर",
+  "arithmeticThreadsEnterStart": "हर धागे का शुरुआती मान डालें",
+  "arithmeticThreadsStart": "शुरू",
+  "arithmeticThreadsEnd": "अंत",
+  "arithmeticThreadsTapToNote": "स्क्रैच नोट जोड़ने के लिए टैप करें",
+  "arithmeticThreadsScratchpad": "स्क्रैचपैड",
+  "arithmeticThreadsScratchpadHint": "इस नोड के लिए अस्थायी अनुमान लिखें (जाँचा नहीं जाएगा)।",
+  "arithmeticThreadsNotePlaceholder": "जैसे 42",
+  "arithmeticThreadsWrongPenalty": "गलत — {seconds} सेकंड की पेनल्टी",
+  "@arithmeticThreadsWrongPenalty": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticThreadsFillAll": "पहले सभी शुरुआती मान भरें।",
+  "arithmeticThreadsGiveUp": "छोड़ दें",
+  "arithmeticThreadsCorrect": "सही!",
+  "arithmeticThreadsRoundOver": "राउंड समाप्त",
+  "arithmeticThreadsSolution": "समाधान ग्राफ",
+  "arithmeticThreadsStepByStep": "कदम-दर-कदम उलटा समाधान",
+  "arithmeticThreadsForward": "आगे",
+  "arithmeticThreadsReverse": "उलटा",
+  "arithmeticThreadsThread": "धागा"
 }

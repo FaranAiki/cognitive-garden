@@ -1297,5 +1297,41 @@
       }
     }
   },
-  "appTitle": "Когнитивный сад"
+  "appTitle": "Когнитивный сад",
+  "arithmeticThreads": "Арифметические нити",
+  "arithmeticThreadsDesc": "Обратите операции, чтобы найти скрытое начальное число",
+  "arithmeticThreadsHowTo": "Каждая стрелка — операция вперёд. Показан только конечный результат. Идите в обратную сторону (обратные операции), чтобы найти начальное число(а). Нажмите на промежуточный узел для заметки.",
+  "arithmeticThreadsEasy": "Легко",
+  "arithmeticThreadsEasyDesc": "4 шага, линейная цепочка, базовые операции",
+  "arithmeticThreadsMedium": "Средне",
+  "arithmeticThreadsMediumDesc": "6 шагов с √, ^ и %",
+  "arithmeticThreadsHard": "Сложно",
+  "arithmeticThreadsHardDesc": "8 шагов, пересекающиеся нити",
+  "arithmeticThreadsFindStart": "Найдите начальное число",
+  "arithmeticThreadsTapNode": "Нажмите на узел для заметки",
+  "arithmeticThreadsYourAnswer": "Ваш ответ",
+  "arithmeticThreadsEnterStart": "Введите начальное значение для каждой нити",
+  "arithmeticThreadsStart": "СТАРТ",
+  "arithmeticThreadsEnd": "ФИНИШ",
+  "arithmeticThreadsTapToNote": "Нажмите, чтобы добавить заметку",
+  "arithmeticThreadsScratchpad": "Черновик",
+  "arithmeticThreadsScratchpadHint": "Запишите временную догадку для этого узла (не оценивается).",
+  "arithmeticThreadsNotePlaceholder": "напр. 42",
+  "arithmeticThreadsWrongPenalty": "Неверно — штраф {seconds} с",
+  "@arithmeticThreadsWrongPenalty": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticThreadsFillAll": "Сначала заполните все начальные значения.",
+  "arithmeticThreadsGiveUp": "Сдаться",
+  "arithmeticThreadsCorrect": "Верно!",
+  "arithmeticThreadsRoundOver": "Раунд окончен",
+  "arithmeticThreadsSolution": "Граф решения",
+  "arithmeticThreadsStepByStep": "Пошаговое обратное решение",
+  "arithmeticThreadsForward": "Вперёд",
+  "arithmeticThreadsReverse": "Обратно",
+  "arithmeticThreadsThread": "Нить"
 }
