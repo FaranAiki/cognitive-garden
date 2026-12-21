@@ -1312,5 +1312,36 @@
   "arithmeticThreadsStepByStep": "حل عكسي خطوة بخطوة",
   "arithmeticThreadsForward": "أمامًا",
   "arithmeticThreadsReverse": "عكسي",
-  "arithmeticThreadsThread": "خيط"
+  "arithmeticThreadsThread": "خيط",
+  "timer": "المؤقت",
+  "timerEnabled": "تفعيل المؤقت",
+  "timerEnabledHint": "حدِّد الجولة بعدٍّ تنازلي",
+  "timerSeconds": "الحد الزمني",
+  "threads": "الخيوط",
+  "threadsCount": "الخيوط: {count}",
+  "@threadsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "intersectingThreads": "خيوط متقاطعة",
+  "intersectingThreadsHint": "تلتقي الفروع في عقد مشتركة",
+  "stepsPerThread": "خطوات لكل خيط: {count}",
+  "@stepsPerThread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedNodes": "العقد المشتركة: {count}",
+  "@sharedNodes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

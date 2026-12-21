@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
@@ -29,6 +30,46 @@ class _TrackDef {
   const _TrackDef(this.name, this.color);
 }
 
+class _DiscoMathSettings extends GameSettings {
+  const _DiscoMathSettings({
+    super.timerEnabled = false,
+    super.timerSeconds = 60,
+    this.trackCount = 2,
+    this.opCount = 20,
+    this.secondsPerOp = 2.0,
+    this.patternMode = 'random',
+  });
+
+  final int trackCount;
+  final int opCount;
+  final double secondsPerOp;
+  final String patternMode;
+
+  static const _DiscoMathSettings defaults = _DiscoMathSettings();
+
+  @override
+  _DiscoMathSettings copyWith({
+    bool? timerEnabled,
+    int? timerSeconds,
+    int? trackCount,
+    int? opCount,
+    double? secondsPerOp,
+    String? patternMode,
+  }) {
+    return _DiscoMathSettings(
+      timerEnabled: timerEnabled ?? this.timerEnabled,
+      timerSeconds: timerSeconds ?? this.timerSeconds,
+      trackCount: trackCount ?? this.trackCount,
+      opCount: opCount ?? this.opCount,
+      secondsPerOp: secondsPerOp ?? this.secondsPerOp,
+      patternMode: patternMode ?? this.patternMode,
+    );
+  }
+
+  @override
+  _DiscoMathSettings clone() => copyWith();
+}
+
 class _DiscoMathScreenState extends State<DiscoMathScreen> {
   static const List<_TrackDef> _palette = [
     _TrackDef('Red', Color(0xFFEF4444)),
@@ -40,10 +81,13 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
   ];
 
   _Phase phase = _Phase.setup;
-  int trackCount = 2;
-  int opCount = 20;
-  double secondsPerOp = 2.0;
-  String patternMode = 'random'; // 'random' | 'alternating'
+  _DiscoMathSettings _settings = _DiscoMathSettings.defaults.clone();
+  _DiscoMathSettings _draft = _DiscoMathSettings.defaults.clone();
+
+  int get trackCount => _settings.trackCount;
+  int get opCount => _settings.opCount;
+  double get secondsPerOp => _settings.secondsPerOp;
+  String get patternMode => _settings.patternMode;
 
   int score = 0;
   int lives = 3;
@@ -79,8 +123,17 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
 
   List<_TrackDef> get _tracks => _palette.take(trackCount).toList();
 
+  void _openSettings() {
+    _timer?.cancel();
+    setState(() {
+      _draft = _settings.clone();
+      phase = _Phase.setup;
+    });
+  }
+
   void _start() {
     setState(() {
+      _settings = _draft.clone();
       score = 0;
       lives = 3;
       round = 1;
@@ -334,28 +387,20 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
     final primary = theme.colorScheme.primary;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.discoMath),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
+      appBar: GameScaffold.appBar(
+        title: l10n.discoMath,
+        onSettings: phase != _Phase.setup ? _openSettings : null,
+        settingsTooltip: l10n.settings,
         actions: [
           if (phase != _Phase.setup)
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.only(right: 16),
-                child: Text(
-                  l10n.scoreLabel(score),
-                  style: theme.textTheme.titleMedium?.copyWith(color: primary, fontWeight: FontWeight.bold),
-                ),
-              ),
-            ),
+            GameScaffold.scoreAction(context: context, primary: primary, text: l10n.scoreLabel(score)),
         ],
       ),
       body: Container(
         decoration: _bg(isLight),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 520),
+        child: SafeArea(
+          child: GameScaffold.constrained(
+            maxWidth: 560,
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 250),
               child: _buildPhase(l10n, theme, isLight, primary),
@@ -406,29 +451,29 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 24),
-          _glass(
+          GameScaffold.glass(
             isLight: isLight,
             primary: primary,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.discoMathColors(trackCount),
-                    style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-                Slider(
-                  value: trackCount.toDouble(),
+                GameSettingsWidgets.sectionLabel(theme, primary, l10n.discoMath, icon: Icons.music_note_outlined),
+                GameSettingsWidgets.sliderTile(
+                  theme: theme,
+                  isLight: isLight,
+                  primary: primary,
+                  label: l10n.discoMathColors(_draft.trackCount),
+                  value: _draft.trackCount.toDouble(),
                   min: 2,
                   max: 6,
                   divisions: 4,
-                  label: '$trackCount',
-                  activeColor: primary,
-                  onChanged: (v) => setState(() {
-                    trackCount = v.round();
-                  }),
+                  displayValue: '${_draft.trackCount}',
+                  onChanged: (v) => setState(() => _draft = _draft.copyWith(trackCount: v.round())),
                 ),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
-                  children: List.generate(trackCount, (i) {
+                  children: List.generate(_draft.trackCount, (i) {
                     final t = _palette[i];
                     return Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -448,58 +493,63 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
                     );
                   }),
                 ),
-                const SizedBox(height: 18),
-                Text(l10n.discoMathOps(opCount),
-                    style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-                Slider(
-                  value: opCount.toDouble(),
+                const SizedBox(height: 14),
+                GameSettingsWidgets.sliderTile(
+                  theme: theme,
+                  isLight: isLight,
+                  primary: primary,
+                  label: l10n.discoMathOps(_draft.opCount),
+                  value: _draft.opCount.toDouble(),
                   min: 10,
                   max: 50,
                   divisions: 8,
-                  label: '$opCount',
-                  activeColor: primary,
-                  onChanged: (v) => setState(() => opCount = v.round()),
+                  displayValue: '${_draft.opCount}',
+                  onChanged: (v) => setState(() => _draft = _draft.copyWith(opCount: v.round())),
                 ),
-                const SizedBox(height: 8),
-                Text(l10n.discoMathSecondsPerOp(secondsPerOp.toStringAsFixed(1)),
-                    style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-                Slider(
-                  value: secondsPerOp,
+                GameSettingsWidgets.sliderTile(
+                  theme: theme,
+                  isLight: isLight,
+                  primary: primary,
+                  label: l10n.discoMathSecondsPerOp(_draft.secondsPerOp.toStringAsFixed(1)),
+                  value: _draft.secondsPerOp,
                   min: 0.3,
                   max: 3.0,
                   divisions: 27,
-                  label: '${secondsPerOp.toStringAsFixed(1)}s',
-                  activeColor: primary,
-                  onChanged: (v) => setState(() => secondsPerOp = (v * 10).round() / 10),
+                  displayValue: '${_draft.secondsPerOp.toStringAsFixed(1)}s',
+                  onChanged: (v) => setState(() => _draft = _draft.copyWith(secondsPerOp: (v * 10).round() / 10)),
                 ),
-                const SizedBox(height: 8),
-                Text(l10n.discoMathPattern,
-                    style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    _patternChip(l10n.discoMathPatternRandom, 'random', primary, isLight),
-                    const SizedBox(width: 8),
-                    _patternChip(l10n.discoMathPatternAlternating, 'alternating', primary, isLight),
-                  ],
+                const SizedBox(height: 4),
+                GameSettingsWidgets.sectionLabel(theme, primary, l10n.discoMathPattern, icon: Icons.shuffle),
+                GameSettingsWidgets.choiceRow<String>(
+                  theme: theme,
+                  isLight: isLight,
+                  primary: primary,
+                  values: const ['random', 'alternating'],
+                  selected: _draft.patternMode,
+                  label: (v) => v == 'random' ? l10n.discoMathPatternRandom : l10n.discoMathPatternAlternating,
+                  onChanged: (v) => setState(() => _draft = _draft.copyWith(patternMode: v)),
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  patternMode == 'alternating' ? l10n.discoMathPatternAlternatingHint : l10n.discoMathPatternRandomHint,
+                  _draft.patternMode == 'alternating' ? l10n.discoMathPatternAlternatingHint : l10n.discoMathPatternRandomHint,
                   style: theme.textTheme.bodySmall?.copyWith(color: isLight ? Colors.black45 : Colors.white54),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 20),
-          _glass(
+          const SizedBox(height: 16),
+          GameScaffold.glass(
             isLight: isLight,
             primary: primary,
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.discoMathHowTo, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: primary)),
+                Row(children: [
+                  Icon(Icons.lightbulb_outline, color: primary, size: 18),
+                  const SizedBox(width: 8),
+                  Text(l10n.discoMathHowTo, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: primary)),
+                ]),
                 const SizedBox(height: 8),
                 Text(
                   l10n.discoMathHowToBody,
@@ -509,51 +559,13 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
             ),
           ),
           const SizedBox(height: 24),
-          SizedBox(
-            width: double.infinity,
-            height: 56,
-            child: ElevatedButton.icon(
-              onPressed: _start,
-              icon: const Icon(Icons.play_arrow_rounded),
-              label: Text(l10n.startGame, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: primary,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-              ),
-            ),
+          GameScaffold.primaryButton(
+            label: l10n.startGame,
+            icon: Icons.play_arrow_rounded,
+            primary: primary,
+            onPressed: _start,
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _patternChip(String label, String value, Color primary, bool isLight) {
-    final sel = patternMode == value;
-    return Expanded(
-      child: GestureDetector(
-        onTap: () => setState(() => patternMode = value),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-          decoration: BoxDecoration(
-            gradient: sel ? LinearGradient(colors: [primary, primary.withOpacity(0.6)]) : null,
-            color: sel ? null : (isLight ? Colors.black.withOpacity(0.05) : Colors.white10),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: sel ? Colors.transparent : primary.withOpacity(0.2)),
-          ),
-          child: Center(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-                color: sel ? Colors.white : (isLight ? Colors.black87 : Colors.white70),
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -957,40 +969,17 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
   }
 
   Widget _buildGameOver(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
-    return SingleChildScrollView(
-      key: const ValueKey('gameover'),
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(color: primary.withOpacity(0.15), shape: BoxShape.circle),
-            child: Icon(Icons.music_note, color: primary, size: 64),
-          ),
-          const SizedBox(height: 24),
-          Text(l10n.gameOver, style: theme.textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.w900)),
-          const SizedBox(height: 8),
-          Text(l10n.finalScorePoints(score),
-              style: theme.textTheme.titleLarge?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 32),
-          SizedBox(
-            width: double.infinity,
-            height: 56,
-            child: ElevatedButton.icon(
-              onPressed: () => setState(() => phase = _Phase.setup),
-              icon: const Icon(Icons.refresh),
-              label: Text(l10n.tryAgain, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: primary,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.backToMenu)),
-        ],
-      ),
+    return GameScaffold.gameOverShell(
+      theme: theme,
+      isLight: isLight,
+      primary: primary,
+      icon: Icons.music_note,
+      gameOverLabel: l10n.gameOver,
+      scoreLabel: l10n.finalScorePoints(score),
+      tryAgainLabel: l10n.tryAgain,
+      backLabel: l10n.backToMenu,
+      onTryAgain: () => setState(() { _draft = _settings.clone(); phase = _Phase.setup; }),
+      onBack: () => Navigator.pop(context),
     );
   }
 

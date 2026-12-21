@@ -1333,5 +1333,36 @@
   "arithmeticThreadsStepByStep": "逆算の手順",
   "arithmeticThreadsForward": "順方向",
   "arithmeticThreadsReverse": "逆算",
-  "arithmeticThreadsThread": "スレッド"
+  "arithmeticThreadsThread": "スレッド",
+  "timer": "タイマー",
+  "timerEnabled": "タイマーを有効にする",
+  "timerEnabledHint": "カウントダウンでラウンドを制限",
+  "timerSeconds": "制限時間",
+  "threads": "スレッド",
+  "threadsCount": "スレッド数: {count}",
+  "@threadsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "intersectingThreads": "交差スレッド",
+  "intersectingThreadsHint": "分岐が共有ノードで合流します",
+  "stepsPerThread": "スレッドごとの手数: {count}",
+  "@stepsPerThread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedNodes": "共有ノード数: {count}",
+  "@sharedNodes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

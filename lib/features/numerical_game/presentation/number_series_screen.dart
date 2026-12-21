@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class NumberSeriesScreen extends StatefulWidget {
   const NumberSeriesScreen({super.key});
@@ -18,8 +21,20 @@ class _Series {
   const _Series(this.seq, this.hint);
 }
 
+class _NumberSeriesSettings extends GameSettings {
+  const _NumberSeriesSettings({super.timerEnabled = false, super.timerSeconds = 60});
+  static const _NumberSeriesSettings defaults = _NumberSeriesSettings();
+  @override
+  _NumberSeriesSettings copyWith({bool? timerEnabled, int? timerSeconds}) =>
+      _NumberSeriesSettings(timerEnabled: timerEnabled ?? this.timerEnabled, timerSeconds: timerSeconds ?? this.timerSeconds);
+  @override
+  _NumberSeriesSettings clone() => copyWith();
+}
+
 class _NumberSeriesScreenState extends State<NumberSeriesScreen> {
   _Phase phase = _Phase.setup;
+  _NumberSeriesSettings _settings = _NumberSeriesSettings.defaults.clone();
+  _NumberSeriesSettings _draft = _NumberSeriesSettings.defaults.clone();
   int score = 0;
   int lives = 3;
   int level = 1;
@@ -27,21 +42,46 @@ class _NumberSeriesScreenState extends State<NumberSeriesScreen> {
   final TextEditingController _controller = TextEditingController();
   bool lastCorrect = false;
   String feedback = '';
+  Timer? _timer;
+  int _timeLeft = 0;
 
   @override
   void dispose() {
+    _timer?.cancel();
     _controller.dispose();
     super.dispose();
   }
 
+  void _openSettings() {
+    _timer?.cancel();
+    setState(() { _draft = _settings.clone(); phase = _Phase.setup; });
+  }
+
   void _start() {
     setState(() {
+      _settings = _draft.clone();
       score = 0;
       lives = 3;
       level = 1;
-      phase = _Phase.playing;
+      _timeLeft = _settings.timerSeconds;
     });
     _next();
+    _startTimerIfNeeded();
+  }
+
+  void _startTimerIfNeeded() {
+    _timer?.cancel();
+    if (!_settings.timerEnabled) return;
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) { t.cancel(); return; }
+      if (_timeLeft <= 1) {
+        t.cancel();
+        setState(() { _timeLeft = 0; phase = _Phase.gameOver; });
+        HighScoreService.instance.saveScore('number_series', score);
+      } else {
+        setState(() => _timeLeft--);
+      }
+    });
   }
 
   _Series _generate(int lvl) {
@@ -127,6 +167,7 @@ class _NumberSeriesScreenState extends State<NumberSeriesScreen> {
     Future.delayed(const Duration(milliseconds: 1400), () {
       if (!mounted) return;
       if (lives <= 0) {
+        _timer?.cancel();
         HighScoreService.instance.saveScore('number_series', score);
         setState(() => phase = _Phase.gameOver);
       } else {
@@ -135,24 +176,6 @@ class _NumberSeriesScreenState extends State<NumberSeriesScreen> {
     });
   }
 
-  BoxDecoration _bg(bool isLight) => BoxDecoration(
-        gradient: RadialGradient(center: const Alignment(0, -0.4), radius: 1.4,
-          colors: isLight ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)] : [const Color(0xFF0F172A), const Color(0xFF030712)]),
-      );
-
-  Widget _glass({required bool isLight, required Color primary, required Widget child, EdgeInsets? padding}) {
-    return Container(
-      width: double.infinity,
-      padding: padding ?? const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: isLight ? Colors.white.withOpacity(0.9) : const Color(0xFF1E293B).withOpacity(0.6),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: primary.withOpacity(0.25), width: 1.5),
-        boxShadow: [BoxShadow(color: primary.withOpacity(0.08), blurRadius: 16, offset: const Offset(0, 6))],
-      ),
-      child: child,
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -161,12 +184,16 @@ class _NumberSeriesScreenState extends State<NumberSeriesScreen> {
     final isLight = theme.brightness == Brightness.light;
     final primary = theme.colorScheme.primary;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.numberSeries), backgroundColor: Colors.transparent, elevation: 0, actions: [
-        if (phase != _Phase.setup)
-          Center(child: Padding(padding: const EdgeInsets.only(right: 16),
-            child: Text(l10n.scoreLabel(score), style: theme.textTheme.titleMedium?.copyWith(color: primary, fontWeight: FontWeight.bold)))),
-      ]),
-      body: Container(decoration: _bg(isLight), child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 420),
+      appBar: GameScaffold.appBar(
+        title: l10n.numberSeries,
+        onSettings: phase != _Phase.setup ? _openSettings : null,
+        settingsTooltip: l10n.settings,
+        actions: [
+          if (phase != _Phase.setup)
+            GameScaffold.scoreAction(context: context, primary: primary, text: l10n.scoreLabel(score)),
+        ],
+      ),
+      body: Container(decoration: GameScaffold.background(isLight), child: SafeArea(child: GameScaffold.constrained(maxWidth: 560,
         child: phase == _Phase.setup ? _setup(l10n, theme, isLight, primary)
             : phase == _Phase.gameOver ? _gameOver(l10n, theme, isLight, primary)
             : _play(l10n, theme, isLight, primary),
@@ -180,14 +207,25 @@ class _NumberSeriesScreenState extends State<NumberSeriesScreen> {
         child: Text(l10n.numberSeries, style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w900, color: Colors.white), textAlign: TextAlign.center)),
       const SizedBox(height: 8),
       Text(l10n.numberSeriesDesc, style: theme.textTheme.bodyMedium?.copyWith(color: isLight ? Colors.black54 : Colors.white60), textAlign: TextAlign.center),
-      const SizedBox(height: 28),
-      _glass(isLight: isLight, primary: primary, child: Text(l10n.numberSeriesHint, style: theme.textTheme.bodyMedium?.copyWith(color: isLight ? Colors.black87 : Colors.white70), textAlign: TextAlign.center)),
-      const SizedBox(height: 28),
-      SizedBox(width: double.infinity, height: 56, child: ElevatedButton.icon(onPressed: _start, icon: const Icon(Icons.play_arrow_rounded),
-        label: Text(l10n.startGame, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-        style: ElevatedButton.styleFrom(backgroundColor: primary, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))))),
+      const SizedBox(height: 24),
+      GameScaffold.glass(isLight: isLight, primary: primary, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        GameSettingsWidgets.sectionLabel(theme, primary, l10n.timer, icon: Icons.timer_outlined),
+        GameTimerSettings(
+          theme: theme, isLight: isLight, primary: primary,
+          enabled: _draft.timerEnabled, seconds: _draft.timerSeconds,
+          onEnabledChanged: (v) => setState(() => _draft = _draft.copyWith(timerEnabled: v)),
+          onSecondsChanged: (v) => setState(() => _draft = _draft.copyWith(timerSeconds: v)),
+          timerLabel: l10n.timerEnabled, timerHint: l10n.timerEnabledHint, secondsLabel: l10n.timerSeconds,
+        ),
+      ])),
+      const SizedBox(height: 16),
+      GameScaffold.glass(isLight: isLight, primary: primary, padding: const EdgeInsets.all(16), child: Text(l10n.numberSeriesHint, style: theme.textTheme.bodyMedium?.copyWith(color: isLight ? Colors.black87 : Colors.white70), textAlign: TextAlign.center)),
+      const SizedBox(height: 24),
+      GameScaffold.primaryButton(label: l10n.startGame, icon: Icons.play_arrow_rounded, primary: primary, onPressed: _start),
     ]));
   }
+
+  String _fmtTime(int s) => '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
 
   Widget _play(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
     final shown = current.seq.sublist(0, current.seq.length - 1);
@@ -195,11 +233,15 @@ class _NumberSeriesScreenState extends State<NumberSeriesScreen> {
     return SingleChildScrollView(padding: const EdgeInsets.all(20), child: Column(children: [
       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
         Row(children: List.generate(3, (i) => Icon(i < lives ? Icons.favorite : Icons.favorite_border, color: Colors.redAccent, size: 22))),
-        Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4), decoration: BoxDecoration(color: primary.withOpacity(0.15), borderRadius: BorderRadius.circular(12)),
-          child: Text(l10n.levelN(level), style: theme.textTheme.bodySmall?.copyWith(color: primary, fontWeight: FontWeight.bold))),
+        Row(children: [
+          if (_settings.timerEnabled)
+            Padding(padding: const EdgeInsets.only(right: 8), child: Text(_fmtTime(_timeLeft), style: theme.textTheme.bodySmall?.copyWith(color: _timeLeft <= 10 ? Colors.redAccent : primary, fontWeight: FontWeight.bold))),
+          Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4), decoration: BoxDecoration(color: primary.withOpacity(0.15), borderRadius: BorderRadius.circular(12)),
+            child: Text(l10n.levelN(level), style: theme.textTheme.bodySmall?.copyWith(color: primary, fontWeight: FontWeight.bold))),
+        ]),
       ]),
       const SizedBox(height: 20),
-      _glass(isLight: isLight, primary: primary, padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 16), child: Column(children: [
+      GameScaffold.glass(isLight: isLight, primary: primary, padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 16), child: Column(children: [
         Text(feedbackPhase ? (lastCorrect ? l10n.correct : l10n.wrong) : l10n.numberSeriesWhatNext,
           style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: feedbackPhase ? (lastCorrect ? Colors.greenAccent : Colors.redAccent) : (isLight ? Colors.black87 : Colors.white))),
         const SizedBox(height: 20),
@@ -243,18 +285,12 @@ class _NumberSeriesScreenState extends State<NumberSeriesScreen> {
   }
 
   Widget _gameOver(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
-    return SingleChildScrollView(padding: const EdgeInsets.all(32), child: Column(children: [
-      Container(padding: const EdgeInsets.all(24), decoration: BoxDecoration(color: primary.withOpacity(0.15), shape: BoxShape.circle), child: Icon(Icons.timeline, color: primary, size: 64)),
-      const SizedBox(height: 24),
-      Text(l10n.gameOver, style: theme.textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.w900)),
-      const SizedBox(height: 8),
-      Text(l10n.finalScorePoints(score), style: theme.textTheme.titleLarge?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 32),
-      SizedBox(width: double.infinity, height: 56, child: ElevatedButton.icon(onPressed: () => setState(() => phase = _Phase.setup), icon: const Icon(Icons.refresh),
-        label: Text(l10n.tryAgain, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-        style: ElevatedButton.styleFrom(backgroundColor: primary, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))))),
-      const SizedBox(height: 12),
-      TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.backToMenu)),
-    ]));
+    return GameScaffold.gameOverShell(
+      theme: theme, isLight: isLight, primary: primary, icon: Icons.timeline,
+      gameOverLabel: l10n.gameOver, scoreLabel: l10n.finalScorePoints(score),
+      tryAgainLabel: l10n.tryAgain, backLabel: l10n.backToMenu,
+      onTryAgain: () => setState(() { _draft = _settings.clone(); phase = _Phase.setup; }),
+      onBack: () => Navigator.pop(context),
+    );
   }
 }

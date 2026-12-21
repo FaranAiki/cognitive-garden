@@ -1333,5 +1333,36 @@
   "arithmeticThreadsStepByStep": "Пошаговое обратное решение",
   "arithmeticThreadsForward": "Вперёд",
   "arithmeticThreadsReverse": "Обратно",
-  "arithmeticThreadsThread": "Нить"
+  "arithmeticThreadsThread": "Нить",
+  "timer": "Таймер",
+  "timerEnabled": "Включить таймер",
+  "timerEnabledHint": "Ограничить раунд обратным отсчётом",
+  "timerSeconds": "Лимит времени",
+  "threads": "Нити",
+  "threadsCount": "Нитей: {count}",
+  "@threadsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "intersectingThreads": "Пересекающиеся нити",
+  "intersectingThreadsHint": "Ветви сходятся в общих узлах",
+  "stepsPerThread": "Шагов на нить: {count}",
+  "@stepsPerThread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedNodes": "Общих узлов: {count}",
+  "@sharedNodes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

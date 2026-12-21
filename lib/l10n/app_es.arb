@@ -1312,5 +1312,36 @@
   "arithmeticThreadsStepByStep": "Solución inversa paso a paso",
   "arithmeticThreadsForward": "Adelante",
   "arithmeticThreadsReverse": "Inverso",
-  "arithmeticThreadsThread": "Hilo"
+  "arithmeticThreadsThread": "Hilo",
+  "timer": "Temporizador",
+  "timerEnabled": "Activar temporizador",
+  "timerEnabledHint": "Limita la ronda con cuenta regresiva",
+  "timerSeconds": "Límite de tiempo",
+  "threads": "Hilos",
+  "threadsCount": "Hilos: {count}",
+  "@threadsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "intersectingThreads": "Hilos entrecruzados",
+  "intersectingThreadsHint": "Las ramas se unen en nodos compartidos",
+  "stepsPerThread": "Pasos por hilo: {count}",
+  "@stepsPerThread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedNodes": "Nodos compartidos: {count}",
+  "@sharedNodes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

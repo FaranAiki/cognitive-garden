@@ -1312,5 +1312,36 @@
   "arithmeticThreadsStepByStep": "Step-by-step reverse solution",
   "arithmeticThreadsForward": "Forward",
   "arithmeticThreadsReverse": "Reverse",
-  "arithmeticThreadsThread": "Thread"
+  "arithmeticThreadsThread": "Thread",
+  "timer": "Timer",
+  "timerEnabled": "Enable timer",
+  "timerEnabledHint": "Limit the round with a countdown",
+  "timerSeconds": "Time limit",
+  "threads": "Threads",
+  "threadsCount": "Threads: {count}",
+  "@threadsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "intersectingThreads": "Intersecting threads",
+  "intersectingThreadsHint": "Branches merge into shared nodes",
+  "stepsPerThread": "Steps per thread: {count}",
+  "@stepsPerThread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedNodes": "Shared nodes: {count}",
+  "@sharedNodes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -1312,5 +1312,36 @@
   "arithmeticThreadsStepByStep": "कदम-दर-कदम उलटा समाधान",
   "arithmeticThreadsForward": "आगे",
   "arithmeticThreadsReverse": "उलटा",
-  "arithmeticThreadsThread": "धागा"
+  "arithmeticThreadsThread": "धागा",
+  "timer": "टाइमर",
+  "timerEnabled": "टाइमर चालू करें",
+  "timerEnabledHint": "काउंटडाउन से राउंड सीमित करें",
+  "timerSeconds": "समय सीमा",
+  "threads": "धागे",
+  "threadsCount": "धागे: {count}",
+  "@threadsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "intersectingThreads": "आपस में मिलते धागे",
+  "intersectingThreadsHint": "शाखाएँ साझा नोड पर मिलती हैं",
+  "stepsPerThread": "प्रति धागा कदम: {count}",
+  "@stepsPerThread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedNodes": "साझा नोड: {count}",
+  "@sharedNodes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

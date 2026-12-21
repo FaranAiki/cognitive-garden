@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class FlashAnzanScreen extends StatefulWidget {
   const FlashAnzanScreen({super.key});
@@ -14,10 +15,35 @@ class FlashAnzanScreen extends StatefulWidget {
 
 enum _Phase { setup, showing, input, feedback, gameOver }
 
+class _FlashAnzanSettings extends GameSettings {
+  const _FlashAnzanSettings({
+    super.timerEnabled = false,
+    super.timerSeconds = 60,
+    this.count = 5,
+    this.speedMs = 700,
+  });
+  final int count;
+  final int speedMs;
+  static const _FlashAnzanSettings defaults = _FlashAnzanSettings();
+  @override
+  _FlashAnzanSettings copyWith({bool? timerEnabled, int? timerSeconds, int? count, int? speedMs}) {
+    return _FlashAnzanSettings(
+      timerEnabled: timerEnabled ?? this.timerEnabled,
+      timerSeconds: timerSeconds ?? this.timerSeconds,
+      count: count ?? this.count,
+      speedMs: speedMs ?? this.speedMs,
+    );
+  }
+  @override
+  _FlashAnzanSettings clone() => copyWith();
+}
+
 class _FlashAnzanScreenState extends State<FlashAnzanScreen> {
   _Phase phase = _Phase.setup;
-  int count = 5;
-  int speedMs = 700;
+  _FlashAnzanSettings _settings = _FlashAnzanSettings.defaults.clone();
+  _FlashAnzanSettings _draft = _FlashAnzanSettings.defaults.clone();
+  int get count => _settings.count;
+  int get speedMs => _settings.speedMs;
   int level = 1;
   int score = 0;
   int lives = 3;
@@ -36,8 +62,17 @@ class _FlashAnzanScreenState extends State<FlashAnzanScreen> {
     super.dispose();
   }
 
+  void _openSettings() {
+    _timer?.cancel();
+    setState(() {
+      _draft = _settings.clone();
+      phase = _Phase.setup;
+    });
+  }
+
   void _start() {
     setState(() {
+      _settings = _draft.clone();
       level = 1;
       score = 0;
       lives = 3;
@@ -134,26 +169,20 @@ class _FlashAnzanScreenState extends State<FlashAnzanScreen> {
     final isLight = theme.brightness == Brightness.light;
     final primary = theme.colorScheme.primary;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.flashAnzan),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
+      appBar: GameScaffold.appBar(
+        title: l10n.flashAnzan,
+        onSettings: phase != _Phase.setup ? _openSettings : null,
+        settingsTooltip: l10n.settings,
         actions: [
           if (phase != _Phase.setup)
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.only(right: 16),
-                child: Text(l10n.scoreLabel(score),
-                    style: theme.textTheme.titleMedium?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-              ),
-            ),
+            GameScaffold.scoreAction(context: context, primary: primary, text: l10n.scoreLabel(score)),
         ],
       ),
       body: Container(
         decoration: _bg(isLight),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
+        child: SafeArea(
+          child: GameScaffold.constrained(
+            maxWidth: 560,
             child: phase == _Phase.setup
                 ? _buildSetup(l10n, theme, isLight, primary)
                 : phase == _Phase.gameOver
@@ -180,59 +209,46 @@ class _FlashAnzanScreenState extends State<FlashAnzanScreen> {
           Text(l10n.flashAnzanDesc,
               style: theme.textTheme.bodyMedium?.copyWith(color: isLight ? Colors.black54 : Colors.white60),
               textAlign: TextAlign.center),
-          const SizedBox(height: 28),
-          _glass(
+          const SizedBox(height: 24),
+          GameScaffold.glass(
             isLight: isLight,
             primary: primary,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(l10n.flashAnzanNumbers(count),
-                  style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-              Slider(value: count.toDouble(), min: 3, max: 12, divisions: 9, activeColor: primary,
-                label: '$count', onChanged: (v) => setState(() => count = v.round())),
-              const SizedBox(height: 8),
-              Text(l10n.flashAnzanSpeed, style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 10),
-              Row(children: [
-                _speedChip('Slow', 1000, primary, isLight),
-                const SizedBox(width: 8),
-                _speedChip('Normal', 700, primary, isLight),
-                const SizedBox(width: 8),
-                _speedChip('Fast', 450, primary, isLight),
-                const SizedBox(width: 8),
-                _speedChip('Turbo', 280, primary, isLight),
-              ]),
+              GameSettingsWidgets.sectionLabel(theme, primary, l10n.flashAnzan, icon: Icons.bolt),
+              GameSettingsWidgets.sliderTile(
+                theme: theme,
+                isLight: isLight,
+                primary: primary,
+                label: l10n.flashAnzanNumbers(_draft.count),
+                value: _draft.count.toDouble(),
+                min: 3,
+                max: 12,
+                divisions: 9,
+                displayValue: '${_draft.count}',
+                onChanged: (v) => setState(() => _draft = _draft.copyWith(count: v.round())),
+              ),
+              const SizedBox(height: 4),
+              GameSettingsWidgets.sectionLabel(theme, primary, l10n.flashAnzanSpeed, icon: Icons.speed),
+              const SizedBox(height: 6),
+              GameSettingsWidgets.choiceRow<int>(
+                theme: theme,
+                isLight: isLight,
+                primary: primary,
+                values: const [1000, 700, 450, 280],
+                selected: _draft.speedMs,
+                label: (v) => switch (v) { 1000 => 'Slow', 700 => 'Normal', 450 => 'Fast', _ => 'Turbo' },
+                onChanged: (v) => setState(() => _draft = _draft.copyWith(speedMs: v)),
+              ),
             ]),
           ),
-          const SizedBox(height: 28),
-          SizedBox(
-            width: double.infinity, height: 56,
-            child: ElevatedButton.icon(
-              onPressed: _start,
-              icon: const Icon(Icons.bolt),
-              label: Text(l10n.startGame, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-              style: ElevatedButton.styleFrom(backgroundColor: primary, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
-            ),
+          const SizedBox(height: 24),
+          GameScaffold.primaryButton(
+            label: l10n.startGame,
+            icon: Icons.bolt,
+            primary: primary,
+            onPressed: _start,
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _speedChip(String label, int ms, Color primary, bool isLight) {
-    final sel = speedMs == ms;
-    return Expanded(
-      child: GestureDetector(
-        onTap: () => setState(() => speedMs = ms),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          decoration: BoxDecoration(
-            gradient: sel ? LinearGradient(colors: [primary, primary.withOpacity(0.6)]) : null,
-            color: sel ? null : (isLight ? Colors.black.withOpacity(0.05) : Colors.white10),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Center(child: Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: sel ? Colors.white : (isLight ? Colors.black87 : Colors.white70)))),
-        ),
       ),
     );
   }
@@ -327,24 +343,12 @@ class _FlashAnzanScreenState extends State<FlashAnzanScreen> {
   }
 
   Widget _buildGameOver(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(32),
-      child: Column(children: [
-        Container(padding: const EdgeInsets.all(24), decoration: BoxDecoration(color: primary.withOpacity(0.15), shape: BoxShape.circle), child: Icon(Icons.bolt, color: primary, size: 64)),
-        const SizedBox(height: 24),
-        Text(l10n.gameOver, style: theme.textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.w900)),
-        const SizedBox(height: 8),
-        Text(l10n.finalScorePoints(score), style: theme.textTheme.titleLarge?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 32),
-        SizedBox(width: double.infinity, height: 56, child: ElevatedButton.icon(
-          onPressed: () => setState(() => phase = _Phase.setup),
-          icon: const Icon(Icons.refresh),
-          label: Text(l10n.tryAgain, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-          style: ElevatedButton.styleFrom(backgroundColor: primary, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
-        )),
-        const SizedBox(height: 12),
-        TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.backToMenu)),
-      ]),
+    return GameScaffold.gameOverShell(
+      theme: theme, isLight: isLight, primary: primary, icon: Icons.bolt,
+      gameOverLabel: l10n.gameOver, scoreLabel: l10n.finalScorePoints(score),
+      tryAgainLabel: l10n.tryAgain, backLabel: l10n.backToMenu,
+      onTryAgain: () => setState(() { _draft = _settings.clone(); phase = _Phase.setup; }),
+      onBack: () => Navigator.pop(context),
     );
   }
 }

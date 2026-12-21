@@ -1333,5 +1333,36 @@
   "arithmeticThreadsStepByStep": "逐步逆向解答",
   "arithmeticThreadsForward": "正向",
   "arithmeticThreadsReverse": "逆向",
-  "arithmeticThreadsThread": "线程"
+  "arithmeticThreadsThread": "线程",
+  "timer": "计时器",
+  "timerEnabled": "启用计时器",
+  "timerEnabledHint": "用倒计时限制回合",
+  "timerSeconds": "时间限制",
+  "threads": "线程",
+  "threadsCount": "线程数：{count}",
+  "@threadsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "intersectingThreads": "交叉线程",
+  "intersectingThreadsHint": "分支汇合到共享节点",
+  "stepsPerThread": "每线程步数：{count}",
+  "@stepsPerThread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedNodes": "共享节点数：{count}",
+  "@sharedNodes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

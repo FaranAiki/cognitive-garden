@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Arithmetic Threads - reverse-calculation mental math puzzle.
-/// Inspired by the "Arithmetic Threads" challenge.
 ///
 /// Generator logic (forward-to-backward):
 /// 1. Pick random starting integer(s) in a safe range.
@@ -15,11 +15,10 @@ import 'package:flutter/material.dart';
 ///    keep every intermediate value an exact integer (valid divisors for /,
 ///    perfect squares for sqrt, small bases for powers, divisible for %/fractions).
 /// 3. Record the full node values and edge operations.
-/// 4. Reveal only the final End node; hide Start + intermediates.
+/// 4. Reveal only final End node(s); hide Start + intermediates.
 /// 5. Player mentally reverses operations to recover Start value(s).
-/// For Hard mode, generate a main chain, then attach 1-2 side branches that
-/// start from fresh random values and are forced to land on an existing middle
-/// node by computing the required last operation in reverse from that middle.
+/// Intersecting mode: extra threads are generated as branches that land exactly
+/// on an existing middle node (reverse-picked last op), forming a DAG.
 class ArithmeticThreadsScreen extends StatefulWidget {
   const ArithmeticThreadsScreen({super.key});
 
@@ -28,7 +27,46 @@ class ArithmeticThreadsScreen extends StatefulWidget {
 }
 
 enum _Phase { setup, playing, result }
-enum _Difficulty { easy, medium, hard }
+
+class _ArithmeticThreadsSettings extends GameSettings {
+  const _ArithmeticThreadsSettings({
+    super.timerEnabled = true,
+    super.timerSeconds = 90,
+    this.threadCount = 1,
+    this.stepsPerThread = 4,
+    this.intersecting = false,
+    this.sharedNodes = 1,
+  });
+
+  final int threadCount; // 1..50
+  final int stepsPerThread; // 2..12
+  final bool intersecting;
+  final int sharedNodes; // 1..10 (only meaningful when intersecting & threadCount>1)
+
+  static const _ArithmeticThreadsSettings defaults = _ArithmeticThreadsSettings();
+
+  @override
+  _ArithmeticThreadsSettings copyWith({
+    bool? timerEnabled,
+    int? timerSeconds,
+    int? threadCount,
+    int? stepsPerThread,
+    bool? intersecting,
+    int? sharedNodes,
+  }) {
+    return _ArithmeticThreadsSettings(
+      timerEnabled: timerEnabled ?? this.timerEnabled,
+      timerSeconds: timerSeconds ?? this.timerSeconds,
+      threadCount: threadCount ?? this.threadCount,
+      stepsPerThread: stepsPerThread ?? this.stepsPerThread,
+      intersecting: intersecting ?? this.intersecting,
+      sharedNodes: sharedNodes ?? this.sharedNodes,
+    );
+  }
+
+  @override
+  _ArithmeticThreadsSettings clone() => copyWith();
+}
 
 class _Node {
   _Node({
@@ -43,28 +81,26 @@ class _Node {
   final bool isStart;
   final bool isEnd;
   final String label;
-  String note = ''; // scratchpad
-  Offset pos = Offset.zero; // layout position (normalized 0..1)
+  String note = '';
+  Offset pos = Offset.zero; // normalized 0..1
 }
 
 class _Edge {
   _Edge({required this.from, required this.to, required this.opLabel});
-  final String from; // node id
+  final String from;
   final String to;
-  final String opLabel; // forward operation display, e.g. "+7", "×3", "√"
+  final String opLabel;
 }
 
 class _Puzzle {
   _Puzzle({required this.nodes, required this.edges, required this.startIds, required this.endId});
   final List<_Node> nodes;
   final List<_Edge> edges;
-  final List<String> startIds; // ordered
+  final List<String> startIds;
   final String endId;
-
   _Node node(String id) => nodes.firstWhere((n) => n.id == id);
 }
 
-// An operation with forward apply and display. We generate forward so result is always int.
 class _FwdOp {
   const _FwdOp(this.label, this.apply);
   final String label;
@@ -73,22 +109,29 @@ class _FwdOp {
 
 class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
   _Phase _phase = _Phase.setup;
-  _Difficulty _difficulty = _Difficulty.easy;
+  _ArithmeticThreadsSettings _settings = _ArithmeticThreadsSettings.defaults.clone();
+  // working copy edited on setup screen
+  _ArithmeticThreadsSettings _draft = _ArithmeticThreadsSettings.defaults.clone();
 
   _Puzzle? _puzzle;
   final Map<String, TextEditingController> _startCtrls = {};
   final Map<String, TextEditingController> _noteCtrls = {};
-  final Map<String, bool?> _startCorrect = {}; // null = unchecked
+  final Map<String, bool?> _startCorrect = {};
 
   int _score = 0;
   int _round = 1;
-  int _timeLeft = 90;
+  int _timeLeft = 0;
   Timer? _timer;
   bool _solved = false;
   bool _showSolution = false;
   String _feedback = '';
 
   static const int _penaltySeconds = 15;
+  static const int _maxThreads = 50;
+  static const int _maxSteps = 12;
+  static const int _maxShared = 10;
+
+  final Random _rng = Random();
 
   @override
   void dispose() {
@@ -108,20 +151,26 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
     _noteCtrls.clear();
   }
 
-  int _totalTimeFor(_Difficulty d) {
-    switch (d) {
-      case _Difficulty.easy:
-        return 60;
-      case _Difficulty.medium:
-        return 90;
-      case _Difficulty.hard:
-        return 150;
-    }
+  void _openSettings() {
+    // During play, opening settings returns to setup with draft preserved.
+    setState(() {
+      _timer?.cancel();
+      _draft = _settings.clone();
+      _phase = _Phase.setup;
+    });
   }
 
   void _startGame() {
     _timer?.cancel();
+    final clamped = _draft.copyWith(
+      threadCount: _draft.threadCount.clamp(1, _maxThreads),
+      stepsPerThread: _draft.stepsPerThread.clamp(2, _maxSteps),
+      sharedNodes: _draft.sharedNodes.clamp(1, _maxShared),
+      timerSeconds: _draft.timerSeconds.clamp(GameSettings.minTimerSeconds, GameSettings.maxTimerSeconds),
+    );
     setState(() {
+      _draft = clamped;
+      _settings = clamped.clone();
       _score = 0;
       _round = 1;
       _phase = _Phase.playing;
@@ -132,7 +181,7 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
   void _newRound() {
     _timer?.cancel();
     _disposeCtrls();
-    final puzzle = _generatePuzzle(_difficulty);
+    final puzzle = _generatePuzzle(_settings);
     for (final id in puzzle.startIds) {
       _startCtrls[id] = TextEditingController();
       _startCorrect[id] = null;
@@ -144,298 +193,347 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
     }
     setState(() {
       _puzzle = puzzle;
-      _timeLeft = _totalTimeFor(_difficulty);
+      _timeLeft = _settings.timerSeconds;
       _solved = false;
       _showSolution = false;
       _feedback = '';
     });
-    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
-      if (!mounted) {
-        t.cancel();
-        return;
-      }
-      if (_timeLeft <= 1) {
-        t.cancel();
-        setState(() {
-          _timeLeft = 0;
-          _phase = _Phase.result;
-          _feedback = 'timeout';
-        });
-      } else {
-        setState(() => _timeLeft--);
-      }
-    });
-  }
-
-  // -------------------- PUZZLE GENERATION --------------------
-  // Forward generation guarantees integer results at every node.
-
-  final Random _rng = Random();
-
-  _Puzzle _generatePuzzle(_Difficulty d) {
-    switch (d) {
-      case _Difficulty.easy:
-        return _generateLinear(steps: 4, allowPowers: false, allowRoots: false, allowPercent: false);
-      case _Difficulty.medium:
-        return _generateLinear(steps: 6, allowPowers: true, allowRoots: true, allowPercent: true);
-      case _Difficulty.hard:
-        return _generateBranching();
+    if (_settings.timerEnabled) {
+      _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+        if (!mounted) {
+          t.cancel();
+          return;
+        }
+        if (_timeLeft <= 1) {
+          t.cancel();
+          setState(() {
+            _timeLeft = 0;
+            _phase = _Phase.result;
+            _feedback = 'timeout';
+          });
+        } else {
+          setState(() => _timeLeft--);
+        }
+      });
     }
   }
 
-  _Puzzle _generateLinear({
+  // -------------------- PUZZLE GENERATION --------------------
+
+  _Puzzle _generatePuzzle(_ArithmeticThreadsSettings s) {
+    final threads = s.threadCount.clamp(1, _maxThreads);
+    final steps = s.stepsPerThread.clamp(2, _maxSteps);
+    final intersecting = s.intersecting && threads > 1;
+
+    if (!intersecting || threads == 1) {
+      return _generateParallel(threads: threads, steps: steps);
+    }
+    return _generateIntersecting(threads: threads, steps: steps, sharedNodes: s.sharedNodes.clamp(1, _maxShared));
+  }
+
+  /// Independent parallel chains (no intersections). Each is its own start->end.
+  _Puzzle _generateParallel({required int threads, required int steps}) {
+    final nodes = <_Node>[];
+    final edges = <_Edge>[];
+    final startIds = <String>[];
+    String lastEndId = '';
+
+    for (int t = 0; t < threads; t++) {
+      final prefix = 't${t}_';
+      final chain = _buildForwardChain(
+        prefix: prefix,
+        steps: steps,
+        startLabel: threads == 1 ? 'START' : 'S${t + 1}',
+        endLabel: threads == 1 ? 'END' : 'E${t + 1}',
+      );
+      for (final n in chain.nodes) {
+        final idx = int.parse(n.id.split('_').last.substring(1)); // n0,n1...
+        final x = steps == 0 ? 0.5 : idx / steps;
+        final y = threads == 1 ? 0.5 : (t + 0.5) / threads;
+        n.pos = Offset(x, y);
+      }
+      nodes.addAll(chain.nodes);
+      edges.addAll(chain.edges);
+      startIds.add(chain.startId);
+      lastEndId = chain.endId;
+    }
+    return _Puzzle(nodes: nodes, edges: edges, startIds: startIds, endId: lastEndId);
+  }
+
+  /// Intersecting DAG: one main chain, remaining threads branch into shared middle nodes.
+  _Puzzle _generateIntersecting({required int threads, required int steps, required int sharedNodes}) {
+    final nodes = <_Node>[];
+    final edges = <_Edge>[];
+    final startIds = <String>[];
+
+    // Main chain: steps edges => steps+1 nodes.
+    final main = _buildForwardChain(prefix: 'm_', steps: max(steps, 3), startLabel: 'S1', endLabel: 'END');
+    nodes.addAll(main.nodes);
+    edges.addAll(main.edges);
+    startIds.add(main.startId);
+    final mainLen = main.nodes.length; // steps+1
+    final mainEndId = main.endId;
+
+    // Choose merge target node ids (middle nodes of main chain, not start/end).
+    final middleIds = <String>[];
+    for (int i = 1; i < mainLen - 1; i++) {
+      middleIds.add('m_n$i');
+    }
+    if (middleIds.isEmpty) middleIds.add(main.startId); // shouldn't happen with steps>=2
+
+    final mergeCount = sharedNodes.clamp(1, middleIds.length);
+    // pick evenly spaced merge points
+    final mergeTargets = <String>[];
+    for (int i = 0; i < mergeCount; i++) {
+      final idx = ((i + 1) * middleIds.length / (mergeCount + 1)).round().clamp(0, middleIds.length - 1);
+      mergeTargets.add(middleIds[idx]);
+    }
+
+    // Build remaining threads as branches landing on merge targets (round-robin).
+    for (int t = 1; t < threads; t++) {
+      final targetId = mergeTargets[(t - 1) % mergeTargets.length];
+      final targetNode = nodes.firstWhere((n) => n.id == targetId);
+      final branchSteps = (steps / 2).ceil().clamp(1, steps);
+      final prefix = 'b${t}_';
+      final branch = _buildBranchTo(
+        targetValue: targetNode.value,
+        targetNodeId: targetId,
+        prefix: prefix,
+        startLabel: 'S${t + 1}',
+        steps: branchSteps,
+      );
+      // avoid id collisions (shouldn't happen with unique prefixes)
+      nodes.addAll(branch.nodes);
+      edges.addAll(branch.edges);
+      startIds.add(branch.startId);
+    }
+
+    _layoutIntersecting(nodes, edges, mainLen: mainLen, mergeTargets: mergeTargets);
+    return _Puzzle(nodes: nodes, edges: edges, startIds: startIds, endId: mainEndId);
+  }
+
+  _ChainResult _buildForwardChain({
+    required String prefix,
     required int steps,
-    required bool allowPowers,
-    required bool allowRoots,
-    required bool allowPercent,
+    required String startLabel,
+    required String endLabel,
   }) {
     final startVal = _rng.nextInt(25) + 1;
     final values = <int>[startVal];
     final ops = <_FwdOp>[];
     int cur = startVal;
     for (int i = 0; i < steps; i++) {
-      final op = _pickOp(cur,
-          allowPowers: allowPowers, allowRoots: allowRoots, allowPercent: allowPercent, preferSimple: i < 1);
-      cur = op.apply(cur);
-      // keep values in a sane range; if it blows up, bias down next
-      if (cur.abs() > 500) {
-        // redo this step with a shrinking op
-        cur = values.last;
+      final op = _pickOp(cur, preferSimple: i == 0);
+      int next = op.apply(cur);
+      if (next.abs() > 400 || next == 0) {
         final shrink = _pickShrinkOp(cur);
-        cur = shrink.apply(cur);
+        next = shrink.apply(cur);
         ops.add(shrink);
-        values.add(cur);
-        continue;
+      } else {
+        ops.add(op);
       }
-      if (cur == 0) cur = 1; // avoid zero traps
-      ops.add(op);
+      if (next == 0) next = 1;
+      cur = next;
       values.add(cur);
     }
 
-    // Build nodes: n0=start ... nN=end
     final nodes = <_Node>[];
     for (int i = 0; i < values.length; i++) {
       final isStart = i == 0;
       final isEnd = i == values.length - 1;
       nodes.add(_Node(
-        id: 'n$i',
+        id: '${prefix}n$i',
         value: values[i],
         isStart: isStart,
         isEnd: isEnd,
-        label: isStart ? 'START' : (isEnd ? 'END' : ''),
+        label: isStart ? startLabel : (isEnd ? endLabel : ''),
       ));
     }
     final edges = <_Edge>[];
     for (int i = 0; i < ops.length; i++) {
-      edges.add(_Edge(from: 'n$i', to: 'n${i + 1}', opLabel: ops[i].label));
+      edges.add(_Edge(from: '${prefix}n$i', to: '${prefix}n${i + 1}', opLabel: ops[i].label));
     }
-    _layoutLinear(nodes);
-    return _Puzzle(nodes: nodes, edges: edges, startIds: ['n0'], endId: 'n${values.length - 1}');
+    return _ChainResult(
+      nodes: nodes,
+      edges: edges,
+      startId: '${prefix}n0',
+      endId: '${prefix}n${values.length - 1}',
+    );
   }
 
-  // Hard: main chain of 5 steps (6 nodes) with 1-2 side branches joining at a middle node.
-  // Total edges = 5 (main) + 2 (branch1) + (optional 1-2 branch2) = 7-9 steps.
-  _Puzzle _generateBranching() {
-    // Main chain: S1 -> A -> M -> B -> C -> E  (5 edges)
-    final startVal = _rng.nextInt(20) + 2;
-    final mainValues = <int>[startVal];
-    final mainOps = <_FwdOp>[];
-    int cur = startVal;
-    for (int i = 0; i < 5; i++) {
-      final op = _pickOp(cur, allowPowers: true, allowRoots: true, allowPercent: true, preferSimple: i == 0);
-      int next = op.apply(cur);
-      if (next.abs() > 400 || next == 0) {
-        final shrink = _pickShrinkOp(cur);
-        next = shrink.apply(cur);
-        mainOps.add(shrink);
-      } else {
-        mainOps.add(op);
-      }
-      if (next == 0) next = 1;
-      cur = next;
-      mainValues.add(cur);
+  /// Build a branch of [steps] edges that ends exactly at [targetValue] (node [targetNodeId]).
+  /// The last edge is reverse-picked so it lands on targetValue exactly.
+  _ChainResult _buildBranchTo({
+    required int targetValue,
+    required String targetNodeId,
+    required String prefix,
+    required String startLabel,
+    required int steps,
+  }) {
+    if (steps <= 1) {
+      final pair = _pickForwardToTarget(targetValue);
+      final sNode = _Node(id: '${prefix}n0', value: pair.start, isStart: true, isEnd: false, label: startLabel);
+      final edge = _Edge(from: sNode.id, to: targetNodeId, opLabel: pair.op.label);
+      return _ChainResult(nodes: [sNode], edges: [edge], startId: sNode.id, endId: targetNodeId);
     }
 
-    // Middle node index in main chain (intersection point) - pick index 2 or 3.
-    final midIndex = 2 + _rng.nextInt(2); // 2 or 3
-    final midValue = mainValues[midIndex];
+    // Build (steps-1) forward steps, then force the final op to land exactly on target.
+    final pre = _buildForwardChain(prefix: '${prefix}p_', steps: steps - 1, startLabel: startLabel, endLabel: '');
+    final penultimate = pre.nodes.last;
+    final finalPair = _pickForwardToTargetFromSource(penultimate.value, targetValue);
 
-    // Build main nodes
+    // Rebuild pre nodes with correct ids/labels (no end flag on penultimate)
     final nodes = <_Node>[];
-    for (int i = 0; i < mainValues.length; i++) {
+    for (int i = 0; i < pre.nodes.length; i++) {
+      final n = pre.nodes[i];
       final isStart = i == 0;
-      final isEnd = i == mainValues.length - 1;
       nodes.add(_Node(
-        id: 'm$i',
-        value: mainValues[i],
+        id: '${prefix}n$i',
+        value: n.value,
         isStart: isStart,
-        isEnd: isEnd,
-        label: isStart ? 'S1' : (isEnd ? 'END' : (i == midIndex ? 'MID' : '')),
+        isEnd: false,
+        label: isStart ? startLabel : '',
       ));
     }
     final edges = <_Edge>[];
-    for (int i = 0; i < mainOps.length; i++) {
-      edges.add(_Edge(from: 'm$i', to: 'm${i + 1}', opLabel: mainOps[i].label));
+    for (int i = 0; i < pre.edges.length; i++) {
+      edges.add(_Edge(from: '${prefix}n$i', to: '${prefix}n${i + 1}', opLabel: pre.edges[i].opLabel));
     }
+    // final edge to target
+    edges.add(_Edge(from: '${prefix}n${pre.nodes.length - 1}', to: targetNodeId, opLabel: finalPair.op.label));
 
-    final startIds = <String>['m0'];
-
-    // Side branch 1: S2 -> X -> MID (2 edges landing on midValue)
-    final branch1 = _buildBranchTo(midValue, 'b1', 'S2');
-    nodes.addAll(branch1.nodes);
-    edges.addAll(branch1.edges);
-    startIds.add(branch1.startId);
-
-    // Optionally side branch 2 (50%): S3 -> MID (1 edge) or 2 edges
-    if (_rng.nextBool()) {
-      final branch2 = _buildBranchTo(midValue, 'b2', 'S3');
-      nodes.addAll(branch2.nodes);
-      edges.addAll(branch2.edges);
-      startIds.add(branch2.startId);
-    }
-
-    _layoutBranching(nodes, edges, midIndex: midIndex, mainLen: mainValues.length);
-    return _Puzzle(nodes: nodes, edges: edges, startIds: startIds, endId: 'm${mainValues.length - 1}');
+    return _ChainResult(nodes: nodes, edges: edges, startId: '${prefix}n0', endId: targetNodeId);
   }
 
-  _BranchResult _buildBranchTo(int targetValue, String prefix, String startLabel) {
-    // Build a small chain that ends exactly at targetValue.
-    // Strategy: pick a random start, apply 1 op forward to get an intermediate,
-    // then choose a final op that lands exactly on targetValue (by reverse-picking).
-    // To guarantee integer: pick final op as one of the valid forward ops from some
-    // intermediate that yields targetValue. Easier: generate forward 1 step from a
-    // random start to get intermediate V, then see if we can reach targetValue from V
-    // in 1 step; if not, set intermediate so that targetValue is reachable.
-    final steps = 1 + _rng.nextInt(2); // 1 or 2 edges
-    if (steps == 1) {
-      // Single edge: find a start value s and op such that op(s) == targetValue.
-      final pair = _pickForwardToTarget(targetValue);
-      final sNode = _Node(id: '${prefix}_s', value: pair.start, isStart: true, isEnd: false, label: startLabel);
-      final edge = _Edge(from: sNode.id, to: _midIdForPrefix(prefix), opLabel: pair.op.label);
-      // edge.to will be fixed by caller (we use placeholder, then replace)
-      return _BranchResult(nodes: [sNode], edges: [edge], startId: sNode.id);
-    } else {
-      // Two edges: s -> midB -> target
-      final pair2 = _pickForwardToTarget(targetValue); // midB -> target
-      final midBVal = pair2.start;
-      final pair1 = _pickForwardToTarget(midBVal); // s -> midB
-      final sNode = _Node(id: '${prefix}_s', value: pair1.start, isStart: true, isEnd: false, label: startLabel);
-      final bNode = _Node(id: '${prefix}_a', value: midBVal, isStart: false, isEnd: false, label: '');
-      final e1 = _Edge(from: sNode.id, to: bNode.id, opLabel: pair1.op.label);
-      final e2 = _Edge(from: bNode.id, to: _midIdForPrefix(prefix), opLabel: pair2.op.label);
-      return _BranchResult(nodes: [sNode, bNode], edges: [e1, e2], startId: sNode.id);
-    }
-  }
+  /// Find an op that maps [source] -> [target] exactly (integer). Fallback: adjust via +/-.
+  _StartOpPair _pickForwardToTargetFromSource(int source, int target) {
+    final candidates = <_FwdOp>[];
+    final diff = target - source;
+    // direct add/sub
+    if (diff > 0) candidates.add(_FwdOp('+$diff', (v) => v + diff));
+    if (diff < 0) candidates.add(_FwdOp('$diff', (v) => v + diff)); // e.g. -5
+    if (diff == 0) candidates.add(_FwdOp('+0', (v) => v));
 
-  // Placeholder target id used during branch construction; replaced during assembly.
-  String _midIdForPrefix(String prefix) => '__MID__$prefix';
+    // multiply
+    if (source != 0 && target % source == 0) {
+      final m = target ~/ source;
+      if (m >= -12 && m <= 12 && m != 0 && m != 1) {
+        if (m > 0) {
+          candidates.add(_FwdOp('×$m', (v) => v * m));
+        } else {
+          candidates.add(_FwdOp('×($m)', (v) => v * m));
+        }
+      }
+    }
+    // divide
+    if (target != 0 && source % target == 0) {
+      final d = source ~/ target;
+      if (d >= 2 && d <= 12) candidates.add(_FwdOp('÷$d', (v) => v ~/ d));
+    }
+    // sqrt
+    final r = _intSqrt(source);
+    if (r != null && r == target) candidates.add(_FwdOp('√', (v) => _intSqrt(v) ?? v));
+    // square
+    if (source * source == target && source.abs() <= 20) candidates.add(_FwdOp('^2', (v) => v * v));
+    // cube
+    if (source * source * source == target && source.abs() <= 10) candidates.add(_FwdOp('^3', (v) => v * v * v));
+    // percent
+    if (source % 4 == 0 && source * 5 ~/ 4 == target) candidates.add(_FwdOp('+25%', (v) => v * 5 ~/ 4));
+    if (source % 4 == 0 && source * 3 ~/ 4 == target) candidates.add(_FwdOp('-25%', (v) => v * 3 ~/ 4));
+    if (source % 2 == 0 && source * 3 ~/ 2 == target) candidates.add(_FwdOp('+50%', (v) => v * 3 ~/ 2));
+    if (source % 2 == 0 && source ~/ 2 == target) candidates.add(_FwdOp('-50%', (v) => v ~/ 2));
+    if (source % 4 == 0 && source * 3 ~/ 4 == target) candidates.add(_FwdOp('×3/4', (v) => v * 3 ~/ 4));
+    if (source % 3 == 0 && source * 2 ~/ 3 == target) candidates.add(_FwdOp('×2/3', (v) => v * 2 ~/ 3));
+
+    // prefer non-trivial
+    final nonTrivial = candidates.where((c) => c.label != '+0').toList();
+    final pool = nonTrivial.isNotEmpty ? nonTrivial : candidates;
+    // prefer multiply/divide/sqrt/power/percent over a raw big +/-
+    final nice = pool.where((c) => !c.label.startsWith('+') && !c.label.startsWith('-') || c.label.endsWith('%')).toList();
+    final pickFrom = nice.isNotEmpty ? nice : pool;
+    final op = pickFrom[_rng.nextInt(pickFrom.length)];
+    return _StartOpPair(source, op);
+  }
 
   _StartOpPair _pickForwardToTarget(int target) {
-    // Find a (start, op) with op.apply(start) == target, integers only, sane start.
     final candidates = <_StartOpPair>[];
-    // +n  => start + n = target => start = target-n
     for (int n = 1; n <= 20; n++) {
       final s = target - n;
       if (s >= 1 && s <= 200) candidates.add(_StartOpPair(s, _FwdOp('+$n', (v) => v + n)));
     }
-    // -n => start - n = target => start = target+n
     for (int n = 1; n <= 20; n++) {
       final s = target + n;
       if (s >= 1 && s <= 200) candidates.add(_StartOpPair(s, _FwdOp('-$n', (v) => v - n)));
     }
-    // *n => start*n = target
     for (int n = 2; n <= 9; n++) {
       if (target % n == 0) {
         final s = target ~/ n;
         if (s >= 1 && s <= 200) candidates.add(_StartOpPair(s, _FwdOp('×$n', (v) => v * n)));
       }
     }
-    // /n => start/n = target => start = target*n
     for (int n = 2; n <= 9; n++) {
       final s = target * n;
       if (s >= 1 && s <= 300) candidates.add(_StartOpPair(s, _FwdOp('÷$n', (v) => v ~/ n)));
     }
-    // ^2 => start^2 = target
     final sqrtT = _intSqrt(target);
     if (sqrtT != null && sqrtT >= 2 && sqrtT <= 20) {
-      final s = sqrtT;
-      candidates.add(_StartOpPair(s, _FwdOp('^2', (v) => v * v)));
+      candidates.add(_StartOpPair(sqrtT, _FwdOp('^2', (v) => v * v)));
     }
-    // ^3
     final cbrtT = _intCbrt(target);
     if (cbrtT != null && cbrtT >= 2 && cbrtT <= 10) {
       candidates.add(_StartOpPair(cbrtT, _FwdOp('^3', (v) => v * v * v)));
     }
-    // sqrt => sqrt(start) = target => start = target^2
     if (target >= 2 && target <= 20) {
       final s = target * target;
       candidates.add(_StartOpPair(s, _FwdOp('√', (v) => _intSqrt(v) ?? v)));
     }
-    // +25% => start*5/4 = target
     if (target % 5 == 0) {
       final s = (target ~/ 5) * 4;
       if (s >= 4 && s % 4 == 0 && (s * 5 ~/ 4) == target) {
         candidates.add(_StartOpPair(s, _FwdOp('+25%', (v) => v * 5 ~/ 4)));
       }
     }
-    // -25% => start*3/4 = target
     if (target % 3 == 0) {
       final s = (target ~/ 3) * 4;
       if (s >= 4 && s % 4 == 0 && (s * 3 ~/ 4) == target) {
         candidates.add(_StartOpPair(s, _FwdOp('-25%', (v) => v * 3 ~/ 4)));
       }
     }
-    // +50% => start*3/2 = target
     if (target % 3 == 0) {
       final s = (target ~/ 3) * 2;
       if (s >= 2 && s % 2 == 0 && (s * 3 ~/ 2) == target) {
         candidates.add(_StartOpPair(s, _FwdOp('+50%', (v) => v * 3 ~/ 2)));
       }
     }
-    // x 3/4
     if (target % 3 == 0) {
       final s = (target ~/ 3) * 4;
       if (s >= 4 && s % 4 == 0 && (s * 3 ~/ 4) == target) {
         candidates.add(_StartOpPair(s, _FwdOp('×3/4', (v) => v * 3 ~/ 4)));
       }
     }
-    // x 2/3
     if (target % 2 == 0) {
       final s = (target ~/ 2) * 3;
       if (s >= 3 && s % 3 == 0 && (s * 2 ~/ 3) == target) {
         candidates.add(_StartOpPair(s, _FwdOp('×2/3', (v) => v * 2 ~/ 3)));
       }
     }
-
     if (candidates.isEmpty) {
-      // Fallback: +n
       final s = target - 5;
       final start = s >= 1 ? s : target + 5;
       final op = s >= 1 ? _FwdOp('+5', (v) => v + 5) : _FwdOp('-5', (v) => v - 5);
       return _StartOpPair(start, op);
     }
-    // Prefer starts in a friendly range
     final friendly = candidates.where((c) => c.start >= 1 && c.start <= 120).toList();
     final pool = friendly.isNotEmpty ? friendly : candidates;
     return pool[_rng.nextInt(pool.length)];
   }
 
-  // ---- op picking for forward generation ----
-
-  _FwdOp _pickOp(
-    int cur, {
-    required bool allowPowers,
-    required bool allowRoots,
-    required bool allowPercent,
-    bool preferSimple = false,
-  }) {
+  _FwdOp _pickOp(int cur, {bool preferSimple = false}) {
     final candidates = <_FwdOp>[];
-    // +
     for (int i = 0; i < 4; i++) {
       final n = _rng.nextInt(18) + 2;
       candidates.add(_FwdOp('+$n', (v) => v + n));
     }
-    // -
     if (cur > 5) {
       final maxN = min(18, cur - 1);
       if (maxN >= 2) {
@@ -445,53 +543,50 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
         }
       }
     }
-    // *
     for (final m in [2, 3, 4, 5, 6, 7, 8, 9]) {
       if (cur * m <= 350) candidates.add(_FwdOp('×$m', (v) => v * m));
     }
-    // /
     for (int d = 2; d <= 12; d++) {
       if (cur % d == 0 && cur ~/ d >= 1) {
         candidates.add(_FwdOp('÷$d', (v) => v ~/ d));
       }
     }
-
-    if (allowPowers) {
-      if (cur >= 2 && cur <= 12) candidates.add(_FwdOp('^2', (v) => v * v));
-      if (cur >= 2 && cur <= 5) candidates.add(_FwdOp('^3', (v) => v * v * v));
+    if (cur >= 2 && cur <= 12) candidates.add(_FwdOp('^2', (v) => v * v));
+    if (cur >= 2 && cur <= 5) candidates.add(_FwdOp('^3', (v) => v * v * v));
+    final r = _intSqrt(cur);
+    if (r != null && r >= 2) {
+      candidates.add(_FwdOp('√', (v) => _intSqrt(v) ?? v));
+      if (cur >= 36) candidates.add(_FwdOp('√', (v) => _intSqrt(v) ?? v));
     }
-    if (allowRoots) {
-      final r = _intSqrt(cur);
-      if (r != null && r >= 2) {
-        candidates.add(_FwdOp('√', (v) => _intSqrt(v) ?? v));
-        if (cur >= 36) candidates.add(_FwdOp('√', (v) => _intSqrt(v) ?? v));
-      }
+    if (cur % 4 == 0) {
+      candidates.add(_FwdOp('+25%', (v) => v * 5 ~/ 4));
+      candidates.add(_FwdOp('-25%', (v) => v * 3 ~/ 4));
+      candidates.add(_FwdOp('×3/4', (v) => v * 3 ~/ 4));
     }
-    if (allowPercent) {
-      if (cur % 4 == 0) {
-        candidates.add(_FwdOp('+25%', (v) => v * 5 ~/ 4));
-        candidates.add(_FwdOp('-25%', (v) => v * 3 ~/ 4));
-        candidates.add(_FwdOp('×3/4', (v) => v * 3 ~/ 4));
-      }
-      if (cur % 2 == 0) {
-        candidates.add(_FwdOp('+50%', (v) => v * 3 ~/ 2));
-        candidates.add(_FwdOp('-50%', (v) => v ~/ 2));
-      }
-      if (cur % 3 == 0) {
-        candidates.add(_FwdOp('×2/3', (v) => v * 2 ~/ 3));
-      }
+    if (cur % 2 == 0) {
+      candidates.add(_FwdOp('+50%', (v) => v * 3 ~/ 2));
+      candidates.add(_FwdOp('-50%', (v) => v ~/ 2));
+    }
+    if (cur % 3 == 0) {
+      candidates.add(_FwdOp('×2/3', (v) => v * 2 ~/ 3));
     }
 
     if (preferSimple) {
       final simple = candidates.where((c) => c.label.startsWith('+') || c.label.startsWith('-') || c.label.startsWith('×')).toList();
       if (simple.isNotEmpty) return simple[_rng.nextInt(simple.length)];
     }
-    // Avoid runaway growth
     if (cur > 200) {
-      final shrink = candidates.where((c) => c.label.startsWith('-') || c.label.startsWith('÷') || c.label == '√' || c.label.contains('%') && c.label.startsWith('-') || c.label == '×3/4' || c.label == '×2/3').toList();
+      final shrink = candidates.where((c) =>
+          c.label.startsWith('-') ||
+          c.label.startsWith('÷') ||
+          c.label == '√' ||
+          c.label == '×3/4' ||
+          c.label == '×2/3' ||
+          c.label == '-50%' ||
+          c.label == '-25%').toList();
       if (shrink.isNotEmpty) return shrink[_rng.nextInt(shrink.length)];
     }
-    if (candidates.isEmpty) return _FwdOp('+${_rng.nextInt(9) + 1}', (v) => v + (_rng.nextInt(9) + 1));
+    if (candidates.isEmpty) return _FwdOp('+${_rng.nextInt(9) + 1}', (v) => v + 2);
     return candidates[_rng.nextInt(candidates.length)];
   }
 
@@ -525,65 +620,69 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
 
   // ---- layout ----
 
-  void _layoutLinear(List<_Node> nodes) {
-    // Horizontal chain: left (start) to right (end)
-    final n = nodes.length;
-    for (int i = 0; i < n; i++) {
-      final x = n == 1 ? 0.5 : i / (n - 1);
-      nodes[i].pos = Offset(x, 0.5);
-    }
-  }
-
-  void _layoutBranching(List<_Node> nodes, List<_Edge> edges, {required int midIndex, required int mainLen}) {
-    // Main chain along middle row y=0.5, x spread 0..1
+  void _layoutIntersecting(List<_Node> nodes, List<_Edge> edges, {required int mainLen, required List<String> mergeTargets}) {
+    // Main chain along middle row.
     for (int i = 0; i < mainLen; i++) {
+      final id = 'm_n$i';
+      final node = nodes.where((n) => n.id == id).firstOrNull;
+      if (node == null) continue;
       final x = mainLen == 1 ? 0.5 : i / (mainLen - 1);
-      final node = nodes.firstWhere((n) => n.id == 'm$i');
       node.pos = Offset(x, 0.5);
     }
-    final midNode = nodes.firstWhere((n) => n.id == 'm$midIndex');
-    final midX = midNode.pos.dx;
 
-    // Place branch nodes. Branches that end at __MID__<prefix> go above/below mid.
-    // Collect branch prefixes.
-    final prefixes = <String>{};
-    for (final e in edges) {
-      if (e.to.startsWith('__MID__')) {
-        prefixes.add(e.to.replaceFirst('__MID__', ''));
-      } else if (e.from.startsWith('b') && e.from.contains('_')) {
-        prefixes.add(e.from.split('_').first);
-      }
-    }
-    // But better: infer from node ids
+    // Group branch nodes by prefix (b1_, b2_, ...)
     final branchPrefixes = nodes
         .map((n) => n.id)
-        .where((id) => id.startsWith('b') && id.contains('_'))
+        .where((id) => id.startsWith('b') && id.contains('_n'))
         .map((id) => id.split('_').first)
         .toSet()
         .toList()
-      ..sort();
+      ..sort((a, b) {
+        final ai = int.tryParse(a.substring(1)) ?? 0;
+        final bi = int.tryParse(b.substring(1)) ?? 0;
+        return ai.compareTo(bi);
+      });
 
-    // Fix edges pointing to placeholder mid
-    final midId = 'm$midIndex';
-    for (int i = 0; i < edges.length; i++) {
-      final e = edges[i];
-      if (e.to.startsWith('__MID__')) {
-        edges[i] = _Edge(from: e.from, to: midId, opLabel: e.opLabel);
+    for (int bi = 0; bi < branchPrefixes.length; bi++) {
+      final prefix = branchPrefixes[bi];
+      final bNodes = nodes.where((n) => n.id.startsWith('${prefix}_')).toList()
+        ..sort((a, b) => a.id.compareTo(b.id));
+      if (bNodes.isEmpty) continue;
+
+      // find where this branch connects
+      final branchEdge = edges.firstWhere(
+        (e) => e.from.startsWith('${prefix}_') && !e.to.startsWith('${prefix}_'),
+        orElse: () => edges.firstWhere((e) => e.from.startsWith('${prefix}_'), orElse: () => edges.first),
+      );
+      final target = nodes.where((n) => n.id == branchEdge.to).firstOrNull;
+      final targetX = target?.pos.dx ?? 0.5;
+      // alternate above/below, spread vertically by layer for many threads
+      final layer = bi ~/ 2;
+      final layerStep = 0.16;
+      final y = bi.isEven ? (0.30 - layer * layerStep).clamp(0.06, 0.44) : (0.70 + layer * layerStep).clamp(0.56, 0.94);
+
+      for (int j = 0; j < bNodes.length; j++) {
+        final t = bNodes.length == 1 ? 0.0 : j / bNodes.length;
+        final x = 0.05 + t * (targetX - 0.15);
+        bNodes[j].pos = Offset(x.clamp(0.04, max(0.04, targetX - 0.06)), y);
       }
     }
 
-    // Position each branch. Alternate above/below.
-    for (int bi = 0; bi < branchPrefixes.length; bi++) {
-      final prefix = branchPrefixes[bi];
-      final bNodes = nodes.where((n) => n.id.startsWith('${prefix}_')).toList();
-      // order: *_s then *_a etc
-      bNodes.sort((a, b) => a.id.compareTo(b.id));
-      final y = bi.isEven ? 0.15 : 0.85;
-      // Spread horizontally from left side toward midX
-      for (int j = 0; j < bNodes.length; j++) {
-        final t = bNodes.length == 1 ? 0.0 : j / (bNodes.length); // end before mid
-        final x = 0.05 + t * (midX - 0.15);
-        bNodes[j].pos = Offset(x.clamp(0.05, midX - 0.08), y);
+    // For very dense graphs, normalize y to avoid overlap
+    _normalizePositions(nodes);
+  }
+
+  void _normalizePositions(List<_Node> nodes) {
+    if (nodes.isEmpty) return;
+    double minY = 1, maxY = 0;
+    for (final n in nodes) {
+      if (n.pos.dy < minY) minY = n.pos.dy;
+      if (n.pos.dy > maxY) maxY = n.pos.dy;
+    }
+    if (maxY - minY < 0.2) {
+      // spread out
+      for (final n in nodes) {
+        n.pos = Offset(n.pos.dx, 0.2 + (n.pos.dy - minY) * 0.6 / max(0.01, maxY - minY));
       }
     }
   }
@@ -613,36 +712,50 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
     }
     if (allCorrect) {
       _timer?.cancel();
-      final gain = 100 + _timeLeft * 2 + (_puzzle!.edges.length * 10);
+      final base = 100 + _puzzle!.edges.length * 10;
+      final timeBonus = _settings.timerEnabled ? _timeLeft * 2 : 0;
+      final gain = base + timeBonus;
       setState(() {
         _solved = true;
         _score += gain;
         _feedback = 'correct';
         _phase = _Phase.result;
+        _showSolution = true;
       });
     } else {
-      // wrong: penalty
       setState(() {
-        _timeLeft = max(0, _timeLeft - _penaltySeconds);
         _feedback = 'wrong';
-        if (_timeLeft == 0) {
-          _timer?.cancel();
-          _phase = _Phase.result;
-          _feedback = 'timeout';
+        if (_settings.timerEnabled) {
+          _timeLeft = max(0, _timeLeft - _penaltySeconds);
+          if (_timeLeft == 0) {
+            _timer?.cancel();
+            _phase = _Phase.result;
+            _feedback = 'timeout';
+            _showSolution = true;
+          }
         }
       });
     }
   }
 
   void _nextRound() {
-    if (_feedback == 'timeout' || (!_solved && _timeLeft == 0)) {
-      // game over -> back to setup
+    if (_feedback == 'timeout' || _feedback == 'gaveup') {
       HighScoreService.instance.saveScore('arithmetic_threads', _score);
       setState(() => _phase = _Phase.setup);
       return;
     }
-    setState(() => _round++);
-    _newRound();
+    if (_solved) {
+      setState(() => _round++);
+      _newRound();
+      return;
+    }
+    // retry same puzzle after wrong (no timer reset unless already handled)
+    setState(() {
+      _feedback = '';
+      for (final k in _startCorrect.keys) {
+        _startCorrect[k] = null;
+      }
+    });
   }
 
   void _giveUp() {
@@ -671,31 +784,23 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
     final primary = theme.colorScheme.primary;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.arithmeticThreads),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
+      appBar: GameScaffold.appBar(
+        title: l10n.arithmeticThreads,
+        onSettings: _phase == _Phase.playing ? _openSettings : null,
+        settingsTooltip: l10n.settings,
         actions: [
           if (_phase == _Phase.playing)
-            Padding(
-              padding: const EdgeInsets.only(right: 16),
-              child: Center(
-                child: Text(l10n.scoreLabel(_score),
-                    style: theme.textTheme.titleMedium?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-              ),
-            ),
+            GameScaffold.scoreAction(context: context, primary: primary, text: l10n.scoreLabel(_score)),
         ],
       ),
       body: Container(
         decoration: GameScaffold.background(isLight),
         child: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 900),
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 250),
-                child: _buildPhase(l10n, theme, isLight, primary),
-              ),
+          child: GameScaffold.constrained(
+            maxWidth: 980,
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 250),
+              child: _buildPhase(l10n, theme, isLight, primary),
             ),
           ),
         ),
@@ -743,21 +848,89 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.difficulty,
-                    style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-                const SizedBox(height: 12),
-                _difficultyOption(l10n, theme, isLight, primary, _Difficulty.easy,
-                    l10n.arithmeticThreadsEasy, l10n.arithmeticThreadsEasyDesc, Icons.looks_one_outlined),
+                GameSettingsWidgets.sectionLabel(theme, primary, l10n.threads, icon: Icons.account_tree_outlined),
+                GameSettingsWidgets.sliderTile(
+                  theme: theme,
+                  isLight: isLight,
+                  primary: primary,
+                  label: l10n.threadsCount(_draft.threadCount),
+                  value: _draft.threadCount.toDouble(),
+                  min: 1,
+                  max: _maxThreads.toDouble(),
+                  divisions: _maxThreads - 1,
+                  displayValue: '${_draft.threadCount}',
+                  onChanged: (v) => setState(() {
+                    final count = v.round();
+                    _draft = _draft.copyWith(
+                      threadCount: count,
+                      intersecting: count > 1 ? _draft.intersecting : false,
+                    );
+                  }),
+                ),
+                const SizedBox(height: 6),
+                GameSettingsWidgets.sliderTile(
+                  theme: theme,
+                  isLight: isLight,
+                  primary: primary,
+                  label: l10n.stepsPerThread(_draft.stepsPerThread),
+                  value: _draft.stepsPerThread.toDouble(),
+                  min: 2,
+                  max: _maxSteps.toDouble(),
+                  divisions: _maxSteps - 2,
+                  displayValue: '${_draft.stepsPerThread}',
+                  onChanged: (v) => setState(() => _draft = _draft.copyWith(stepsPerThread: v.round())),
+                ),
                 const SizedBox(height: 8),
-                _difficultyOption(l10n, theme, isLight, primary, _Difficulty.medium,
-                    l10n.arithmeticThreadsMedium, l10n.arithmeticThreadsMediumDesc, Icons.looks_two_outlined),
-                const SizedBox(height: 8),
-                _difficultyOption(l10n, theme, isLight, primary, _Difficulty.hard,
-                    l10n.arithmeticThreadsHard, l10n.arithmeticThreadsHardDesc, Icons.hub_outlined),
+                Opacity(
+                  opacity: _draft.threadCount > 1 ? 1.0 : 0.45,
+                  child: IgnorePointer(
+                    ignoring: _draft.threadCount <= 1,
+                    child: GameSettingsWidgets.switchTile(
+                      theme: theme,
+                      isLight: isLight,
+                      primary: primary,
+                      title: l10n.intersectingThreads,
+                      subtitle: l10n.intersectingThreadsHint,
+                      value: _draft.intersecting && _draft.threadCount > 1,
+                      onChanged: (v) => setState(() => _draft = _draft.copyWith(intersecting: v)),
+                    ),
+                  ),
+                ),
+                if (_draft.intersecting && _draft.threadCount > 1) ...[
+                  const SizedBox(height: 10),
+                  GameSettingsWidgets.sliderTile(
+                    theme: theme,
+                    isLight: isLight,
+                    primary: primary,
+                    label: l10n.sharedNodes(_draft.sharedNodes),
+                    value: _draft.sharedNodes.toDouble(),
+                    min: 1,
+                    max: _maxShared.toDouble(),
+                    divisions: _maxShared - 1,
+                    displayValue: '${_draft.sharedNodes}',
+                    onChanged: (v) => setState(() => _draft = _draft.copyWith(sharedNodes: v.round())),
+                  ),
+                ],
+                const SizedBox(height: 16),
+                Divider(color: primary.withOpacity(0.15), height: 1),
+                const SizedBox(height: 14),
+                GameSettingsWidgets.sectionLabel(theme, primary, l10n.timer, icon: Icons.timer_outlined),
+                GameTimerSettings(
+                  theme: theme,
+                  isLight: isLight,
+                  primary: primary,
+                  enabled: _draft.timerEnabled,
+                  seconds: _draft.timerSeconds,
+                  onEnabledChanged: (v) => setState(() => _draft = _draft.copyWith(timerEnabled: v)),
+                  onSecondsChanged: (v) => setState(() => _draft = _draft.copyWith(timerSeconds: v)),
+                  timerLabel: l10n.timerEnabled,
+                  timerHint: l10n.timerEnabledHint,
+                  secondsLabel: l10n.timerSeconds,
+                ),
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
           GameScaffold.glass(
             isLight: isLight,
             primary: primary,
@@ -777,92 +950,45 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
             ),
           ),
           const SizedBox(height: 24),
-          SizedBox(
-            width: double.infinity,
-            height: 56,
-            child: ElevatedButton.icon(
-              onPressed: _startGame,
-              icon: const Icon(Icons.play_arrow_rounded),
-              label: Text(l10n.startGame, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: primary,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-              ),
-            ),
+          GameScaffold.primaryButton(
+            label: l10n.startGame,
+            icon: Icons.play_arrow_rounded,
+            primary: primary,
+            onPressed: _startGame,
           ),
         ],
       ),
     );
   }
 
-  Widget _difficultyOption(
-    AppLocalizations l10n,
-    ThemeData theme,
-    bool isLight,
-    Color primary,
-    _Difficulty d,
-    String title,
-    String desc,
-    IconData icon,
-  ) {
-    final selected = _difficulty == d;
-    return GestureDetector(
-      onTap: () => setState(() => _difficulty = d),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: selected ? primary.withOpacity(0.16) : (isLight ? Colors.black.withOpacity(0.03) : Colors.white.withOpacity(0.04)),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: selected ? primary : (isLight ? Colors.black12 : Colors.white12), width: selected ? 2 : 1),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: selected ? primary : (isLight ? Colors.black45 : Colors.white54)),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, style: TextStyle(fontWeight: FontWeight.bold, color: selected ? primary : (isLight ? Colors.black87 : Colors.white))),
-                const SizedBox(height: 2),
-                Text(desc, style: TextStyle(fontSize: 12, color: isLight ? Colors.black54 : Colors.white60)),
-              ]),
-            ),
-            if (selected) Icon(Icons.check_circle, color: primary, size: 20),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildPlaying(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
     final puzzle = _puzzle!;
-    final danger = _timeLeft <= 10;
+    final danger = _settings.timerEnabled && _timeLeft <= 10;
     return SingleChildScrollView(
       key: const ValueKey('playing'),
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Top bar: timer + round + score
           Row(
             children: [
-              _pill(
-                isLight: isLight,
-                color: danger ? Colors.redAccent : primary,
-                icon: Icons.timer_outlined,
-                label: _formatTime(_timeLeft),
-                bold: true,
-                pulse: danger,
-              ),
-              const SizedBox(width: 8),
+              if (_settings.timerEnabled)
+                _pill(
+                  isLight: isLight,
+                  color: danger ? Colors.redAccent : primary,
+                  icon: Icons.timer_outlined,
+                  label: _formatTime(_timeLeft),
+                  bold: true,
+                ),
+              if (_settings.timerEnabled) const SizedBox(width: 8),
               _pill(isLight: isLight, color: primary, icon: Icons.flag_outlined, label: l10n.roundN(_round)),
+              const SizedBox(width: 8),
+              _pill(isLight: isLight, color: Colors.tealAccent.shade700, icon: Icons.account_tree_outlined, label: '${puzzle.startIds.length}'),
               const Spacer(),
-              _pill(isLight: isLight, color: Colors.amber, icon: Icons.stars_rounded, label: '${l10n.score}: $_score'),
+              _pill(isLight: isLight, color: Colors.amber, icon: Icons.stars_rounded, label: '$_score'),
             ],
           ),
           const SizedBox(height: 14),
-          // Graph
           GameScaffold.glass(
             isLight: isLight,
             primary: primary,
@@ -884,11 +1010,15 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
                 ),
                 const SizedBox(height: 10),
                 _buildGraph(l10n, theme, isLight, primary, puzzle),
+                if (puzzle.nodes.length > 18) ...[
+                  const SizedBox(height: 8),
+                  Text('Pinch/drag to pan & zoom',
+                      style: theme.textTheme.bodySmall?.copyWith(color: isLight ? Colors.black45 : Colors.white54, fontSize: 11)),
+                ],
               ],
             ),
           ),
           const SizedBox(height: 14),
-          // Start inputs
           GameScaffold.glass(
             isLight: isLight,
             primary: primary,
@@ -909,8 +1039,14 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
                     child: Row(children: [
                       const Icon(Icons.remove_circle_outline, color: Colors.redAccent, size: 18),
                       const SizedBox(width: 6),
-                      Expanded(child: Text(l10n.arithmeticThreadsWrongPenalty(_penaltySeconds),
-                          style: const TextStyle(color: Colors.redAccent, fontWeight: FontWeight.w600, fontSize: 13))),
+                      Expanded(
+                        child: Text(
+                          _settings.timerEnabled
+                              ? l10n.arithmeticThreadsWrongPenalty(_penaltySeconds)
+                              : l10n.wrong,
+                          style: const TextStyle(color: Colors.redAccent, fontWeight: FontWeight.w600, fontSize: 13),
+                        ),
+                      ),
                     ]),
                   ),
                 if (_feedback == 'fill')
@@ -926,35 +1062,21 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
           Row(
             children: [
               Expanded(
-                child: SizedBox(
-                  height: 52,
-                  child: OutlinedButton.icon(
-                    onPressed: _giveUp,
-                    icon: const Icon(Icons.flag_outlined),
-                    label: Text(l10n.arithmeticThreadsGiveUp),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: isLight ? Colors.black54 : Colors.white70,
-                      side: BorderSide(color: isLight ? Colors.black26 : Colors.white24),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    ),
-                  ),
+                child: GameScaffold.secondaryButton(
+                  label: l10n.arithmeticThreadsGiveUp,
+                  icon: Icons.flag_outlined,
+                  isLight: isLight,
+                  onPressed: _giveUp,
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 flex: 2,
-                child: SizedBox(
-                  height: 52,
-                  child: ElevatedButton.icon(
-                    onPressed: _submit,
-                    icon: const Icon(Icons.check_circle_outline),
-                    label: Text(l10n.submit, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: primary,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    ),
-                  ),
+                child: GameScaffold.primaryButton(
+                  label: l10n.submit,
+                  icon: Icons.check_circle_outline,
+                  primary: primary,
+                  onPressed: _submit,
                 ),
               ),
             ],
@@ -964,8 +1086,8 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
     );
   }
 
-  Widget _pill({required bool isLight, required Color color, required IconData icon, required String label, bool bold = false, bool pulse = false}) {
-    final child = Container(
+  Widget _pill({required bool isLight, required Color color, required IconData icon, required String label, bool bold = false}) {
+    return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: color.withOpacity(isLight ? 0.12 : 0.18),
@@ -977,15 +1099,6 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
         const SizedBox(width: 6),
         Text(label, style: TextStyle(color: color, fontWeight: bold ? FontWeight.w900 : FontWeight.w700, fontSize: bold ? 16 : 13)),
       ]),
-    );
-    if (!pulse) return child;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0.95, end: 1.05),
-      duration: const Duration(milliseconds: 500),
-      curve: Curves.easeInOut,
-      builder: (context, v, c) => Transform.scale(scale: v, child: c),
-      onEnd: () {},
-      child: child,
     );
   }
 
@@ -1039,17 +1152,23 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
   }
 
   Widget _buildGraph(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary, _Puzzle puzzle) {
-    // Compute layout size
-    final isHard = _difficulty == _Difficulty.hard;
-    final height = isHard ? 280.0 : 180.0;
+    final nodeCount = puzzle.nodes.length;
+    final threadCount = puzzle.startIds.length;
+    final height = (threadCount <= 2)
+        ? 200.0
+        : (threadCount <= 6)
+            ? 300.0
+            : (threadCount <= 12)
+                ? 420.0
+                : min(1000.0, 220.0 + threadCount * 22.0);
     return LayoutBuilder(builder: (context, constraints) {
-      final w = constraints.maxWidth;
+      final baseW = max(constraints.maxWidth, 320.0);
+      final w = nodeCount > 20 ? max(baseW, nodeCount * 48.0) : baseW;
       final h = height;
-      const nodeR = 34.0;
-      // Map normalized pos to canvas coords with padding
+      final nodeR = nodeCount > 30 ? 24.0 : (nodeCount > 15 ? 28.0 : 34.0);
       Offset toCanvas(Offset p) {
-        const padX = 50.0;
-        const padY = 40.0;
+        final padX = nodeR + 18;
+        final padY = nodeR + 16;
         return Offset(
           padX + p.dx * (w - padX * 2),
           padY + p.dy * (h - padY * 2),
@@ -1061,17 +1180,15 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
         positions[n.id] = toCanvas(n.pos);
       }
 
-      return SizedBox(
+      final graph = SizedBox(
         width: w,
         height: h,
         child: Stack(
           clipBehavior: Clip.none,
           children: [
-            // edges
             Positioned.fill(
               child: CustomPaint(
                 painter: _GraphPainter(
-                  nodes: puzzle.nodes,
                   edges: puzzle.edges,
                   positions: positions,
                   nodeRadius: nodeR,
@@ -1083,7 +1200,6 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
                 ),
               ),
             ),
-            // nodes
             ...puzzle.nodes.map((n) {
               final pos = positions[n.id]!;
               return Positioned(
@@ -1091,19 +1207,33 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
                 top: pos.dy - nodeR,
                 width: nodeR * 2,
                 height: nodeR * 2,
-                child: _nodeWidget(l10n, theme, isLight, primary, n),
+                child: _nodeWidget(l10n, theme, isLight, primary, n, nodeR),
               );
             }),
           ],
         ),
       );
+
+      if (nodeCount > 18 || threadCount > 6) {
+        return SizedBox(
+          height: min(h, 420),
+          child: InteractiveViewer(
+            minScale: 0.5,
+            maxScale: 2.5,
+            boundaryMargin: const EdgeInsets.all(80),
+            constrained: false,
+            child: graph,
+          ),
+        );
+      }
+      return graph;
     });
   }
 
-  Widget _nodeWidget(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary, _Node node) {
+  Widget _nodeWidget(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary, _Node node, double nodeR) {
     final isStart = node.isStart;
     final isEnd = node.isEnd;
-    final showValue = isEnd || (_showSolution) || (_solved && isStart);
+    final showValue = isEnd || _showSolution || (_solved && isStart);
     Color bg;
     Color border;
     Color text;
@@ -1127,30 +1257,31 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
         text = primary;
       }
     } else {
-      // intermediate
       final revealed = _showSolution;
-      bg = revealed
-          ? Colors.amber.withOpacity(0.12)
-          : (isLight ? Colors.white : const Color(0xFF111827));
+      bg = revealed ? Colors.amber.withOpacity(0.12) : (isLight ? Colors.white : const Color(0xFF111827));
       border = revealed ? Colors.amber : (isLight ? Colors.black26 : Colors.white24);
       text = revealed ? Colors.amber : (isLight ? Colors.black38 : Colors.white38);
     }
 
     final display = showValue ? '${node.value}' : '?';
     final note = _noteCtrls[node.id]?.text.trim() ?? '';
+    final absVal = node.value.abs();
+    final fontSize = nodeR < 28
+        ? (showValue && absVal > 999 ? 8.0 : (showValue && absVal > 99 ? 10.0 : 13.0))
+        : (showValue && absVal > 999 ? 11.0 : (showValue && absVal > 99 ? 14.0 : 18.0));
 
     return GestureDetector(
       onTap: (!isStart && !isEnd) ? () => _openNoteDialog(l10n, theme, isLight, primary, node) : null,
       child: Tooltip(
         message: isEnd
             ? l10n.arithmeticThreadsEnd
-            : (isStart ? l10n.arithmeticThreadsStart : l10n.arithmeticThreadsTapToNote),
+            : (isStart ? (node.label.isNotEmpty ? node.label : l10n.arithmeticThreadsStart) : l10n.arithmeticThreadsTapToNote),
         child: Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: bg,
-            border: Border.all(color: border, width: 2.5),
-            boxShadow: [BoxShadow(color: border.withOpacity(0.25), blurRadius: 10, spreadRadius: 1)],
+            border: Border.all(color: border, width: nodeR < 28 ? 2 : 2.5),
+            boxShadow: [BoxShadow(color: border.withOpacity(0.25), blurRadius: 8, spreadRadius: 1)],
           ),
           child: Stack(
             alignment: Alignment.center,
@@ -1158,34 +1289,27 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (isEnd)
-                    Text(l10n.arithmeticThreadsEnd, style: TextStyle(color: text.withOpacity(0.8), fontSize: 8, fontWeight: FontWeight.w800, letterSpacing: 0.5)),
-                  if (isStart)
-                    Text(node.label.isNotEmpty ? node.label : 'START', style: TextStyle(color: text.withOpacity(0.8), fontSize: 8, fontWeight: FontWeight.w800, letterSpacing: 0.5)),
-                  Text(
-                    display,
-                    style: TextStyle(
-                      color: text,
-                      fontWeight: FontWeight.w900,
-                      fontSize: showValue && node.value.abs() > 999 ? 12 : 18,
-                    ),
-                  ),
+                  if (isEnd && nodeR >= 28)
+                    Text(l10n.arithmeticThreadsEnd, style: TextStyle(color: text.withOpacity(0.8), fontSize: 7, fontWeight: FontWeight.w800)),
+                  if (isStart && nodeR >= 28)
+                    Text(node.label.isNotEmpty ? node.label : 'S', style: TextStyle(color: text.withOpacity(0.8), fontSize: 7, fontWeight: FontWeight.w800)),
+                  Text(display, style: TextStyle(color: text, fontWeight: FontWeight.w900, fontSize: fontSize)),
                 ],
               ),
               if (!isStart && !isEnd && note.isNotEmpty && !_showSolution)
                 Positioned(
-                  bottom: 4,
+                  bottom: 2,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                    padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
                     decoration: BoxDecoration(color: Colors.amber.withOpacity(0.9), borderRadius: BorderRadius.circular(6)),
-                    child: Text(note.length > 5 ? '${note.substring(0, 5)}…' : note,
-                        style: const TextStyle(fontSize: 7, fontWeight: FontWeight.bold, color: Colors.black)),
+                    child: Text(note.length > 4 ? '${note.substring(0, 4)}…' : note,
+                        style: const TextStyle(fontSize: 6, fontWeight: FontWeight.bold, color: Colors.black)),
                   ),
                 ),
-              if (!isStart && !isEnd && note.isEmpty && !_showSolution)
+              if (!isStart && !isEnd && note.isEmpty && !_showSolution && nodeR >= 28)
                 Positioned(
                   bottom: 2,
-                  child: Icon(Icons.edit_note, size: 12, color: isLight ? Colors.black26 : Colors.white24),
+                  child: Icon(Icons.edit_note, size: 10, color: isLight ? Colors.black26 : Colors.white24),
                 ),
             ],
           ),
@@ -1265,7 +1389,7 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
                 Text(l10n.scoreLabel(_score), style: theme.textTheme.titleMedium?.copyWith(color: primary, fontWeight: FontWeight.bold)),
                 if (solved) ...[
                   const SizedBox(height: 6),
-                  Text('+${100 + _timeLeft * 2 + (puzzle?.edges.length ?? 0) * 10}',
+                  Text('+${100 + _puzzle!.edges.length * 10 + (_settings.timerEnabled ? _timeLeft * 2 : 0)}',
                       style: const TextStyle(color: Colors.greenAccent, fontWeight: FontWeight.w700)),
                 ],
               ],
@@ -1299,49 +1423,31 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
           Row(
             children: [
               Expanded(
-                child: SizedBox(
-                  height: 52,
-                  child: OutlinedButton.icon(
-                    onPressed: () {
-                      HighScoreService.instance.saveScore('arithmetic_threads', _score);
-                      setState(() {
-                        _phase = _Phase.setup;
-                        _timer?.cancel();
-                      });
-                    },
-                    icon: const Icon(Icons.settings_outlined),
-                    label: Text(l10n.backToMenu),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: isLight ? Colors.black54 : Colors.white70,
-                      side: BorderSide(color: isLight ? Colors.black26 : Colors.white24),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    ),
-                  ),
+                child: GameScaffold.secondaryButton(
+                  label: l10n.backToMenu,
+                  icon: Icons.settings_outlined,
+                  isLight: isLight,
+                  onPressed: () {
+                    HighScoreService.instance.saveScore('arithmetic_threads', _score);
+                    _timer?.cancel();
+                    setState(() => _phase = _Phase.setup);
+                  },
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 flex: 2,
-                child: SizedBox(
-                  height: 52,
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      if (solved) {
-                        _nextRound();
-                      } else {
-                        // new game (fresh score) after fail/timeout
-                        _startGame();
-                      }
-                    },
-                    icon: Icon(solved ? Icons.arrow_forward_rounded : Icons.refresh),
-                    label: Text(solved ? l10n.next : l10n.tryAgain,
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: primary,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    ),
-                  ),
+                child: GameScaffold.primaryButton(
+                  label: solved ? l10n.next : l10n.tryAgain,
+                  icon: solved ? Icons.arrow_forward_rounded : Icons.refresh,
+                  primary: primary,
+                  onPressed: () {
+                    if (solved) {
+                      _nextRound();
+                    } else {
+                      _startGame();
+                    }
+                  },
                 ),
               ),
             ],
@@ -1352,8 +1458,6 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
   }
 
   Widget _buildSolutionSteps(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary, _Puzzle puzzle) {
-    // Explain reverse solution per thread/path ending at start nodes.
-    // For each start node, walk forward edges to end and show reverse reasoning.
     final lines = <Widget>[];
     for (final startId in puzzle.startIds) {
       final path = _pathFrom(startId, puzzle);
@@ -1366,7 +1470,6 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
         padding: const EdgeInsets.only(bottom: 6, top: 4),
         child: Text(header, style: TextStyle(color: primary, fontWeight: FontWeight.w800, fontSize: 13)),
       ));
-      // Forward description
       final forward = StringBuffer();
       forward.write('${path.nodes.first.value}');
       for (int i = 0; i < path.edges.length; i++) {
@@ -1374,7 +1477,6 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
         forward.write('${path.nodes[i + 1].value}');
       }
       lines.add(_stepLine(isLight, Icons.arrow_forward, l10n.arithmeticThreadsForward, forward.toString(), Colors.blueGrey));
-      // Reverse description
       final rev = StringBuffer();
       rev.write('${path.nodes.last.value}');
       for (int i = path.edges.length - 1; i >= 0; i--) {
@@ -1429,16 +1531,18 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
   }
 
   _PathResult _pathFrom(String startId, _Puzzle puzzle) {
-    // Follow edges forward from startId until no outgoing edge
     final nodes = <_Node>[puzzle.node(startId)];
     final pathEdges = <_Edge>[];
     var cur = startId;
     final visited = <String>{cur};
-    for (int guard = 0; guard < 20; guard++) {
+    for (int guard = 0; guard < 40; guard++) {
       final nextEdges = puzzle.edges.where((e) => e.from == cur && !visited.contains(e.to)).toList();
       if (nextEdges.isEmpty) break;
-      // pick the edge that continues toward the main end (prefer main chain)
-      nextEdges.sort((a, b) => a.to.startsWith('m') ? -1 : 1);
+      nextEdges.sort((a, b) {
+        final aMain = a.to.startsWith('m_') ? 0 : 1;
+        final bMain = b.to.startsWith('m_') ? 0 : 1;
+        return aMain.compareTo(bMain);
+      });
       final e = nextEdges.first;
       pathEdges.add(e);
       nodes.add(puzzle.node(e.to));
@@ -1449,7 +1553,6 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
   }
 
   String _inverseLabel(String op) {
-    // Percent/fraction ops: show reciprocal multiply for clarity.
     const pctInverse = {
       '+25%': '×4/5',
       '-25%': '×4/3',
@@ -1457,7 +1560,6 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
       '-50%': '×2',
     };
     if (pctInverse.containsKey(op)) return pctInverse[op]!;
-
     if (op.startsWith('+')) return '-${op.substring(1)}';
     if (op.startsWith('-')) return '+${op.substring(1)}';
     if (op.startsWith('×')) {
@@ -1478,11 +1580,12 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
 
 // ---------- helpers / data classes ----------
 
-class _BranchResult {
-  _BranchResult({required this.nodes, required this.edges, required this.startId});
+class _ChainResult {
+  _ChainResult({required this.nodes, required this.edges, required this.startId, required this.endId});
   final List<_Node> nodes;
   final List<_Edge> edges;
   final String startId;
+  final String endId;
 }
 
 class _StartOpPair {
@@ -1497,11 +1600,8 @@ class _PathResult {
   final List<_Edge> edges;
 }
 
-// ---------- Graph painter ----------
-
 class _GraphPainter extends CustomPainter {
   _GraphPainter({
-    required this.nodes,
     required this.edges,
     required this.positions,
     required this.nodeRadius,
@@ -1512,7 +1612,6 @@ class _GraphPainter extends CustomPainter {
     required this.badgeText,
   });
 
-  final List<_Node> nodes;
   final List<_Edge> edges;
   final Map<String, Offset> positions;
   final double nodeRadius;
@@ -1540,16 +1639,13 @@ class _GraphPainter extends CustomPainter {
   }
 
   void _drawArrow(Canvas canvas, Offset from, Offset to, Paint paint) {
-    final dir = (to - from);
+    final dir = to - from;
     final len = dir.distance;
     if (len < 0.001) return;
     final u = Offset(dir.dx / len, dir.dy / len);
     final start = from + u * (nodeRadius + 2);
     final end = to - u * (nodeRadius + 8);
-
     canvas.drawLine(start, end, paint);
-
-    // arrow head
     const headLen = 10.0;
     const headAngle = 0.45;
     final angle = atan2(u.dy, u.dx);
@@ -1568,27 +1664,22 @@ class _GraphPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: label,
-        style: TextStyle(color: badgeText, fontSize: 12, fontWeight: FontWeight.w800),
+        style: TextStyle(color: badgeText, fontSize: 11, fontWeight: FontWeight.w800),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
-
-    final padH = 8.0;
-    final padV = 4.0;
+    const padH = 7.0;
+    const padV = 3.0;
     final rect = RRect.fromRectAndRadius(
       Rect.fromCenter(center: mid, width: tp.width + padH * 2, height: tp.height + padV * 2),
-      const Radius.circular(10),
+      const Radius.circular(9),
     );
-    final bgPaint = Paint()..color = badgeBg..style = PaintingStyle.fill;
-    final borderPaint = Paint()
-      ..color = badgeBorder
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2;
-    canvas.drawRRect(rect, bgPaint);
-    canvas.drawRRect(rect, borderPaint);
+    canvas.drawRRect(rect, Paint()..color = badgeBg);
+    canvas.drawRRect(rect, Paint()..color = badgeBorder..style = PaintingStyle.stroke..strokeWidth = 1.1);
     tp.paint(canvas, Offset(mid.dx - tp.width / 2, mid.dy - tp.height / 2));
   }
 
   @override
-  bool shouldRepaint(covariant _GraphPainter old) => old.nodes != nodes || old.edges != edges || old.positions != positions;
+  bool shouldRepaint(covariant _GraphPainter old) =>
+      old.edges != edges || old.positions != positions || old.nodeRadius != nodeRadius;
 }

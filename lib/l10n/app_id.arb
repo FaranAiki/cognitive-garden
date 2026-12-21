@@ -1312,5 +1312,36 @@
   "arithmeticThreadsStepByStep": "Solusi balik langkah demi langkah",
   "arithmeticThreadsForward": "Maju",
   "arithmeticThreadsReverse": "Mundur",
-  "arithmeticThreadsThread": "Untaian"
+  "arithmeticThreadsThread": "Untaian",
+  "timer": "Timer",
+  "timerEnabled": "Aktifkan timer",
+  "timerEnabledHint": "Batasi ronde dengan hitung mundur",
+  "timerSeconds": "Batas waktu",
+  "threads": "Untaian",
+  "threadsCount": "Untaian: {count}",
+  "@threadsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "intersectingThreads": "Untaian berpotongan",
+  "intersectingThreadsHint": "Cabang bergabung ke node bersama",
+  "stepsPerThread": "Langkah per untaian: {count}",
+  "@stepsPerThread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedNodes": "Node bersama: {count}",
+  "@sharedNodes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
