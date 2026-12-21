@@ -312,7 +312,7 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
       setState(() => phase = _Phase.gameOver);
       return;
     }
-    _startCountdown();
+    _prepareRound();
   }
 
   BoxDecoration _bg(bool isLight) => GameScaffold.background(isLight);
