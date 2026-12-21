@@ -663,8 +663,6 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 14),
-          _buildStartValuesRow(l10n, isLight, primary, theme, compact: true),
           const SizedBox(height: 18),
           _glass(
             isLight: isLight,
@@ -835,7 +833,7 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
                             textAlign: TextAlign.center,
                             style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
                             decoration: InputDecoration(
-                              hintText: '${startValues[i]} → ?',
+                              hintText: '?',
                               filled: true,
                               fillColor: isLight ? Colors.white : const Color(0xFF0F172A).withOpacity(0.5),
                               contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
