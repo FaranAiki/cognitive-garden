@@ -3,8 +3,10 @@ import 'dart:math';
 
 import 'package:cognitivegarden/core/game_scaffold.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
 import 'package:flutter/material.dart';
 
 class ColorOrderMemoryScreen extends StatefulWidget {
@@ -70,6 +72,7 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
 
   void _start() {
     setState(() {
+      _showSetup = false;
       score = 0;
       lives = 3;
       round = 1;
@@ -263,11 +266,47 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
         icon: Icons.palette_outlined,
         titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
         startLabel: l10n.startGame,
-        onStart: _startRound,
-        settings: const [],
+        onStart: _start,
+        maxWidth: 560,
+        howToTitle: l10n.colorOrderMemoryHowToTitle,
+        howToBody: l10n.colorOrderMemoryHowTo,
+        settings: [
+          GameSettingsWidgets.sectionLabel(theme, primary, l10n.startingNumbers(initialColors), icon: Icons.palette),
+          GameSettingsWidgets.sliderTile(
+            theme: theme, isLight: isLight, primary: primary,
+            label: l10n.startingNumbers(initialColors),
+            value: initialColors.toDouble(), min: 3, max: 9, divisions: 6,
+            displayValue: '$initialColors',
+            onChanged: (v) => setState(() => initialColors = v.round()),
+          ),
+          const SizedBox(height: 8),
+          GameSettingsWidgets.sectionLabel(theme, primary, l10n.memorizeTime, icon: Icons.timer_outlined),
+          GameSettingsWidgets.sliderTile(
+            theme: theme, isLight: isLight, primary: primary,
+            label: l10n.memorizeTimeSeconds(memorizeSeconds.toStringAsFixed(0)),
+            value: memorizeSeconds, min: 3, max: 30, divisions: 27,
+            displayValue: '${memorizeSeconds.toStringAsFixed(0)}s',
+            onChanged: (v) => setState(() => memorizeSeconds = v.roundToDouble()),
+          ),
+          const SizedBox(height: 8),
+          GameSettingsWidgets.sliderTile(
+            theme: theme, isLight: isLight, primary: primary,
+            label: l10n.recallTimeSeconds(recallSeconds.toStringAsFixed(0)),
+            value: recallSeconds, min: 3, max: 30, divisions: 27,
+            displayValue: '${recallSeconds.toStringAsFixed(0)}s',
+            onChanged: (v) => setState(() => recallSeconds = v.roundToDouble()),
+          ),
+          const SizedBox(height: 8),
+          GameSettingsWidgets.switchTile(
+            theme: theme, isLight: isLight, primary: primary,
+            title: l10n.showColorNames,
+            subtitle: l10n.showColorNamesDesc,
+            value: showColorNames,
+            onChanged: (v) => setState(() => showColorNames = v),
+          ),
+        ],
       );
     }
-
 
     return Scaffold(
       appBar: AppBar(
@@ -555,20 +594,19 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
                   const SizedBox(height: 18),
                 Text(l10n.pickItsNumber, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 12),
-                Wrap(
+                GameChoiceGrid<int>(
+                  options: options.map((n) => ChoiceOption<int>(value: n, label: '$n')).toList(),
+                  selectedValue: selectedNumber,
+                  correctValue: sequence.indexOf(prompt) + 1,
+                  showFeedback: selectedNumber != null,
+                  onSelected: _pickNumber,
+                  columns: options.length <= 4 ? options.length : 5,
+                  childAspectRatio: 1.0,
                   spacing: 10,
                   runSpacing: 10,
-                  alignment: WrapAlignment.center,
-                  children: options.map((n) {
-                    final chosen = selectedNumber == n;
-                    return ChoiceChip(
-                      label: Text('$n', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      selected: chosen,
-                      selectedColor: prompt.color.withOpacity(0.25),
-                      side: BorderSide(color: chosen ? prompt.color : primary.withOpacity(0.25)),
-                      onSelected: (_) => _pickNumber(n),
-                    );
-                  }).toList(),
+                  isLight: isLight,
+                  primary: prompt.color,
+                  disabled: selectedNumber != null,
                 ),
               ],
             ),

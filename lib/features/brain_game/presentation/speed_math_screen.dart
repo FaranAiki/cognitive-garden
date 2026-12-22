@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_answer_widgets.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class SpeedMathScreen extends StatefulWidget {
   const SpeedMathScreen({super.key});
@@ -117,6 +119,15 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
     _countdownTimer = null;
     _flashDelayTimer?.cancel();
     _flashDelayTimer = null;
+  }
+
+  void _startSession() {
+    setState(() {
+      currentLevel = 1;
+      score = 0;
+      lives = 3;
+    });
+    _startLevel();
   }
 
   void _startLevel() {
@@ -322,6 +333,41 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
       );
     }
 
+    if (gameState == SpeedMathState.setup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: theme.brightness == Brightness.light,
+        primary: primaryColor,
+        title: l10n.speedMath,
+        description: l10n.speedMathInstruction,
+        icon: Icons.flash_on,
+        titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+        startLabel: l10n.startGame,
+        onStart: _startSession,
+        maxWidth: 560,
+        settings: [
+          GameSettingsWidgets.sectionLabel(theme, primaryColor, l10n.numberDigits(maxDigits), icon: Icons.onetwothree),
+          Slider(
+            value: maxDigits.toDouble(), min: 1, max: 3, divisions: 2,
+            activeColor: primaryColor,
+            label: '$maxDigits',
+            onChanged: (v) => setState(() => maxDigits = v.toInt()),
+          ),
+          const SizedBox(height: 8),
+          GameSettingsWidgets.sectionLabel(theme, primaryColor, l10n.flashSpeed, icon: Icons.speed),
+          const SizedBox(height: 8),
+          GameSettingsWidgets.choiceRow<String>(
+            theme: theme, isLight: theme.brightness == Brightness.light, primary: primaryColor,
+            values: const ['slow','normal','fast','very_fast'],
+            selected: speedMode,
+            label: (v) => switch (v) { 'slow' => l10n.speedSlow("0.8"), 'normal' => l10n.speedNormal("0.5"), 'fast' => l10n.speedFast("0.3"), _ => l10n.speedExtreme("0.15") },
+            onChanged: (v) => setState(() => speedMode = v),
+          ),
+        ],
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.speedMath),
@@ -333,100 +379,6 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16),
             child: Column(
               children: [
-                // Setup / Menu Screen
-                if (gameState == SpeedMathState.setup) ...[
-                  const Spacer(),
-                  Icon(Icons.flash_on, size: 80, color: primaryColor),
-                  const SizedBox(height: 24),
-                  Text(
-                    l10n.mentalFlashArithmetic,
-                    style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.speedMathInstruction,
-                    style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 48),
-                  
-                  // Digits selector
-                  Text(l10n.numberDigits(maxDigits), style: theme.textTheme.titleMedium),
-                  Slider(
-                    value: maxDigits.toDouble(),
-                    min: 1,
-                    max: 3,
-                    divisions: 2,
-                    activeColor: primaryColor,
-                    onChanged: (v) {
-                      setState(() => maxDigits = v.toInt());
-                    },
-                  ),
-                  const SizedBox(height: 20),
-                  
-                  // Speed Mode selector
-                  Text(l10n.flashSpeed, style: theme.textTheme.titleMedium),
-                  const SizedBox(height: 12),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      _buildSpeedChip("slow", l10n.speedSlow("0.8")),
-                      _buildSpeedChip("normal", l10n.speedNormal("0.5")),
-                      _buildSpeedChip("fast", l10n.speedFast("0.3")),
-                      _buildSpeedChip("very_fast", l10n.speedExtreme("0.15")),
-                    ],
-                  ),
-                  
-                  const Spacer(),
-                  ElevatedButton(
-                    onPressed: _startLevel,
-                    style: ElevatedButton.styleFrom(
-                      minimumSize: const Size(double.infinity, 60),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                    ),
-                    child: Text(l10n.startGame, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-                  ),
-                  const SizedBox(height: 24),
-                ],
-                
-                // Countdown Screen
-                if (gameState == SpeedMathState.countdown) ...[
-                  const Spacer(),
-                  Text(
-                    l10n.getReady,
-                    style: theme.textTheme.headlineMedium?.copyWith(color: Colors.grey),
-                  ),
-                  const SizedBox(height: 32),
-                  Text(
-                    "$countdownVal",
-                    style: theme.textTheme.displayLarge?.copyWith(
-                      fontWeight: FontWeight.w900,
-                      color: primaryColor,
-                      fontSize: 100,
-                    ),
-                  ),
-                  const Spacer(),
-                ],
-                
-                // Flashing Screen
-                if (gameState == SpeedMathState.flashing) ...[
-                  const Spacer(),
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 50),
-                    child: Text(
-                      displayItem,
-                      key: ValueKey<String>(displayItem),
-                      style: theme.textTheme.displayLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 90,
-                        color: displayItem == "+" || displayItem == "-" ? Colors.orangeAccent : primaryColor,
-                      ),
-                    ),
-                  ),
-                  const Spacer(),
-                ],
-                
                 // Input and Result states
                 if (gameState == SpeedMathState.input || gameState == SpeedMathState.result) ...[
                   // Header stats

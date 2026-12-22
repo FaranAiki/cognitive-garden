@@ -465,6 +465,7 @@
     }
   },
   "nBackMatch": "一致！",
+  "nBackNoMatch": "不一致",
   "nBackHint": "N手前と位置が繰り返すなら「一致」を押してください",
   "nBackWaiting": "あと{n}手見てから回答できます",
   "@nBackWaiting": {

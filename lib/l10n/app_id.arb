@@ -465,6 +465,7 @@
     }
   },
   "nBackMatch": "Cocok!",
+  "nBackNoMatch": "Beda",
   "nBackHint": "Tekan 'Cocok' jika posisi berulang dari N langkah yang lalu",
   "nBackWaiting": "Lihat {n} posisi lagi sebelum bisa menjawab",
   "@nBackWaiting": {

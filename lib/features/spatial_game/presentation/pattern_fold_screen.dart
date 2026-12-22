@@ -3,6 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
 
 class PatternFoldScreen extends StatefulWidget {
   const PatternFoldScreen({super.key});
@@ -185,51 +188,21 @@ class _PatternFoldScreenState extends State<PatternFoldScreen> with SingleTicker
   }
 
   Widget _buildSetup(BuildContext context, AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.patternFold), backgroundColor: Colors.transparent, elevation: 0),
-      body: Container(
-        decoration: _bgDecoration(isLight),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  ShaderMask(
-                    shaderCallback: (b) => const LinearGradient(colors: [Color(0xFF38BDF8), Color(0xFF818CF8)]).createShader(b),
-                    child: Text(
-                      l10n.patternFold,
-                      style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w900, color: Colors.white),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(l10n.patternFoldDesc, style: theme.textTheme.bodyMedium?.copyWith(color: isLight ? Colors.black54 : Colors.white54), textAlign: TextAlign.center),
-                  const SizedBox(height: 32),
-                  _buildGlassCard(isLight: isLight, primary: primary, child: Column(
-                    children: [
-                      Icon(Icons.view_in_ar, color: primary, size: 48),
-                      const SizedBox(height: 12),
-                      Text(l10n.patternFoldHowTo, style: theme.textTheme.bodyMedium?.copyWith(color: isLight ? Colors.black87 : Colors.white70, height: 1.6), textAlign: TextAlign.center),
-                    ],
-                  )),
-                  const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity, height: 56,
-                    child: ElevatedButton.icon(
-                      onPressed: _startGame,
-                      icon: const Icon(Icons.view_in_ar),
-                      label: Text(l10n.startGame, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      style: ElevatedButton.styleFrom(backgroundColor: primary, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
+    return GameScaffold.setupScaffold(
+      context: context,
+      theme: theme,
+      isLight: isLight,
+      primary: primary,
+      title: l10n.patternFold,
+      description: l10n.patternFoldDesc,
+      icon: Icons.view_in_ar,
+      titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+      startLabel: l10n.startGame,
+      onStart: _startGame,
+      maxWidth: 520,
+      howToTitle: l10n.settings,
+      howToBody: l10n.patternFoldHowTo,
+      settings: const [],
     );
   }
 
@@ -291,35 +264,38 @@ class _PatternFoldScreenState extends State<PatternFoldScreen> with SingleTicker
                   Text(l10n.patternFoldPickCube, style: theme.textTheme.bodyMedium?.copyWith(color: isLight ? Colors.black54 : Colors.white54)),
                   const SizedBox(height: 12),
                   // Cube options in 2x2 grid
-                  GridView.count(
-                    crossAxisCount: 2,
-                    shrinkWrap: true,
-                    crossAxisSpacing: 12,
-                    mainAxisSpacing: 12,
-                    physics: const NeverScrollableScrollPhysics(),
-                    children: List.generate(_cubeOptions.length, (i) {
+                  GameChoiceGrid<int>(
+                    options: List.generate(_cubeOptions.length, (i) => ChoiceOption<int>(value: i, label: '${i + 1}')),
+                    selectedValue: _selectedIndex,
+                    correctValue: _correctIndex,
+                    showFeedback: showFeedback,
+                    onSelected: _handleAnswer,
+                    columns: 2,
+                    childAspectRatio: 1.0,
+                    spacing: 12,
+                    runSpacing: 12,
+                    isLight: isLight,
+                    primary: primary,
+                    itemBuilder: (context, option, state) {
+                      final i = option.value;
                       final opt = _cubeOptions[i];
-                      final isSelected = _selectedIndex == i;
-                      final isCorrect = i == _correctIndex;
                       Color borderColor = primary.withOpacity(0.25);
-                      if (showFeedback && isCorrect) borderColor = Colors.greenAccent;
-                      if (showFeedback && isSelected && !feedbackCorrect) borderColor = Colors.redAccent;
-                      return GestureDetector(
-                        onTap: showFeedback ? null : () => _handleAnswer(i),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          decoration: BoxDecoration(
-                            color: isLight ? Colors.white.withOpacity(0.85) : const Color(0xFF1E293B).withOpacity(0.5),
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: borderColor, width: 2),
-                            boxShadow: isSelected || (showFeedback && isCorrect)
-                                ? [BoxShadow(color: borderColor.withOpacity(0.3), blurRadius: 12)]
-                                : null,
-                          ),
-                          child: Center(child: _buildIsoCube(opt, 52)),
+                      if (state == ChoiceVisualState.correct) borderColor = Colors.greenAccent;
+                      if (state == ChoiceVisualState.wrong) borderColor = Colors.redAccent;
+                      final highlight = state == ChoiceVisualState.correct || state == ChoiceVisualState.wrong || state == ChoiceVisualState.selected;
+                      return AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        decoration: BoxDecoration(
+                          color: isLight ? Colors.white.withOpacity(0.85) : const Color(0xFF1E293B).withOpacity(0.5),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: borderColor, width: 2),
+                          boxShadow: highlight
+                              ? [BoxShadow(color: borderColor.withOpacity(0.3), blurRadius: 12)]
+                              : null,
                         ),
+                        child: Center(child: _buildIsoCube(opt, 52)),
                       );
-                    }),
+                    },
                   ),
                 ],
               ),

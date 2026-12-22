@@ -5,6 +5,7 @@ import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
 import 'package:flutter/material.dart';
 
 class DiscoMathScreen extends StatefulWidget {
@@ -839,23 +840,15 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
                         ),
                         const SizedBox(width: 10),
                         Expanded(
-                          child: TextField(
+                          child: GameShortAnswer(
                             controller: _controllers[i],
+                            onSubmit: _submit,
+                            hintText: '?',
+                            isLight: isLight,
+                            primary: t.color,
                             keyboardType: const TextInputType.numberWithOptions(signed: true),
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-                            decoration: InputDecoration(
-                              hintText: '?',
-                              filled: true,
-                              fillColor: isLight ? Colors.white : const Color(0xFF0F172A).withOpacity(0.5),
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: t.color.withOpacity(0.3))),
-                              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: t.color.withOpacity(0.35))),
-                              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: t.color, width: 2)),
-                            ),
-                            onSubmitted: (_) {
-                              if (i == tracks.length - 1) _submit();
-                            },
+                            autofocus: i == 0,
+                            showSubmitButton: false,
                           ),
                         ),
                       ],

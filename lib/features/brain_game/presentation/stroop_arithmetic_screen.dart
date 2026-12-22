@@ -5,6 +5,7 @@ import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
 
 class StroopArithmeticScreen extends StatefulWidget {
   const StroopArithmeticScreen({super.key});
@@ -406,38 +407,15 @@ class _StroopArithmeticScreenState extends State<StroopArithmeticScreen> {
           const SizedBox(height: 24),
 
           // 2x2 grid of options
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 16,
-              crossAxisSpacing: 16,
-              childAspectRatio: 2.2,
-            ),
-            itemCount: 4,
-            itemBuilder: (context, index) {
-              final val = options[index];
-              return ElevatedButton(
-                onPressed: () => _checkAnswer(val),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: isLight ? Colors.white : const Color(0xFF1E293B),
-                  foregroundColor: isLight ? Colors.black87 : Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    side: BorderSide(color: primaryColor.withOpacity(0.2), width: 1.5),
-                  ),
-                  elevation: 0,
-                ),
-                child: Text(
-                  '$val',
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: primaryColor,
-                  ),
-                ),
-              );
-            },
+          GameChoiceGrid<int>(
+            options: options.map((v) => ChoiceOption<int>(value: v, label: '$v')).toList(),
+            onSelected: _checkAnswer,
+            columns: 2,
+            childAspectRatio: 2.2,
+            spacing: 16,
+            runSpacing: 16,
+            isLight: isLight,
+            primary: primaryColor,
           ),
         ],
       ),

@@ -409,46 +409,29 @@ class _PrimeFactorScreenState extends State<PrimeFactorScreen> with TickerProvid
                   const SizedBox(height: 36),
 
                   // Prime Options Buttons
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 12,
-                    alignment: WrapAlignment.center,
-                    children: currentOptions.map((prime) {
-                      final isSelected = showFeedback && lastSelectedPrime == prime;
-                      Color btnColor = isLight ? Colors.black.withOpacity(0.05) : Colors.white.withOpacity(0.07);
-                      Color borderColor = primary.withOpacity(0.2);
-
-                      if (isSelected) {
-                        btnColor = feedbackCorrect ? Colors.greenAccent.withOpacity(0.3) : Colors.redAccent.withOpacity(0.3);
-                        borderColor = feedbackCorrect ? Colors.greenAccent : Colors.redAccent;
-                      }
-
-                      return GestureDetector(
-                        onTap: showFeedback ? null : () => _selectPrime(prime),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          width: 80,
-                          height: 60,
-                          decoration: BoxDecoration(
-                            color: btnColor,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: borderColor, width: 1.5),
-                          ),
-                          child: Center(
-                            child: Text(
-                              '$prime',
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: isSelected
-                                    ? (feedbackCorrect ? Colors.greenAccent : Colors.redAccent)
-                                    : (isLight ? Colors.black87 : Colors.white),
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    }).toList(),
-                  ),
+                  Builder(builder: (context) {
+                    final revealedCorrect = (showFeedback && !feedbackCorrect)
+                        ? currentOptions.cast<int?>().firstWhere(
+                            (p) => p != null && currentNumber % BigInt.from(p) == BigInt.zero,
+                            orElse: () => null,
+                          )
+                        : (showFeedback && feedbackCorrect ? lastSelectedPrime : null);
+                    return GameChoiceGrid<int>(
+                      options: currentOptions
+                          .map((p) => ChoiceOption<int>(value: p, label: '$p'))
+                          .toList(),
+                      selectedValue: lastSelectedPrime,
+                      correctValue: revealedCorrect,
+                      showFeedback: showFeedback,
+                      onSelected: _selectPrime,
+                      columns: 4,
+                      childAspectRatio: 1.25,
+                      spacing: 10,
+                      runSpacing: 10,
+                      isLight: isLight,
+                      primary: primary,
+                    );
+                  }),
                 ],
               ),
             ),

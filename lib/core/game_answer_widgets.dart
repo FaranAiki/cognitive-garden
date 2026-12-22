@@ -385,7 +385,7 @@ class GameShortAnswer extends StatelessWidget {
     super.key,
     required this.controller,
     required this.onSubmit,
-    required this.submitLabel,
+    this.submitLabel = '',
     this.hintText,
     this.enabled = true,
     this.isLight = true,
@@ -398,6 +398,7 @@ class GameShortAnswer extends StatelessWidget {
     this.suffix,
     this.inputFormatters,
     this.focusNode,
+    this.showSubmitButton = true,
   });
 
   final TextEditingController controller;
@@ -415,6 +416,7 @@ class GameShortAnswer extends StatelessWidget {
   final Widget? suffix;
   final List<TextInputFormatter>? inputFormatters;
   final FocusNode? focusNode;
+  final bool showSubmitButton;
 
   @override
   Widget build(BuildContext context) {
@@ -447,21 +449,23 @@ class GameShortAnswer extends StatelessWidget {
             if (enabled) onSubmit();
           },
         ),
-        const SizedBox(height: 14),
-        SizedBox(
-          height: 52,
-          child: ElevatedButton(
-            onPressed: enabled ? onSubmit : null,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: accent,
-              foregroundColor: Colors.white,
-              disabledBackgroundColor: accent.withOpacity(0.35),
-              disabledForegroundColor: Colors.white70,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        if (showSubmitButton) ...[
+          const SizedBox(height: 14),
+          SizedBox(
+            height: 52,
+            child: ElevatedButton(
+              onPressed: enabled ? onSubmit : null,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: accent,
+                foregroundColor: Colors.white,
+                disabledBackgroundColor: accent.withOpacity(0.35),
+                disabledForegroundColor: Colors.white70,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              ),
+              child: Text(submitLabel, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
             ),
-            child: Text(submitLabel, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
           ),
-        ),
+        ],
       ],
     );
   }

@@ -3,6 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
 
 class NBackScreen extends StatefulWidget {
   const NBackScreen({super.key});
@@ -157,130 +160,31 @@ class _NBackScreenState extends State<NBackScreen> with TickerProviderStateMixin
   }
 
   Widget _buildSetup(BuildContext context, AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.nBack),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-      ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: const Alignment(0, -0.5),
-            radius: 1.2,
-            colors: isLight
-                ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)]
-                : [const Color(0xFF0F172A), const Color(0xFF030712)],
-          ),
+    return GameScaffold.setupScaffold(
+      context: context,
+      theme: theme,
+      isLight: isLight,
+      primary: primary,
+      title: l10n.nBack,
+      description: l10n.nBackDesc,
+      icon: Icons.psychology,
+      titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+      startLabel: l10n.startGame,
+      onStart: _startGame,
+      maxWidth: 520,
+      howToTitle: l10n.settings,
+      howToBody: l10n.nBackHowTo(nLevel),
+      settings: [
+        GameSettingsWidgets.sectionLabel(theme, primary, l10n.nBackLevel(nLevel), icon: Icons.tune),
+        const SizedBox(height: 8),
+        GameSettingsWidgets.choiceRow<int>(
+          theme: theme, isLight: isLight, primary: primary,
+          values: const [1, 2, 3, 4],
+          selected: nLevel,
+          label: (n) => '$n-Back',
+          onChanged: (n) => setState(() => nLevel = n),
         ),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  ShaderMask(
-                    shaderCallback: (b) => const LinearGradient(
-                      colors: [Color(0xFF38BDF8), Color(0xFF818CF8)],
-                    ).createShader(b),
-                    child: Text(
-                      l10n.nBack,
-                      style: theme.textTheme.displaySmall?.copyWith(
-                        fontWeight: FontWeight.w900,
-                        color: Colors.white,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.nBackDesc,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: isLight ? Colors.black54 : Colors.white54,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 32),
-                  _buildGlassCard(
-                    isLight: isLight,
-                    primary: primary,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l10n.nBackLevel(nLevel), style: theme.textTheme.titleSmall?.copyWith(color: primary)),
-                        const SizedBox(height: 12),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [1, 2, 3, 4].map((n) {
-                            final selected = nLevel == n;
-                            return GestureDetector(
-                              onTap: () => setState(() => nLevel = n),
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 200),
-                                width: 56,
-                                height: 56,
-                                decoration: BoxDecoration(
-                                  gradient: selected
-                                      ? LinearGradient(colors: [primary, primary.withOpacity(0.6)])
-                                      : null,
-                                  color: selected ? null : (isLight ? Colors.black.withOpacity(0.05) : Colors.white10),
-                                  borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(
-                                    color: selected ? primary : Colors.transparent,
-                                    width: 2,
-                                  ),
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    '$n-Back',
-                                    style: theme.textTheme.bodySmall?.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                      color: selected ? Colors.white : (isLight ? Colors.black87 : Colors.white70),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            );
-                          }).toList(),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  _buildGlassCard(
-                    isLight: isLight,
-                    primary: primary,
-                    child: Text(
-                      l10n.nBackHowTo(nLevel),
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: isLight ? Colors.black87 : Colors.white70,
-                        height: 1.6,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: ElevatedButton(
-                      onPressed: _startGame,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: primary,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                        elevation: 0,
-                      ),
-                      child: Text(l10n.startGame, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
+      ],
     );
   }
 
@@ -419,31 +323,22 @@ class _NBackScreenState extends State<NBackScreen> with TickerProviderStateMixin
                   ),
                 ),
                 const SizedBox(height: 32),
-                // Answer button
+                // Answer buttons
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: AnimatedOpacity(
                     opacity: hasEnoughHistory ? 1.0 : 0.4,
                     duration: const Duration(milliseconds: 300),
-                    child: SizedBox(
-                      width: double.infinity,
+                    child: GameChoiceRow<bool>(
+                      options: [
+                        ChoiceOption<bool>(value: true, label: l10n.nBackMatch, icon: Icons.flash_on),
+                        ChoiceOption<bool>(value: false, label: l10n.nBackNoMatch, icon: Icons.close),
+                      ],
+                      onSelected: (v) => _evaluateRound(v),
+                      disabled: !hasEnoughHistory || showFeedback,
+                      isLight: isLight,
+                      primary: primary,
                       height: 60,
-                      child: ElevatedButton.icon(
-                        onPressed: hasEnoughHistory && !showFeedback
-                            ? () => _evaluateRound(true)
-                            : null,
-                        icon: const Icon(Icons.flash_on, size: 20),
-                        label: Text(
-                          l10n.nBackMatch,
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF38BDF8),
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                          elevation: 0,
-                        ),
-                      ),
                     ),
                   ),
                 ),

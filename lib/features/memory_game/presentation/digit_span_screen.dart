@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_answer_widgets.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class DigitSpanScreen extends StatefulWidget {
   const DigitSpanScreen({super.key});
@@ -179,56 +181,27 @@ class _DigitSpanScreenState extends State<DigitSpanScreen> {
   }
 
   Widget _buildSetup(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        children: [
-          ShaderMask(
-            shaderCallback: (b) => const LinearGradient(colors: [Color(0xFF38BDF8), Color(0xFF818CF8)]).createShader(b),
-            child: Text(l10n.digitSpan,
-                style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w900, color: Colors.white),
-                textAlign: TextAlign.center),
-          ),
-          const SizedBox(height: 8),
-          Text(l10n.digitSpanDesc,
-              style: theme.textTheme.bodyMedium?.copyWith(color: isLight ? Colors.black54 : Colors.white60),
-              textAlign: TextAlign.center),
-          const SizedBox(height: 32),
-          _glass(
-            isLight: isLight,
-            primary: primary,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l10n.digitSpanMode, style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    _modeChip(l10n.digitSpanForward, !backward, primary, isLight, () => setState(() => backward = false)),
-                    const SizedBox(width: 10),
-                    _modeChip(l10n.digitSpanBackward, backward, primary, isLight, () => setState(() => backward = true)),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 28),
-          SizedBox(
-            width: double.infinity,
-            height: 56,
-            child: ElevatedButton.icon(
-              onPressed: _start,
-              icon: const Icon(Icons.play_arrow_rounded),
-              label: Text(l10n.startGame, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: primary,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-              ),
-            ),
-          ),
-        ],
-      ),
+    return GameScaffold.setupShell(
+      theme: theme,
+      isLight: isLight,
+      primary: primary,
+      title: l10n.digitSpan,
+      description: l10n.digitSpanDesc,
+      icon: Icons.pin,
+      titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+      startLabel: l10n.startGame,
+      onStart: _start,
+      settings: [
+        GameSettingsWidgets.sectionLabel(theme, primary, l10n.digitSpanMode, icon: Icons.swap_horiz),
+        const SizedBox(height: 8),
+        GameSettingsWidgets.choiceRow<bool>(
+          theme: theme, isLight: isLight, primary: primary,
+          values: const [false, true],
+          selected: backward,
+          label: (v) => v ? l10n.digitSpanBackward : l10n.digitSpanForward,
+          onChanged: (v) => setState(() => backward = v),
+        ),
+      ],
     );
   }
 

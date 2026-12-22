@@ -465,6 +465,7 @@
     }
   },
   "nBackMatch": "匹配！",
+  "nBackNoMatch": "不匹配",
   "nBackHint": "如果位置与N步前重复则按「匹配」",
   "nBackWaiting": "再看{n}个位置后才能回答",
   "@nBackWaiting": {

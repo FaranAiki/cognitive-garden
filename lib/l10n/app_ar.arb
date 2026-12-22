@@ -465,6 +465,7 @@
     }
   },
   "nBackMatch": "Match!",
+  "nBackNoMatch": "لا تطابق",
   "nBackHint": "Press 'Match' if the position repeats from N steps back",
   "nBackWaiting": "Watch {n} more positions before you can answer",
   "@nBackWaiting": {
