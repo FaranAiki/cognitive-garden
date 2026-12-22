@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class RhythmSyncScreen extends StatefulWidget {
   const RhythmSyncScreen({super.key});
@@ -13,6 +15,7 @@ class RhythmSyncScreen extends StatefulWidget {
 }
 
 class _RhythmSyncScreenState extends State<RhythmSyncScreen> with TickerProviderStateMixin {
+  bool _showSetup = true;
   int bpm = 90; // Beats Per Minute
   double get beatInterval => 60.0 / bpm; // interval in seconds
 
@@ -54,6 +57,7 @@ class _RhythmSyncScreenState extends State<RhythmSyncScreen> with TickerProvider
 
   void _startGame() {
     setState(() {
+      _showSetup = false;
       isListening = true;
       isTappingPhase = false;
       isFinished = false;
@@ -182,6 +186,22 @@ class _RhythmSyncScreenState extends State<RhythmSyncScreen> with TickerProvider
     final theme = Theme.of(context);
     final primaryColor = theme.colorScheme.primary;
     final isLight = theme.brightness == Brightness.light;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primaryColor,
+        title: l10n.rhythmSync,
+        description: l10n.rhythmSync,
+        icon: Icons.music_note,
+        titleGradient: const [Color(0xFFF97316), Color(0xFFEF4444)],
+        startLabel: l10n.startGame,
+        onStart: _startGame,
+        settings: const [],
+      );
+    }
+
 
     return Scaffold(
       appBar: AppBar(

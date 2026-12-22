@@ -2,6 +2,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class CryptarithmScreen extends StatefulWidget {
   const CryptarithmScreen({super.key});
@@ -23,6 +25,7 @@ class _CryptarithmScreenState extends State<CryptarithmScreen> {
   late List<_Puzzle> _puzzles;
   int index = 0;
   int score = 0;
+  bool _showSetup = true;
   int lives = 3;
   Map<String, int?> assignment = {};
   List<String> letters = [];
@@ -32,10 +35,22 @@ class _CryptarithmScreenState extends State<CryptarithmScreen> {
   bool lastCorrect = false;
 
   @override
+  void _startGame(){
+    setState((){
+      _showSetup=false;
+      lives = 3;
+      score = 0;
+      index = 0;
+      finished = false;
+      _puzzles = _buildPuzzles()..shuffle(Random());
+    });
+    _loadPuzzle();
+  }
+
+  @override
   void initState() {
     super.initState();
     _puzzles = _buildPuzzles()..shuffle(Random());
-    _loadPuzzle();
   }
 
   List<_Puzzle> _buildPuzzles() {
@@ -182,6 +197,22 @@ class _CryptarithmScreenState extends State<CryptarithmScreen> {
     final isLight = theme.brightness == Brightness.light;
     final primary = theme.colorScheme.primary;
     final p = _puzzles[index % _puzzles.length];
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primary,
+        title: l10n.cryptarithm,
+        description: l10n.cryptarithmDesc,
+        icon: Icons.functions,
+        titleGradient: const [Color(0xFF10B981), Color(0xFF38BDF8)],
+        startLabel: l10n.startGame,
+        onStart: _startGame,
+        settings: const [],
+      );
+    }
+
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.cryptarithm), backgroundColor: Colors.transparent, elevation: 0, actions: [

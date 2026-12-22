@@ -3,7 +3,10 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
 
 class StroopGameScreen extends StatefulWidget {
   const StroopGameScreen({super.key});
@@ -23,6 +26,7 @@ class _StroopGameScreenState extends State<StroopGameScreen> {
   int timeLeft = 30;
   Timer? timer;
   bool isGameOver = false;
+  bool _showSetup = true;
 
   @override
   void didChangeDependencies() {
@@ -50,6 +54,7 @@ class _StroopGameScreenState extends State<StroopGameScreen> {
 
   void _startNewGame() {
     setState(() {
+      _showSetup = false;
       score = 0;
       timeLeft = 30;
       isGameOver = false;
@@ -105,6 +110,25 @@ class _StroopGameScreenState extends State<StroopGameScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final isLight = theme.brightness == Brightness.light;
+    final primary = theme.colorScheme.primary;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primary,
+        title: l10n.brainReflexStroop,
+        description: l10n.pickInkColor,
+        icon: Icons.psychology,
+        titleGradient: const [Color(0xFFEC4899), Color(0xFF8B5CF6)],
+        startLabel: l10n.startGame,
+        onStart: _startNewGame,
+        settings: const [],
+      );
+    }
+
     if (isGameOver) {
       return _buildGameOver(l10n);
     }
@@ -176,28 +200,24 @@ class _StroopGameScreenState extends State<StroopGameScreen> {
           ),
           Padding(
             padding: const EdgeInsets.all(24.0),
-            child: Wrap(
+            child: GameChoiceGrid<String>(
+              options: colorData
+                  .map((data) => ChoiceOption<String>(
+                        value: data['name'] as String,
+                        label: data['name'] as String,
+                        color: data['color'] as Color,
+                      ))
+                  .toList(),
+              onSelected: (name) {
+                final picked = colorData.firstWhere((d) => d['name'] == name);
+                _checkAnswer(picked);
+              },
+              columns: 3,
+              childAspectRatio: 1.8,
               spacing: 12,
               runSpacing: 12,
-              alignment: WrapAlignment.center,
-              children: colorData.map((data) {
-                return SizedBox(
-                  width: (min(MediaQuery.of(context).size.width, 450.0) - 72) / 3,
-                  height: 60,
-                  child: ElevatedButton(
-                    onPressed: () => _checkAnswer(data),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: data['color'],
-                      foregroundColor: data['color'] == Colors.white ? Colors.black : Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                    ),
-                    child: Text(
-                      data['name'],
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                );
-              }).toList(),
+              isLight: Theme.of(context).brightness == Brightness.light,
+              primary: Theme.of(context).colorScheme.primary,
             ),
           ),
             ],

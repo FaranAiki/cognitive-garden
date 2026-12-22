@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class MazeCell {
   final int r;
@@ -24,6 +26,7 @@ class MazeGameScreen extends StatefulWidget {
 }
 
 class _MazeGameScreenState extends State<MazeGameScreen> with SingleTickerProviderStateMixin {
+  bool _showSetup = true;
   int gridSize = 5;
   bool suddenDeath = false;
   bool memorizationMode = false;
@@ -99,6 +102,8 @@ class _MazeGameScreenState extends State<MazeGameScreen> with SingleTickerProvid
       });
     });
   }
+
+  void _startGame(){ setState(()=>_showSetup=false); _generateNewMaze(); }
 
   void _generateNewMaze() {
     setState(() {
@@ -263,6 +268,22 @@ class _MazeGameScreenState extends State<MazeGameScreen> with SingleTickerProvid
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: (theme.brightness == Brightness.light),
+        primary: theme.colorScheme.primary,
+        title: l10n.mazeGame,
+        description: l10n.mazeGameDesc,
+        icon: Icons.terrain,
+        titleGradient: const [Color(0xFF10B981), Color(0xFF38BDF8)],
+        startLabel: l10n.startGame,
+        onStart: _startGame,
+        settings: const [],
+      );
+    }
+
 
     return Scaffold(
       appBar: AppBar(

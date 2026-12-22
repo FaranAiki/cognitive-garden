@@ -3,6 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class BaseDecoderScreen extends StatefulWidget {
   const BaseDecoderScreen({super.key});
@@ -264,112 +267,44 @@ class _BaseDecoderScreenState extends State<BaseDecoderScreen> with SingleTicker
   }
 
   Widget _buildSetup(BuildContext context, AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.baseDecoder),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-      ),
-      body: Container(
-        decoration: _bgDecoration(isLight),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  ShaderMask(
-                    shaderCallback: (b) => const LinearGradient(
-                      colors: [Color(0xFF38BDF8), Color(0xFF818CF8)],
-                    ).createShader(b),
-                    child: Text(
-                      l10n.baseDecoder,
-                      style: theme.textTheme.displaySmall?.copyWith(
-                        fontWeight: FontWeight.w900,
-                        color: Colors.white,
-                        fontFamily: 'monospace',
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.baseDecoderDesc,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: isLight ? Colors.black54 : Colors.white54,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 24),
-
-                  // Option Card 1: Conversion Direction
-                  _buildGlassCard(
-                    isLight: isLight,
-                    primary: primary,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l10n.baseDecoderMode, style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-                        const SizedBox(height: 12),
-                        Row(
-                          children: [
-                            _modeButton('X → 10', BaseDecoderDirection.baseToDecimal, theme, primary),
-                            const SizedBox(width: 8),
-                            _modeButton('10 → X', BaseDecoderDirection.decimalToBase, theme, primary),
-                            const SizedBox(width: 8),
-                            _modeButton(l10n.mixed, BaseDecoderDirection.mixed, theme, primary),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-
-                  // Option Card 2: Select Bases
-                  _buildGlassCard(
-                    isLight: isLight,
-                    primary: primary,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l10n.baseDecoderSelectBase, style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-                        const SizedBox(height: 12),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: [
-                            _baseButton('Base 2', ActiveBase.binary, theme, primary),
-                            _baseButton('Base 8', ActiveBase.octal, theme, primary),
-                            _baseButton('Base 16', ActiveBase.hexadecimal, theme, primary),
-                            _baseButton(l10n.mixed, ActiveBase.mixed, theme, primary),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-
-                  SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: ElevatedButton.icon(
-                      onPressed: _startGame,
-                      icon: const Icon(Icons.code),
-                      label: Text(l10n.startGame, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: primary,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+    return GameScaffold.setupScaffold(
+      context: context,
+      theme: theme,
+      isLight: isLight,
+      primary: primary,
+      title: l10n.baseDecoder,
+      description: l10n.baseDecoderDesc,
+      icon: Icons.code,
+      titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+      startLabel: l10n.startGame,
+      onStart: _startGame,
+      maxWidth: 520,
+      settings: [
+        GameSettingsWidgets.sectionLabel(theme, primary, l10n.baseDecoderMode, icon: Icons.swap_horiz),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            _modeButton('X → 10', BaseDecoderDirection.baseToDecimal, theme, primary),
+            const SizedBox(width: 8),
+            _modeButton('10 → X', BaseDecoderDirection.decimalToBase, theme, primary),
+            const SizedBox(width: 8),
+            _modeButton(l10n.mixed, BaseDecoderDirection.mixed, theme, primary),
+          ],
         ),
-      ),
+        const SizedBox(height: 16),
+        GameSettingsWidgets.sectionLabel(theme, primary, l10n.baseDecoderSelectBase, icon: Icons.numbers),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            _baseButton('Base 2', ActiveBase.binary, theme, primary),
+            _baseButton('Base 8', ActiveBase.octal, theme, primary),
+            _baseButton('Base 16', ActiveBase.hexadecimal, theme, primary),
+            _baseButton(l10n.mixed, ActiveBase.mixed, theme, primary),
+          ],
+        ),
+      ],
     );
   }
 
@@ -535,40 +470,18 @@ class _BaseDecoderScreenState extends State<BaseDecoderScreen> with SingleTicker
                   const SizedBox(height: 28),
 
                   // Options
-                  GridView.count(
-                    crossAxisCount: 2,
-                    shrinkWrap: true,
-                    crossAxisSpacing: 12,
-                    mainAxisSpacing: 12,
+                  GameChoiceGrid<String>(
+                    options: options.map((opt) => ChoiceOption<String>(value: opt, label: opt)).toList(),
+                    selectedValue: selectedAnswer,
+                    correctValue: correctAnswer,
+                    showFeedback: showFeedback,
+                    onSelected: _handleAnswer,
+                    columns: 2,
                     childAspectRatio: 2.0,
-                    physics: const NeverScrollableScrollPhysics(),
-                    children: options.map((opt) {
-                      return GestureDetector(
-                        onTap: showFeedback ? null : () => _handleAnswer(opt),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          decoration: BoxDecoration(
-                            color: _optionColor(opt, isLight, primary),
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: _optionBorderColor(opt, isLight, primary), width: 1.5),
-                          ),
-                          child: Center(
-                            child: Text(
-                              opt,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                fontFamily: 'monospace',
-                                fontWeight: FontWeight.bold,
-                                color: showFeedback && opt == correctAnswer
-                                    ? Colors.greenAccent
-                                    : (showFeedback && opt == selectedAnswer && !feedbackCorrect
-                                        ? Colors.redAccent
-                                        : (isLight ? Colors.black87 : Colors.white)),
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    }).toList(),
+                    spacing: 12,
+                    runSpacing: 12,
+                    isLight: isLight,
+                    primary: primary,
                   ),
                 ],
               ),

@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class OperatorGameScreen extends StatefulWidget {
   const OperatorGameScreen({super.key});
@@ -16,6 +18,7 @@ class _OperatorGameScreenState extends State<OperatorGameScreen> with SingleTick
   int timeLeft = 30;
   Timer? gameTimer;
   bool isGameOver = false;
+  bool _showSetup = true;
 
   // Settings
   int numOperations = 1; // can be 1, 2, or 3
@@ -41,8 +44,6 @@ class _OperatorGameScreenState extends State<OperatorGameScreen> with SingleTick
       vsync: this,
     );
     _fadeAnimation = CurvedAnimation(parent: _fadeController, curve: Curves.easeOut);
-    
-    _startNewGame();
   }
 
   @override
@@ -54,6 +55,7 @@ class _OperatorGameScreenState extends State<OperatorGameScreen> with SingleTick
 
   void _startNewGame() {
     setState(() {
+      _showSetup = false;
       score = 0;
       timeLeft = 30;
       isGameOver = false;
@@ -280,6 +282,22 @@ class _OperatorGameScreenState extends State<OperatorGameScreen> with SingleTick
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
     final primaryColor = theme.colorScheme.primary;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primaryColor,
+        title: l10n.operatorGame,
+        description: l10n.operatorGameDesc,
+        icon: Icons.calculate,
+        titleGradient: const [Color(0xFF38BDF8), Color(0xFF10B981)],
+        startLabel: l10n.startGame,
+        onStart: _startNewGame,
+        settings: const [],
+      );
+    }
+
 
     if (isGameOver) {
       return Scaffold(

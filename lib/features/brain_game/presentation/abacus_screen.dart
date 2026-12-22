@@ -3,6 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 
 enum AbacusGameMode {
@@ -22,6 +25,7 @@ class _AbacusScreenState extends State<AbacusScreen> {
   int timeLeft = 60;
   Timer? gameTimer;
   bool isGameOver = false;
+  bool _showSetup = true;
 
   int columnCount = 5;
   AbacusGameMode mode = AbacusGameMode.abacusToNumber;
@@ -35,7 +39,7 @@ class _AbacusScreenState extends State<AbacusScreen> {
   @override
   void initState() {
     super.initState();
-    _startNewGame();
+
   }
 
   @override
@@ -46,6 +50,7 @@ class _AbacusScreenState extends State<AbacusScreen> {
 
   void _startNewGame() {
     setState(() {
+      _showSetup = false;
       score = 0;
       timeLeft = 60;
       isGameOver = false;
@@ -126,11 +131,13 @@ class _AbacusScreenState extends State<AbacusScreen> {
     SoundFontService.instance.playClick();
     final l10n = AppLocalizations.of(context)!;
     setState(() {
-      if (val == l10n.deleteKey) {
+      final isDelete = val == l10n.deleteKey || val == '⌫' || val == 'DEL';
+      final isEnter = val == l10n.enterKey || val == 'ENTER';
+      if (isDelete) {
         if (userInput.isNotEmpty) {
           userInput = userInput.substring(0, userInput.length - 1);
         }
-      } else if (val == l10n.enterKey) {
+      } else if (isEnter) {
         if (userInput.isEmpty) return;
         int parsed = int.tryParse(userInput) ?? -1;
         if (parsed == targetNumber) {
@@ -231,6 +238,22 @@ class _AbacusScreenState extends State<AbacusScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: (theme.brightness == Brightness.light),
+        primary: theme.colorScheme.primary,
+        title: l10n.abacusGame,
+        description: l10n.abacusGame,
+        icon: Icons.calculate,
+        titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+        startLabel: l10n.startGame,
+        onStart: _startNewGame,
+        settings: const [],
+      );
+    }
+
 
     if (isGameOver) {
       return Scaffold(
@@ -385,20 +408,13 @@ class _AbacusScreenState extends State<AbacusScreen> {
               else
                 Padding(
                   padding: const EdgeInsets.all(24.0),
-                  child: GridView.count(
-                    crossAxisCount: 3,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    mainAxisSpacing: 12,
-                    crossAxisSpacing: 12,
-                    childAspectRatio: 2,
-                    children: [
-                      for (int i = 1; i <= 9; i++)
-                        _buildNumButton(i.toString(), theme),
-                      _buildNumButton(l10n.deleteKey, theme, color: Colors.redAccent),
-                      _buildNumButton("0", theme),
-                      _buildNumButton(l10n.enterKey, theme, color: const Color(0xFF38BDF8)),
-                    ],
+                  child: GameNumpad(
+                    onKeyTap: _onNumberPadTap,
+                    onSubmit: () => _onNumberPadTap(l10n.enterKey),
+                    submitLabel: l10n.submit,
+                    isLight: theme.brightness == Brightness.light,
+                    primary: const Color(0xFF38BDF8),
+                    showMinus: false,
                   ),
                 ),
             ],
@@ -408,25 +424,6 @@ class _AbacusScreenState extends State<AbacusScreen> {
     );
   }
 
-  Widget _buildNumButton(String label, ThemeData theme, {Color? color}) {
-    return Material(
-      color: color ?? (theme.brightness == Brightness.light ? Colors.grey.shade200 : const Color(0xFF334155)),
-      borderRadius: BorderRadius.circular(12),
-      child: InkWell(
-        onTap: () => _onNumberPadTap(label),
-        borderRadius: BorderRadius.circular(12),
-        child: Center(
-          child: Text(
-            label,
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.bold,
-              color: color != null ? Colors.white : (theme.brightness == Brightness.light ? Colors.black : Colors.white),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 class _AbacusColumnWidget extends StatelessWidget {

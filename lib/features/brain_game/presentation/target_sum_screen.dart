@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class TargetSumScreen extends StatefulWidget {
   const TargetSumScreen({super.key});
@@ -17,6 +19,7 @@ class _TargetSumScreenState extends State<TargetSumScreen> {
   int timeLeft = 60;
   Timer? gameTimer;
   bool isGameOver = false;
+  bool _showSetup = true;
 
   int targetSum = 0;
   List<int> gridNumbers = [];
@@ -28,7 +31,6 @@ class _TargetSumScreenState extends State<TargetSumScreen> {
   @override
   void initState() {
     super.initState();
-    _startNewGame();
   }
 
   @override
@@ -38,10 +40,12 @@ class _TargetSumScreenState extends State<TargetSumScreen> {
   }
 
   void _startNewGame() {
+    gameTimer?.cancel();
     setState(() {
       score = 0;
       timeLeft = 60;
       isGameOver = false;
+      _showSetup = false;
       _generateBoard();
     });
     
@@ -128,6 +132,22 @@ class _TargetSumScreenState extends State<TargetSumScreen> {
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
     final primaryColor = theme.colorScheme.primary;
+
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primaryColor,
+        title: l10n.targetSum,
+        description: l10n.targetSumDesc,
+        icon: Icons.calculate_outlined,
+        titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+        startLabel: l10n.startGame,
+        onStart: _startNewGame,
+        settings: const [],
+      );
+    }
 
     if (isGameOver) {
       return Scaffold(

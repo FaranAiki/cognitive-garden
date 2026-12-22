@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:vector_math/vector_math_64.dart' as v;
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class DiceGameScreen extends StatefulWidget {
   const DiceGameScreen({super.key});
@@ -25,12 +27,14 @@ class _DiceGameScreenState extends State<DiceGameScreen> {
   bool submitted = false;
   bool isCorrect = false;
   int score = 0;
+  bool _showSetup = true;
 
   @override
   void initState() {
     super.initState();
-    _generateLevel();
   }
+
+  void _startGame(){ setState(()=>_showSetup=false); _generateLevel(); }
 
   void _generateLevel() {
     setState(() {
@@ -132,6 +136,22 @@ class _DiceGameScreenState extends State<DiceGameScreen> {
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
     final primaryColor = theme.colorScheme.primary;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primaryColor,
+        title: l10n.diceGame,
+        description: l10n.diceGameDesc,
+        icon: Icons.casino,
+        titleGradient: const [Color(0xFFF59E0B), Color(0xFF38BDF8)],
+        startLabel: l10n.startGame,
+        onStart: _startGame,
+        settings: const [],
+      );
+    }
+
 
     return Scaffold(
       appBar: AppBar(

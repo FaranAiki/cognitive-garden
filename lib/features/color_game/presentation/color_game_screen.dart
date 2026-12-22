@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 enum ColorGameMode { rgb, cmyk, ryb }
 
@@ -24,11 +26,16 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen> {
 
   bool showTargetHex = false;
   bool showUserPreview = true;
+  bool _showSetup = true;
 
   @override
   void initState() {
     super.initState();
     _generateNewColor();
+  }
+
+  void _beginGame() {
+    setState(() => _showSetup = false);
   }
 
   void _generateNewColor() {
@@ -101,11 +108,35 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final isLight = theme.brightness == Brightness.light;
+    final primary = theme.colorScheme.primary;
+    final title = widget.mode == ColorGameMode.rgb
+        ? l10n.tebakHexRgb
+        : widget.mode == ColorGameMode.ryb
+            ? l10n.tebakHexRyb
+            : l10n.tebakHexCmyk;
     final userColor = widget.mode == ColorGameMode.rgb 
         ? Color.fromARGB(255, r.toInt(), g.toInt(), b.toInt())
         : widget.mode == ColorGameMode.ryb
             ? _rybToColor(ryb_r, ryb_y, ryb_b)
             : _cmykToColor(c, m, y, k);
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: (theme.brightness == Brightness.light),
+        primary: theme.colorScheme.primary,
+        title: (widget.mode==ColorGameMode.rgb?l10n.tebakHexRgb:widget.mode==ColorGameMode.ryb?l10n.tebakHexRyb:l10n.tebakHexCmyk),
+        description: l10n.visualGames,
+        icon: Icons.palette,
+        titleGradient: const [Color(0xFFEC4899), Color(0xFFF59E0B)],
+        startLabel: l10n.startGame,
+        onStart: _beginGame,
+        settings: const [],
+      );
+    }
+
 
     return Scaffold(
       appBar: AppBar(

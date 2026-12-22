@@ -5,6 +5,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
 
 class IntervalInfo {
   final int semitones;
@@ -452,45 +453,27 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
                   const SizedBox(height: 48),
 
                   // Option buttons
-                  GridView.count(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 16,
-                    crossAxisSpacing: 16,
+                  GameChoiceGrid<int>(
+                    options: options
+                        .map((opt) => ChoiceOption<int>(
+                              value: opt.semitones,
+                              label: _getIntervalName(opt, l10n),
+                            ))
+                        .toList(),
+                    selectedValue: selectedOption?.semitones,
+                    correctValue: correctIntervalInfo.semitones,
+                    showFeedback: isCorrect != null,
+                    onSelected: (semi) {
+                      final opt = options.firstWhere((o) => o.semitones == semi);
+                      _checkAnswer(opt);
+                    },
+                    columns: 2,
                     childAspectRatio: 2.2,
-                    children: options.map((opt) {
-                      final isSelected = selectedOption == opt;
-                      Color? buttonColor;
-                      if (isSelected) {
-                        buttonColor = isCorrect! ? const Color(0xFF10B981) : const Color(0xFFF43F5E);
-                      } else if (isCorrect != null && opt.semitones == correctIntervalInfo.semitones) {
-                        buttonColor = const Color(0xFF10B981).withOpacity(0.4);
-                      }
-
-                      return ElevatedButton(
-                        onPressed: isPlaying ? null : () => _checkAnswer(opt),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: buttonColor ?? Colors.white.withOpacity(0.04),
-                          foregroundColor: Colors.white,
-                          side: BorderSide(
-                            color: buttonColor != null 
-                              ? buttonColor.withOpacity(0.8) 
-                              : neonBlue.withOpacity(0.15),
-                            width: 1.5,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          elevation: 0,
-                        ),
-                        child: Text(
-                          _getIntervalName(opt, l10n),
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-                        ),
-                      );
-                    }).toList(),
+                    spacing: 16,
+                    runSpacing: 16,
+                    isLight: false,
+                    primary: neonBlue,
+                    disabled: isPlaying,
                   ),
                   
                   const SizedBox(height: 36),

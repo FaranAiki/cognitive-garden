@@ -2,6 +2,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class PatternMatrixScreen extends StatefulWidget {
   const PatternMatrixScreen({super.key});
@@ -30,6 +32,7 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
   static const _colors = [Color(0xFF38BDF8), Color(0xFFF472B6), Color(0xFFFACC15), Color(0xFF34D399)];
 
   int score = 0;
+  bool _showSetup = true;
   int lives = 3;
   int round = 0;
   late _Puzzle puzzle;
@@ -112,6 +115,8 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
 
   bool _gameOver = false;
 
+  void _startGame(){ setState(()=>_showSetup=false); _showGameOver(); }
+
   void _showGameOver() {
     setState(() => _gameOver = true);
   }
@@ -122,6 +127,22 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
     final primary = theme.colorScheme.primary;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primary,
+        title: l10n.patternMatrix,
+        description: l10n.patternMatrixDesc,
+        icon: Icons.grid_on,
+        titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+        startLabel: l10n.startGame,
+        onStart: _startGame,
+        settings: const [],
+      );
+    }
+
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.patternMatrix), backgroundColor: Colors.transparent, elevation: 0, actions: [

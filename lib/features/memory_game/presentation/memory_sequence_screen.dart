@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 
 enum GameSpeed {
@@ -52,6 +54,7 @@ class _MemorySequenceScreenState extends State<MemorySequenceScreen> {
   List<int> userSequence = [];
   bool isShowingSequence = false;
   bool isGameOver = false;
+  bool _showSetup = true;
   int? currentlyLit;
   bool _interruptSequence = false;
 
@@ -64,7 +67,7 @@ class _MemorySequenceScreenState extends State<MemorySequenceScreen> {
     super.initState();
     _audioPlayer = AudioPlayer();
     _updateColors();
-    _startNewGame();
+
   }
 
   @override
@@ -81,6 +84,7 @@ class _MemorySequenceScreenState extends State<MemorySequenceScreen> {
 
   void _startNewGame() {
     setState(() {
+      _showSetup = false;
       sequence = [];
       userSequence = [];
       isGameOver = false;
@@ -265,7 +269,26 @@ class _MemorySequenceScreenState extends State<MemorySequenceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isLight = theme.brightness == Brightness.light;
+    final primary = theme.colorScheme.primary;
     final l10n = AppLocalizations.of(context)!;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primary,
+        title: l10n.memorySequence,
+        description: l10n.memorySequence,
+        icon: Icons.memory,
+        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        startLabel: l10n.startGame,
+        onStart: _startNewGame,
+        settings: const [],
+      );
+    }
+
 
     if (isGameOver) {
       return _buildGameOver(l10n);

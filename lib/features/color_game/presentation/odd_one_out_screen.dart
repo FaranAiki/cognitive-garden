@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class OddOneOutScreen extends StatefulWidget {
   const OddOneOutScreen({super.key});
@@ -18,6 +20,7 @@ class _OddOneOutScreenState extends State<OddOneOutScreen> with SingleTickerProv
   double timeLeft = 15.0;
   Timer? gameTimer;
   bool isGameOver = false;
+  bool _showSetup = true;
   int highScore = 0;
 
   late Color baseColor;
@@ -54,6 +57,7 @@ class _OddOneOutScreenState extends State<OddOneOutScreen> with SingleTickerProv
   }
 
   void _startNewGame() {
+    _showSetup = false;
     setState(() {
       score = 0;
       currentLevel = 1;
@@ -193,6 +197,22 @@ class _OddOneOutScreenState extends State<OddOneOutScreen> with SingleTickerProv
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
+
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: theme.colorScheme.primary,
+        title: l10n.oddOneOut,
+        description: l10n.oddOneOutDesc,
+        icon: Icons.visibility,
+        titleGradient: const [Color(0xFF22C55E), Color(0xFF06B6D4)],
+        startLabel: l10n.startGame,
+        onStart: _startNewGame,
+        settings: const [],
+      );
+    }
     final primaryColor = const Color(0xFF38BDF8); // neon blue
 
     return Scaffold(
@@ -345,7 +365,7 @@ class _OddOneOutScreenState extends State<OddOneOutScreen> with SingleTickerProv
                     const SizedBox(height: 48),
 
                     // Game Over Screen inside same layout
-                    if (isGameOver) ...[
+                                        if (isGameOver) ...[
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(24),

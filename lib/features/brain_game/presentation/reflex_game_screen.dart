@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 
 enum TapAction { left, right }
@@ -27,6 +29,7 @@ class _ReflexGameScreenState extends State<ReflexGameScreen> with TickerProvider
   int timeLeft = 20;
   Timer? gameTimer;
   bool isGameOver = false;
+  bool _showSetup = true;
   
   int activeTileIndex = -1;
   TapAction requiredAction = TapAction.left;
@@ -61,7 +64,6 @@ class _ReflexGameScreenState extends State<ReflexGameScreen> with TickerProvider
     _tapAnimations = _tapControllers.map((controller) {
       return Tween<double>(begin: 1.0, end: 0.9).animate(controller);
     }).toList();
-    _startNewGame();
   }
 
   @override
@@ -92,6 +94,7 @@ class _ReflexGameScreenState extends State<ReflexGameScreen> with TickerProvider
 
   void _startNewGame() {
     setState(() {
+      _showSetup = false;
       score = 0;
       timeLeft = 20;
       isGameOver = false;
@@ -234,6 +237,22 @@ class _ReflexGameScreenState extends State<ReflexGameScreen> with TickerProvider
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
     final primaryColor = theme.colorScheme.primary;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primaryColor,
+        title: l10n.reflexGame,
+        description: l10n.reflexGameDesc,
+        icon: Icons.grid_view_rounded,
+        titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+        startLabel: l10n.startGame,
+        onStart: _startNewGame,
+        settings: const [],
+      );
+    }
+
 
     if (isGameOver) {
       return Scaffold(

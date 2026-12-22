@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 
 class SimonSaysScreen extends StatefulWidget {
@@ -15,6 +17,7 @@ class SimonSaysScreen extends StatefulWidget {
 class _SimonSaysScreenState extends State<SimonSaysScreen> {
   int score = 0;
   bool isGameOver = false;
+  bool _showSetup = true;
   bool isPlayingSequence = false;
   
   List<int> sequence = [];
@@ -54,6 +57,7 @@ class _SimonSaysScreenState extends State<SimonSaysScreen> {
   void _startNewGame() {
     trickTimer?.cancel();
     setState(() {
+      _showSetup = false;
       score = 0;
       isGameOver = false;
       sequence.clear();
@@ -187,6 +191,22 @@ class _SimonSaysScreenState extends State<SimonSaysScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: (theme.brightness == Brightness.light),
+        primary: theme.colorScheme.primary,
+        title: l10n.simonSays,
+        description: l10n.simonSays,
+        icon: Icons.lightbulb,
+        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        startLabel: l10n.startGame,
+        onStart: _startNewGame,
+        settings: const [],
+      );
+    }
+
     
     if (isGameOver) {
       return Scaffold(

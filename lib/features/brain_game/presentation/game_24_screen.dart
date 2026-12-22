@@ -3,6 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
 
 class Game24Screen extends StatefulWidget {
   const Game24Screen({super.key});
@@ -34,11 +37,11 @@ class _Game24ScreenState extends State<Game24Screen> {
   int timeLeft = 60;
   Timer? gameTimer;
   bool isGameOver = false;
+  bool _showSetup = true;
 
   @override
   void initState() {
     super.initState();
-    _startNewGame();
   }
 
   @override
@@ -49,6 +52,7 @@ class _Game24ScreenState extends State<Game24Screen> {
 
   void _startNewGame() {
     setState(() {
+      _showSetup = false;
       score = 0;
       puzzlesSolved = 0;
       isGameOver = false;
@@ -281,6 +285,22 @@ class _Game24ScreenState extends State<Game24Screen> {
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
     final primaryColor = theme.colorScheme.primary;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primaryColor,
+        title: l10n.game24,
+        description: l10n.game24Desc,
+        icon: Icons.calculate_outlined,
+        titleGradient: const [Color(0xFFF59E0B), Color(0xFFEF4444)],
+        startLabel: l10n.startGame,
+        onStart: _startNewGame,
+        settings: const [],
+      );
+    }
+
 
     if (isGameOver) {
       return Scaffold(
@@ -415,50 +435,15 @@ class _Game24ScreenState extends State<Game24Screen> {
                 
                 // Choice Buttons or Explanation
                 if (!hasAnswered) ...[
-                  Row(
-                    children: [
-                      Expanded(
-                        child: SizedBox(
-                          height: 70,
-                          child: ElevatedButton(
-                            onPressed: () => _onAnswer(true),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.green.shade700,
-                              foregroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              elevation: 0,
-                            ),
-                            child: Text(
-                              l10n.game24Yes,
-                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: SizedBox(
-                          height: 70,
-                          child: ElevatedButton(
-                            onPressed: () => _onAnswer(false),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.red.shade700,
-                              foregroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              elevation: 0,
-                            ),
-                            child: Text(
-                              l10n.game24No,
-                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                        ),
-                      ),
+                  GameChoiceRow<bool>(
+                    options: [
+                      ChoiceOption<bool>(value: true, label: l10n.game24Yes, icon: Icons.check_circle_outline),
+                      ChoiceOption<bool>(value: false, label: l10n.game24No, icon: Icons.cancel_outlined),
                     ],
+                    onSelected: _onAnswer,
+                    isLight: isLight,
+                    primary: primaryColor,
+                    height: 70,
                   ),
                 ] else ...[
                   // Feedback block

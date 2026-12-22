@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 import 'package:flutter/services.dart';
 
@@ -16,6 +18,7 @@ class ReactionTimeScreen extends StatefulWidget {
 }
 
 class _ReactionTimeScreenState extends State<ReactionTimeScreen> {
+  bool _showSetup = true;
   ReactionState _state = ReactionState.waiting;
   
   Timer? _waitTimer;
@@ -30,7 +33,7 @@ class _ReactionTimeScreenState extends State<ReactionTimeScreen> {
   @override
   void initState() {
     super.initState();
-    _startAttempt();
+    // _startAttempt(); // settings-first
   }
 
   @override
@@ -38,6 +41,8 @@ class _ReactionTimeScreenState extends State<ReactionTimeScreen> {
     _waitTimer?.cancel();
     super.dispose();
   }
+
+  void _startGame(){ setState(()=>_showSetup=false); _startAttempt(); }
 
   void _startAttempt() {
     setState(() {
@@ -100,6 +105,22 @@ class _ReactionTimeScreenState extends State<ReactionTimeScreen> {
     
     if (_currentAttempt >= _maxAttempts && _state == ReactionState.tapped) {
       int avg = _reactionTimes.reduce((a, b) => a + b) ~/ _reactionTimes.length;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: (theme.brightness == Brightness.light),
+        primary: theme.colorScheme.primary,
+        title: l10n.reactionTime,
+        description: l10n.reactionTimeDesc,
+        icon: Icons.timer,
+        titleGradient: const [Color(0xFFF97316), Color(0xFFEF4444)],
+        startLabel: l10n.startGame,
+        onStart: _startGame,
+        settings: const [],
+      );
+    }
+
       return Scaffold(
         body: Center(
           child: ConstrainedBox(

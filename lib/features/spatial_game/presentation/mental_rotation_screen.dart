@@ -28,6 +28,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
   ];
 
   int score = 0;
+  bool _showSetup = true;
   int lives = 3;
   int round = 0;
   late List<Offset> target;
@@ -72,6 +73,11 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
     var r = _normalize(pts);
     for (int i = 0; i < times % 4; i++) { r = _rotate90(r); }
     return r;
+  }
+
+  void _startGame() {
+    setState(() => _showSetup = false);
+    _newRound();
   }
 
   void _newRound() {

@@ -45,6 +45,7 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
 
   // Game state
   int score = 0;
+  bool _showSetup = true;
   int lives = 3;
   int round = 1;
   int colorCount = 5;
@@ -79,6 +80,7 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
   }
 
   void _startRound({bool newSequence = true}) {
+    _showSetup = false;
     _timer?.cancel();
     final count = colorCount.clamp(3, _palette.length).toInt();
     if (newSequence || sequence.isEmpty || sequence.length != count) {
@@ -250,6 +252,22 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
     final primary = theme.colorScheme.primary;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primary,
+        title: l10n.colorOrderMemory,
+        description: l10n.colorOrderMemoryDesc,
+        icon: Icons.palette_outlined,
+        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        startLabel: l10n.startGame,
+        onStart: _startRound,
+        settings: const [],
+      );
+    }
+
 
     return Scaffold(
       appBar: AppBar(

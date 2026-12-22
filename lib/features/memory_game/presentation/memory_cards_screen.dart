@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class MemoryCardsScreen extends StatefulWidget {
   const MemoryCardsScreen({super.key});
@@ -12,6 +14,7 @@ class MemoryCardsScreen extends StatefulWidget {
 }
 
 class _MemoryCardsScreenState extends State<MemoryCardsScreen> {
+  bool _showSetup = true;
   int gridSize = 4; // 4x4
   late List<int> cards; // pair ids
   late List<bool> revealed;
@@ -35,7 +38,7 @@ class _MemoryCardsScreenState extends State<MemoryCardsScreen> {
   @override
   void initState() {
     super.initState();
-    _setup();
+    // _setup(); // settings-first
   }
 
   @override
@@ -45,6 +48,7 @@ class _MemoryCardsScreenState extends State<MemoryCardsScreen> {
   }
 
   void _setup() {
+    _showSetup = false;
     final total = gridSize * gridSize;
     final pairCount = total ~/ 2;
     final ids = List<int>.generate(pairCount, (i) => i % _icons.length);
@@ -134,6 +138,22 @@ class _MemoryCardsScreenState extends State<MemoryCardsScreen> {
     final isLight = theme.brightness == Brightness.light;
     final primary = theme.colorScheme.primary;
     final totalPairs = cards.length ~/ 2;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primary,
+        title: l10n.memorySequence,
+        description: l10n.memorySequenceDesc,
+        icon: Icons.style,
+        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        startLabel: l10n.startGame,
+        onStart: _setup,
+        settings: const [],
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(title: Text(l10n.memoryCards), backgroundColor: Colors.transparent, elevation: 0, actions: [
         IconButton(icon: const Icon(Icons.refresh), onPressed: () => setState(_setup)),

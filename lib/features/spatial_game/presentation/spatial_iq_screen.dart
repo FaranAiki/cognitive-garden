@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:vector_math/vector_math_64.dart' as v;
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class SpatialIqScreen extends StatefulWidget {
   const SpatialIqScreen({super.key});
@@ -25,12 +27,14 @@ class _SpatialIqScreenState extends State<SpatialIqScreen> {
   bool enableRotation = false;
   bool showGrid = false;
   int score = 0;
+  bool _showSetup = true;
 
   @override
   void initState() {
     super.initState();
-    _generateLevel();
   }
+
+  void _startGame(){ setState(()=>_showSetup=false); _generateLevel(); }
 
   void _generateLevel() {
     setState(() {
@@ -182,6 +186,25 @@ class _SpatialIqScreenState extends State<SpatialIqScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final isLight = theme.brightness == Brightness.light;
+    final primary = theme.colorScheme.primary;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: (theme.brightness == Brightness.light),
+        primary: theme.colorScheme.primary,
+        title: l10n.spatialIq,
+        description: l10n.spatialIqDesc,
+        icon: Icons.extension,
+        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        startLabel: l10n.startGame,
+        onStart: _startGame,
+        settings: const [],
+      );
+    }
+
 
     return Scaffold(
       appBar: AppBar(

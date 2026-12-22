@@ -3,6 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
 
 class PrimeFactorScreen extends StatefulWidget {
   const PrimeFactorScreen({super.key});
@@ -268,102 +271,32 @@ class _PrimeFactorScreenState extends State<PrimeFactorScreen> with TickerProvid
   }
 
   Widget _buildSetup(BuildContext context, AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.primeFactor),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-      ),
-      body: Container(
-        decoration: _bgDecoration(isLight),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  ShaderMask(
-                    shaderCallback: (b) => const LinearGradient(
-                      colors: [Color(0xFF38BDF8), Color(0xFF818CF8)],
-                    ).createShader(b),
-                    child: Text(
-                      l10n.primeFactor,
-                      style: theme.textTheme.displaySmall?.copyWith(
-                        fontWeight: FontWeight.w900,
-                        color: Colors.white,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.primeFactorDesc,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: isLight ? Colors.black54 : Colors.white54,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 32),
-
-                  // Allowed Primes Slider Card
-                  _buildGlassCard(
-                    isLight: isLight,
-                    primary: primary,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              l10n.primeFactorMaxPrime,
-                              style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold),
-                            ),
-                            Text(
-                              l10n.primesCountLabel(primeCountOption.round()),
-                              style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold, color: primary),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 16),
-                        Slider(
-                          value: primeCountOption,
-                          min: 4,
-                          max: 40,
-                          divisions: 36,
-                          activeColor: primary,
-                          onChanged: (val) {
-                            setState(() {
-                              primeCountOption = val;
-                            });
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 40),
-
-                  SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: ElevatedButton.icon(
-                      onPressed: _startGame,
-                      icon: const Icon(Icons.calculate),
-                      label: Text(l10n.primeFactorStart, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: primary,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+    return GameScaffold.setupScaffold(
+      context: context,
+      theme: theme,
+      isLight: isLight,
+      primary: primary,
+      title: l10n.primeFactor,
+      description: l10n.primeFactorDesc,
+      icon: Icons.calculate,
+      titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+      startLabel: l10n.primeFactorStart,
+      onStart: _startGame,
+      maxWidth: 520,
+      settings: [
+        GameSettingsWidgets.sliderTile(
+          theme: theme,
+          isLight: isLight,
+          primary: primary,
+          label: l10n.primeFactorMaxPrime,
+          value: primeCountOption,
+          min: 4,
+          max: 40,
+          divisions: 36,
+          displayValue: l10n.primesCountLabel(primeCountOption.round()),
+          onChanged: (v) => setState(() => primeCountOption = v),
         ),
-      ),
+      ],
     );
   }
 

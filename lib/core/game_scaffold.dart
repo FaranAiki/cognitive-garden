@@ -170,6 +170,93 @@ class GameScaffold {
     );
   }
 
+
+  /// Full setup screen (scaffold + appBar + background + setupShell).
+  /// Use this as the first screen of every game so settings are always shown before play.
+  static Widget setupScaffold({
+    required BuildContext context,
+    required ThemeData theme,
+    required bool isLight,
+    required Color primary,
+    required String title,
+    required String description,
+    required IconData icon,
+    required List<Color> titleGradient,
+    required String startLabel,
+    required VoidCallback onStart,
+    List<Widget> settings = const [],
+    List<Widget> extra = const [],
+    String? howToTitle,
+    String? howToBody,
+    double maxWidth = 560,
+    String? settingsTooltip,
+  }) {
+    final l10nTitle = title;
+    return Scaffold(
+      appBar: appBar(title: l10nTitle, settingsTooltip: settingsTooltip),
+      body: Container(
+        decoration: background(isLight),
+        child: SafeArea(
+          child: constrained(
+            maxWidth: maxWidth,
+            child: setupShell(
+              theme: theme,
+              isLight: isLight,
+              primary: primary,
+              title: title,
+              description: description,
+              icon: icon,
+              titleGradient: titleGradient,
+              startLabel: startLabel,
+              onStart: onStart,
+              settings: settings,
+              extra: extra,
+              howToTitle: howToTitle,
+              howToBody: howToBody,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Simple gate state helper: build this when game hasn't started yet.
+  /// Keeps per-game code small while enforcing "settings first".
+  static Widget setupGate({
+    required BuildContext context,
+    required ThemeData theme,
+    required bool isLight,
+    required Color primary,
+    required String title,
+    required String description,
+    required IconData icon,
+    required List<Color> titleGradient,
+    required String startLabel,
+    required VoidCallback onStart,
+    List<Widget> settings = const [],
+    List<Widget> extra = const [],
+    String? howToTitle,
+    String? howToBody,
+    double maxWidth = 560,
+  }) {
+    return setupScaffold(
+      context: context,
+      theme: theme,
+      isLight: isLight,
+      primary: primary,
+      title: title,
+      description: description,
+      icon: icon,
+      titleGradient: titleGradient,
+      startLabel: startLabel,
+      onStart: onStart,
+      settings: settings,
+      extra: extra,
+      howToTitle: howToTitle,
+      howToBody: howToBody,
+      maxWidth: maxWidth,
+    );
+  }
   /// Standard setup/settings screen shown at the start of every game.
   static Widget setupShell({
     required ThemeData theme,

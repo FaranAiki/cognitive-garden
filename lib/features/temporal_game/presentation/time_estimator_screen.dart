@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class TimeEstimatorScreen extends StatefulWidget {
   const TimeEstimatorScreen({super.key});
@@ -12,6 +14,7 @@ class TimeEstimatorScreen extends StatefulWidget {
 }
 
 class _TimeEstimatorScreenState extends State<TimeEstimatorScreen> {
+  bool _showSetup = true;
   double targetTime = 8.0; // target duration in seconds
   bool isRunning = false;
   bool isFinished = false;
@@ -31,6 +34,7 @@ class _TimeEstimatorScreenState extends State<TimeEstimatorScreen> {
 
   void _start() {
     setState(() {
+      _showSetup = false;
       isRunning = true;
       isFinished = false;
       estimatedTimeResult = null;
@@ -82,6 +86,22 @@ class _TimeEstimatorScreenState extends State<TimeEstimatorScreen> {
 
     // Show timer only for the first 3 seconds
     final bool showTimerValue = _elapsedSeconds <= 3.0 && isRunning;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primaryColor,
+        title: l10n.timeEstimator,
+        description: l10n.hideTimerDesc,
+        icon: Icons.hourglass_bottom,
+        titleGradient: const [Color(0xFFF97316), Color(0xFFEF4444)],
+        startLabel: l10n.startGame,
+        onStart: _start,
+        settings: const [],
+      );
+    }
+
     
     return Scaffold(
       appBar: AppBar(

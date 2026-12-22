@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:vector_math/vector_math_64.dart' as v;
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class ShadowMatchingScreen extends StatefulWidget {
   const ShadowMatchingScreen({super.key});
@@ -15,6 +17,7 @@ class ShadowMatchingScreen extends StatefulWidget {
 
 class _ShadowMatchingScreenState extends State<ShadowMatchingScreen> with TickerProviderStateMixin {
   int score = 0;
+  bool _showSetup = true;
   int currentLevel = 1;
   int lives = 3;
   bool isGameOver = false;
@@ -90,7 +93,7 @@ class _ShadowMatchingScreenState extends State<ShadowMatchingScreen> with Ticker
         }
       })..repeat();
 
-    _startNewGame();
+    // settings-first: started from setup
   }
 
   @override
@@ -107,6 +110,7 @@ class _ShadowMatchingScreenState extends State<ShadowMatchingScreen> with Ticker
   }
 
   void _startNewGame() {
+    setState(() => _showSetup = false);
     setState(() {
       score = 0;
       currentLevel = 1;
@@ -245,6 +249,22 @@ class _ShadowMatchingScreenState extends State<ShadowMatchingScreen> with Ticker
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
+
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: theme.colorScheme.primary,
+        title: l10n.shadowMatching,
+        description: l10n.shadowMatchingDesc,
+        icon: Icons.light_mode,
+        titleGradient: const [Color(0xFFF59E0B), Color(0xFF818CF8)],
+        startLabel: l10n.startGame,
+        onStart: _startNewGame,
+        settings: const [],
+      );
+    }
     final primaryColor = const Color(0xFF38BDF8); // neon blue
 
     String l10nSource = "";

@@ -5,6 +5,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
 
 class SoundGameScreen extends StatefulWidget {
   const SoundGameScreen({super.key});
@@ -387,7 +388,7 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                     },
                   ),
                   const SizedBox(height: 48),
-                  // Glassmorphism keyboard layout
+                  // Note options (shared choice grid)
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
@@ -395,46 +396,19 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                       borderRadius: BorderRadius.circular(24),
                       border: Border.all(color: neonBlue.withOpacity(0.15), width: 1),
                     ),
-                    child: Wrap(
+                    child: GameChoiceGrid<String>(
+                      options: notes.map((n) => ChoiceOption<String>(value: n, label: n)).toList(),
+                      selectedValue: selectedNote,
+                      correctValue: targetNote,
+                      showFeedback: isCorrect != null,
+                      onSelected: _checkAnswer,
+                      columns: 3,
+                      childAspectRatio: 1.4,
                       spacing: 12,
                       runSpacing: 12,
-                      alignment: WrapAlignment.center,
-                      children: notes.map((note) {
-                        final isSelected = selectedNote == note;
-                        Color? btnColor;
-                        if (isSelected) {
-                          btnColor = isCorrect! ? const Color(0xFF10B981) : const Color(0xFFF43F5E);
-                        } else if (isCorrect != null && note == targetNote) {
-                          btnColor = const Color(0xFF10B981).withOpacity(0.4);
-                        }
-
-                        return SizedBox(
-                          width: 80,
-                          height: 55,
-                          child: ElevatedButton(
-                            onPressed: () => _checkAnswer(note),
-                            style: ElevatedButton.styleFrom(
-                              padding: EdgeInsets.zero,
-                              backgroundColor: btnColor ?? Colors.white.withOpacity(0.05),
-                              foregroundColor: Colors.white,
-                              side: BorderSide(
-                                color: btnColor != null 
-                                  ? btnColor.withOpacity(0.8) 
-                                  : neonBlue.withOpacity(0.2), 
-                                width: 1.5,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              elevation: 0,
-                            ),
-                            child: Text(
-                              note,
-                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                            ),
-                          ),
-                        );
-                      }).toList(),
+                      isLight: false,
+                      primary: neonBlue,
+                      disabled: isCorrect != null,
                     ),
                   ),
                   const SizedBox(height: 32),

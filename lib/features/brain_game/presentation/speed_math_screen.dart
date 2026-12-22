@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
 
 class SpeedMathScreen extends StatefulWidget {
   const SpeedMathScreen({super.key});
@@ -548,64 +549,15 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
 
   Widget _buildNumpad() {
     final l10n = AppLocalizations.of(context)!;
-    List<List<String>> keys = [
-      ["1", "2", "3"],
-      ["4", "5", "6"],
-      ["7", "8", "9"],
-      ["-", "0", "⌫"]
-    ];
-
-    return Column(
-      children: [
-        ...keys.map((row) {
-          return Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: row.map((key) {
-              return Padding(
-                padding: const EdgeInsets.all(6.0),
-                child: SizedBox(
-                  width: 70,
-                  height: 55,
-                  child: ElevatedButton(
-                    onPressed: () => _onNumpadTap(key),
-                    style: ElevatedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        side: BorderSide(color: Theme.of(context).colorScheme.primary.withOpacity(0.2)),
-                      ),
-                      backgroundColor: Theme.of(context).brightness == Brightness.light 
-                          ? Colors.white 
-                          : const Color(0xFF1E293B).withOpacity(0.5),
-                    ),
-                    child: Text(
-                      key,
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: key == "⌫" ? Colors.redAccent : Theme.of(context).colorScheme.primary,
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            }).toList(),
-          );
-        }).toList(),
-        const SizedBox(height: 12),
-        SizedBox(
-          width: 232,
-          height: 50,
-          child: ElevatedButton(
-            onPressed: _submitAnswer,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.green,
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            ),
-            child: Text(l10n.submit, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-          ),
-        ),
-      ],
+    final theme = Theme.of(context);
+    return GameNumpad(
+      onKeyTap: _onNumpadTap,
+      onSubmit: _submitAnswer,
+      submitLabel: l10n.submit,
+      isLight: theme.brightness == Brightness.light,
+      primary: theme.colorScheme.primary,
+      showMinus: true,
+      enabled: gameState == SpeedMathState.input,
     );
   }
 }

@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class StroopArithmeticScreen extends StatefulWidget {
   const StroopArithmeticScreen({super.key});
@@ -35,6 +37,7 @@ class _StroopArithmeticScreenState extends State<StroopArithmeticScreen> {
   int timeLeft = 20;
   Timer? timer;
   bool isGameOver = false;
+  bool _showSetup = true;
   bool hasStarted = false;
 
   @override
@@ -58,6 +61,7 @@ class _StroopArithmeticScreenState extends State<StroopArithmeticScreen> {
 
   void _startGame() {
     setState(() {
+      _showSetup = false;
       score = 0;
       lives = 3;
       timeLeft = 20;
@@ -183,6 +187,22 @@ class _StroopArithmeticScreenState extends State<StroopArithmeticScreen> {
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
     final primaryColor = theme.colorScheme.primary;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primaryColor,
+        title: l10n.stroopArithmetic,
+        description: l10n.stroopArithmeticDesc,
+        icon: Icons.psychology,
+        titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+        startLabel: l10n.startGame,
+        onStart: _startGame,
+        settings: const [],
+      );
+    }
+
 
     return Scaffold(
       appBar: AppBar(

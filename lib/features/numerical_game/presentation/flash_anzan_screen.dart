@@ -5,6 +5,7 @@ import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
 
 class FlashAnzanScreen extends StatefulWidget {
   const FlashAnzanScreen({super.key});
@@ -311,33 +312,17 @@ class _FlashAnzanScreenState extends State<FlashAnzanScreen> {
           ]),
         ),
         const SizedBox(height: 20),
-        if (inputPhase) ...[
-          TextField(
+        if (inputPhase)
+          GameShortAnswer(
             controller: _controller,
-            autofocus: true,
+            onSubmit: _submit,
+            submitLabel: l10n.submit,
+            hintText: l10n.enterNumber,
+            isLight: isLight,
+            primary: primary,
             keyboardType: const TextInputType.numberWithOptions(signed: true),
-            textAlign: TextAlign.center,
-            style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
-            decoration: InputDecoration(
-              hintText: l10n.enterNumber,
-              filled: true,
-              fillColor: isLight ? Colors.white : const Color(0xFF1E293B).withOpacity(0.6),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: primary.withOpacity(0.3))),
-              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: primary.withOpacity(0.3))),
-              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: primary, width: 2)),
-            ),
-            onSubmitted: (_) => _submit(),
+            autofocus: true,
           ),
-          const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity, height: 52,
-            child: ElevatedButton(
-              onPressed: _submit,
-              style: ElevatedButton.styleFrom(backgroundColor: primary, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
-              child: Text(l10n.submit, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-            ),
-          ),
-        ],
       ]),
     );
   }

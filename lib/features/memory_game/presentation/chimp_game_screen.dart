@@ -2,6 +2,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class ChimpGameScreen extends StatefulWidget {
   const ChimpGameScreen({super.key});
@@ -16,6 +18,7 @@ class _ChimpGameScreenState extends State<ChimpGameScreen> with TickerProviderSt
   int lives = 3;
   bool isShowingNumbers = true;
   bool isGameOver = false;
+  bool _showSetup = true;
   bool blindMode = false;
   bool hideOutlines = false;
   
@@ -143,6 +146,7 @@ class _ChimpGameScreenState extends State<ChimpGameScreen> with TickerProviderSt
 
   void _restartGame() {
     setState(() {
+      _showSetup = false;
       lives = 3;
       isGameOver = false;
       _generateLevel();
@@ -248,6 +252,22 @@ class _ChimpGameScreenState extends State<ChimpGameScreen> with TickerProviderSt
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
     final primaryColor = theme.colorScheme.primary;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primaryColor,
+        title: l10n.chimpGame,
+        description: l10n.blindModeDesc,
+        icon: Icons.grid_view,
+        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        startLabel: l10n.startGame,
+        onStart: _restartGame,
+        settings: const [],
+      );
+    }
+
 
     if (isGameOver) {
       return Scaffold(

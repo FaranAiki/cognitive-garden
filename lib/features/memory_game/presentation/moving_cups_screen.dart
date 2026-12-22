@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 
 enum CupsGameState { idle, showing, shuffling, waitingForGuess, gameOver }
@@ -16,6 +18,7 @@ class MovingCupsScreen extends StatefulWidget {
 
 class _MovingCupsScreenState extends State<MovingCupsScreen> {
   int score = 0;
+  bool _showSetup = true;
   CupsGameState _state = CupsGameState.idle;
   
   final int cupCount = 3;
@@ -30,7 +33,7 @@ class _MovingCupsScreenState extends State<MovingCupsScreen> {
   @override
   void initState() {
     super.initState();
-    _startRound();
+
   }
 
   @override
@@ -41,6 +44,7 @@ class _MovingCupsScreenState extends State<MovingCupsScreen> {
 
   void _startRound() {
     setState(() {
+      _showSetup = false;
       _state = CupsGameState.showing;
       cupPositions = List.generate(cupCount, (i) => i);
       ballLogicalIndex = _random.nextInt(cupCount);
@@ -117,6 +121,22 @@ class _MovingCupsScreenState extends State<MovingCupsScreen> {
     final theme = Theme.of(context);
     
     if (_state == CupsGameState.gameOver) {
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: (theme.brightness == Brightness.light),
+        primary: theme.colorScheme.primary,
+        title: l10n.movingCups,
+        description: l10n.movingCups,
+        icon: Icons.local_drink,
+        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        startLabel: l10n.startGame,
+        onStart: _startRound,
+        settings: const [],
+      );
+    }
+
       return Scaffold(
         body: Center(
           child: ConstrainedBox(

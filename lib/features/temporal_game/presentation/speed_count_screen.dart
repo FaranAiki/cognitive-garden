@@ -3,6 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class SpeedCountScreen extends StatefulWidget {
   const SpeedCountScreen({super.key});
@@ -33,6 +36,7 @@ class _SpeedCountScreenState extends State<SpeedCountScreen> with SingleTickerPr
 
   // Input
   int? selectedAnswer;
+  List<int> answerOptions = [];
   Timer? flashTimer;
   late AnimationController _bounceController;
 
@@ -58,14 +62,33 @@ class _SpeedCountScreenState extends State<SpeedCountScreen> with SingleTickerPr
   }
 
   int get _dotCount => min(3 + level, 12);
-  List<int> get _answerOptions {
-    final opts = <int>{correctCount};
+
+  List<int> _generateOptions(int answer) {
+    final opts = <int>{answer};
     final rng = Random();
-    while (opts.length < 4) {
-      final offset = rng.nextInt(4) + 1;
-      opts.add(correctCount + (rng.nextBool() ? offset : -offset));
+    // Nearby plausible values so choices are readable/unambiguous.
+    final candidates = <int>[
+      answer - 1,
+      answer + 1,
+      answer - 2,
+      answer + 2,
+      answer - 3,
+      answer + 3,
+    ].where((v) => v >= 1 && v != answer).toList()
+      ..sort((a, b) => (a - answer).abs().compareTo((b - answer).abs()));
+    for (final c in candidates) {
+      if (opts.length >= 4) break;
+      opts.add(c);
     }
-    return (opts.where((v) => v >= 1).toList()..shuffle(rng)).take(4).toList();
+    int guard = 0;
+    while (opts.length < 4 && guard < 50) {
+      guard++;
+      final offset = rng.nextInt(5) + 1;
+      final v = answer + (rng.nextBool() ? offset : -offset);
+      if (v >= 1) opts.add(v);
+    }
+    final list = opts.toList()..sort(); // ascending = easy to scan
+    return list;
   }
 
   void _startRound() {
@@ -95,6 +118,7 @@ class _SpeedCountScreenState extends State<SpeedCountScreen> with SingleTickerPr
       gameState = SpeedCountState.flashing;
       correctCount = count;
       dotPositions = positions;
+      answerOptions = _generateOptions(count);
       showDots = true;
       selectedAnswer = null;
     });
@@ -146,86 +170,49 @@ class _SpeedCountScreenState extends State<SpeedCountScreen> with SingleTickerPr
     final primary = theme.colorScheme.primary;
 
     if (gameState == SpeedCountState.gameOver) return _buildGameOver(context, l10n, theme, isLight, primary);
-    if (gameState == SpeedCountState.setup) return _buildSetup(context, l10n, theme, isLight, primary);
-    return _buildGame(context, l10n, theme, isLight, primary);
-  }
-
-  Widget _buildSetup(BuildContext context, AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.speedCount), backgroundColor: Colors.transparent, elevation: 0),
-      body: Container(
-        decoration: _bgDecoration(isLight),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  ShaderMask(
-                    shaderCallback: (b) => const LinearGradient(colors: [Color(0xFF38BDF8), Color(0xFF818CF8)]).createShader(b),
-                    child: Text(l10n.speedCount, style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w900, color: Colors.white), textAlign: TextAlign.center),
-                  ),
+    if (gameState == SpeedCountState.setup) {
+      return Scaffold(
+        appBar: GameScaffold.appBar(title: l10n.speedCount),
+        body: Container(
+          decoration: _bgDecoration(isLight),
+          child: SafeArea(
+            child: GameScaffold.constrained(
+              maxWidth: 520,
+              child: GameScaffold.setupShell(
+                theme: theme,
+                isLight: isLight,
+                primary: primary,
+                title: l10n.speedCount,
+                description: l10n.speedCountDesc,
+                icon: Icons.visibility,
+                titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+                startLabel: l10n.startGame,
+                onStart: () {
+                  setState(() { gameState = SpeedCountState.flashing; });
+                  _startRound();
+                },
+                settings: [
+                  GameSettingsWidgets.sectionLabel(theme, primary, l10n.difficulty, icon: Icons.tune),
                   const SizedBox(height: 8),
-                  Text(l10n.speedCountDesc, style: theme.textTheme.bodyMedium?.copyWith(color: isLight ? Colors.black54 : Colors.white54), textAlign: TextAlign.center),
-                  const SizedBox(height: 32),
-                  _buildGlassCard(isLight: isLight, primary: primary, child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l10n.difficulty, style: theme.textTheme.titleSmall?.copyWith(color: primary)),
-                      const SizedBox(height: 12),
-                      Row(
-                        children: ['easy', 'normal', 'hard'].map((d) {
-                          final sel = difficulty == d;
-                          final label = d == 'easy' ? l10n.speedCountEasy : (d == 'hard' ? l10n.speedCountHard : l10n.speedCountNormal);
-                          return Expanded(
-                            child: GestureDetector(
-                              onTap: () => setState(() => difficulty = d),
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 200),
-                                margin: const EdgeInsets.symmetric(horizontal: 4),
-                                padding: const EdgeInsets.symmetric(vertical: 10),
-                                decoration: BoxDecoration(
-                                  gradient: sel ? LinearGradient(colors: [primary, primary.withOpacity(0.6)]) : null,
-                                  color: sel ? null : (isLight ? Colors.black.withOpacity(0.05) : Colors.white10),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: sel ? primary : Colors.transparent, width: 2),
-                                ),
-                                child: Center(
-                                  child: Text(label, style: theme.textTheme.bodySmall?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: sel ? Colors.white : (isLight ? Colors.black87 : Colors.white70),
-                                  )),
-                                ),
-                              ),
-                            ),
-                          );
-                        }).toList(),
-                      ),
-                      const SizedBox(height: 8),
-                      Center(child: Text(l10n.speedCountFlashTime(_flashMs), style: theme.textTheme.bodySmall?.copyWith(color: isLight ? Colors.black45 : Colors.white38))),
-                    ],
-                  )),
-                  const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity, height: 56,
-                    child: ElevatedButton.icon(
-                      onPressed: () {
-                        setState(() { gameState = SpeedCountState.flashing; });
-                        _startRound();
-                      },
-                      icon: const Icon(Icons.visibility),
-                      label: Text(l10n.startGame, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      style: ElevatedButton.styleFrom(backgroundColor: primary, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
-                    ),
+                  GameSettingsWidgets.choiceRow<String>(
+                    theme: theme,
+                    isLight: isLight,
+                    primary: primary,
+                    values: const ['easy', 'normal', 'hard'],
+                    selected: difficulty,
+                    label: (d) => d == 'easy' ? l10n.speedCountEasy : (d == 'hard' ? l10n.speedCountHard : l10n.speedCountNormal),
+                    onChanged: (d) => setState(() => difficulty = d),
                   ),
+                  const SizedBox(height: 10),
+                  Center(child: Text(l10n.speedCountFlashTime(_flashMs), style: theme.textTheme.bodySmall?.copyWith(color: isLight ? Colors.black45 : Colors.white38))),
                 ],
               ),
             ),
           ),
         ),
-      ),
-    );
+      );
+    }
+    return _buildGame(context, l10n, theme, isLight, primary);
   }
 
   Widget _buildGame(BuildContext context, AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
@@ -334,47 +321,20 @@ class _SpeedCountScreenState extends State<SpeedCountScreen> with SingleTickerPr
                   const SizedBox(height: 24),
                   // Answer buttons
                   if (isInput || isFeedback)
-                    GridView.count(
-                      crossAxisCount: 2,
-                      shrinkWrap: true,
-                      crossAxisSpacing: 12,
-                      mainAxisSpacing: 12,
+                    GameChoiceGrid<int>(
+                      options: answerOptions
+                          .map((opt) => ChoiceOption<int>(value: opt, label: '$opt'))
+                          .toList(),
+                      selectedValue: selectedAnswer,
+                      correctValue: correctCount,
+                      showFeedback: isFeedback,
+                      onSelected: _handleAnswer,
+                      columns: 2,
                       childAspectRatio: 2.5,
-                      physics: const NeverScrollableScrollPhysics(),
-                      children: _answerOptions.map((opt) {
-                        final isSelected = selectedAnswer == opt;
-                        final isCorrectOpt = opt == correctCount;
-                        Color borderColor = primary.withOpacity(0.25);
-                        Color bgColor = isLight ? Colors.black.withOpacity(0.05) : Colors.white.withOpacity(0.07);
-                        if (isFeedback && isCorrectOpt) {
-                          borderColor = Colors.greenAccent;
-                          bgColor = Colors.greenAccent.withOpacity(0.2);
-                        }
-                        if (isFeedback && isSelected && !feedbackCorrect) {
-                          borderColor = Colors.redAccent;
-                          bgColor = Colors.redAccent.withOpacity(0.2);
-                        }
-                        return GestureDetector(
-                          onTap: isInput ? () => _handleAnswer(opt) : null,
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            decoration: BoxDecoration(
-                              color: bgColor,
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(color: borderColor, width: 1.5),
-                            ),
-                            child: Center(
-                              child: Text(
-                                '$opt',
-                                style: theme.textTheme.titleLarge?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: isFeedback && isCorrectOpt ? Colors.greenAccent : (isFeedback && isSelected && !feedbackCorrect ? Colors.redAccent : (isLight ? Colors.black87 : Colors.white)),
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      }).toList(),
+                      spacing: 12,
+                      runSpacing: 12,
+                      isLight: isLight,
+                      primary: primary,
                     ),
                 ],
               ),

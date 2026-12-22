@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 
 class SchulteGameScreen extends StatefulWidget {
@@ -12,6 +14,7 @@ class SchulteGameScreen extends StatefulWidget {
 }
 
 class _SchulteGameScreenState extends State<SchulteGameScreen> {
+  bool _showSetup = true;
   // Settings
   int gridSize = 3; // 3x3, 4x4, 5x5
   bool isAscending = true;
@@ -58,6 +61,7 @@ class _SchulteGameScreenState extends State<SchulteGameScreen> {
     list.shuffle();
 
     setState(() {
+      _showSetup = false;
       gridNumbers = list;
       nextNumber = isAscending ? 1 : maxNum;
       isPlaying = true;
@@ -177,6 +181,22 @@ class _SchulteGameScreenState extends State<SchulteGameScreen> {
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
     final primaryColor = theme.colorScheme.primary;
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primaryColor,
+        title: l10n.schulteGame,
+        description: l10n.schulteGameDesc,
+        icon: Icons.grid_4x4,
+        titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+        startLabel: l10n.startGame,
+        onStart: _startGame,
+        settings: const [],
+      );
+    }
+
 
     return Scaffold(
       appBar: AppBar(

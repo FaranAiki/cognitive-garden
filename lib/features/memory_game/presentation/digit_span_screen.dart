@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_answer_widgets.dart';
 
 class DigitSpanScreen extends StatefulWidget {
   const DigitSpanScreen({super.key});
@@ -101,10 +102,10 @@ class _DigitSpanScreenState extends State<DigitSpanScreen> {
     });
   }
 
-  void _onKey(String k) {
+  void _onNumpadKey(String k) {
     if (phase != _Phase.input) return;
     setState(() {
-      if (k == 'del') {
+      if (k == '⌫' || k == 'del') {
         if (input.isNotEmpty) input = input.substring(0, input.length - 1);
       } else if (k == 'ok') {
         _submit();
@@ -337,54 +338,17 @@ class _DigitSpanScreenState extends State<DigitSpanScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          if (inputPhase || feedbackPhase) _buildKeypad(l10n, theme, isLight, primary, enabled: inputPhase),
+          if (inputPhase || feedbackPhase)
+            GameNumpad(
+              onKeyTap: _onNumpadKey,
+              onSubmit: _submit,
+              submitLabel: l10n.submit,
+              isLight: isLight,
+              primary: primary,
+              enabled: inputPhase,
+            ),
         ],
       ),
-    );
-  }
-
-  Widget _buildKeypad(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary, {required bool enabled}) {
-    final keys = [
-      ['1', '2', '3'],
-      ['4', '5', '6'],
-      ['7', '8', '9'],
-      ['del', '0', 'ok'],
-    ];
-    return Column(
-      children: keys.map((row) {
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: Row(
-            children: row.map((k) {
-              final isOk = k == 'ok';
-              final isDel = k == 'del';
-              return Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 5),
-                  child: SizedBox(
-                    height: 56,
-                    child: ElevatedButton(
-                      onPressed: enabled ? () => _onKey(k) : null,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: isOk
-                            ? primary
-                            : (isLight ? Colors.white : const Color(0xFF1E293B)),
-                        foregroundColor: isOk ? Colors.white : (isDel ? Colors.redAccent : (isLight ? Colors.black87 : Colors.white)),
-                        elevation: 0,
-                        side: BorderSide(color: isOk ? primary : primary.withOpacity(0.2)),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                      ),
-                      child: isDel
-                          ? const Icon(Icons.backspace_outlined, size: 22)
-                          : (isOk ? const Icon(Icons.check_rounded, size: 26) : Text(k, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold))),
-                    ),
-                  ),
-                ),
-              );
-            }).toList(),
-          ),
-        );
-      }).toList(),
     );
   }
 

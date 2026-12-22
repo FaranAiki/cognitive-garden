@@ -2,6 +2,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class GradientSortScreen extends StatefulWidget {
   const GradientSortScreen({super.key});
@@ -11,6 +13,7 @@ class GradientSortScreen extends StatefulWidget {
 }
 
 class _GradientSortScreenState extends State<GradientSortScreen> {
+  bool _showSetup = true;
   int currentLevel = 1;
   int moves = 0;
   bool isFinished = false;
@@ -33,6 +36,8 @@ class _GradientSortScreenState extends State<GradientSortScreen> {
       highScore = HighScoreService.instance.getHighScore('gradient_sort');
     });
   }
+
+  void _beginGame(){ setState(()=>_showSetup=false); _generateGradientLevel(); }
 
   void _generateGradientLevel() {
     final random = Random();
@@ -133,6 +138,22 @@ class _GradientSortScreenState extends State<GradientSortScreen> {
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
     final primaryColor = const Color(0xFF38BDF8); // neon blue
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primaryColor,
+        title: l10n.gradientSort,
+        description: l10n.gradientSortDesc,
+        icon: Icons.gradient,
+        titleGradient: const [Color(0xFFEC4899), Color(0xFFF59E0B)],
+        startLabel: l10n.startGame,
+        onStart: _beginGame,
+        settings: const [],
+      );
+    }
+
 
     return Scaffold(
       backgroundColor: isLight ? const Color(0xFFF8FAFC) : const Color(0xFF030712),

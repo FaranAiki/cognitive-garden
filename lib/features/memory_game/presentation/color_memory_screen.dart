@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 
 class ColorMemoryScreen extends StatefulWidget {
   const ColorMemoryScreen({super.key});
@@ -16,6 +18,7 @@ enum GameState { memorizing, recalling, gameOver, levelComplete }
 class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProviderStateMixin {
   int currentLevel = 1;
   int score = 0;
+  bool _showSetup = true;
   int lives = 3;
   int highScore = 0;
   int optionCountSetting = 5; // Configurable: 3 to 9 options
@@ -42,7 +45,7 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
       vsync: this,
       duration: const Duration(milliseconds: 200),
     );
-    _startNewGame();
+
   }
 
   @override
@@ -60,6 +63,7 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
 
   void _startNewGame() {
     setState(() {
+      _showSetup = false;
       currentLevel = 1;
       score = 0;
       lives = 3;
@@ -276,6 +280,22 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
     final primaryColor = const Color(0xFF38BDF8); // neon blue
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primaryColor,
+        title: l10n.colorMemory,
+        description: l10n.colorMemoryDesc,
+        icon: Icons.palette,
+        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        startLabel: l10n.startGame,
+        onStart: _startNewGame,
+        settings: const [],
+      );
+    }
+
 
     return Scaffold(
       backgroundColor: isLight ? const Color(0xFFF8FAFC) : const Color(0xFF030712),
