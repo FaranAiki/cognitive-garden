@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:flutter/material.dart';
-import 'package:cognitivegarden/l10n/app_localizations.dart';
-import 'package:cognitivegarden/core/high_score_service.dart';
-import 'package:cognitivegarden/core/game_scaffold.dart';
+
 import 'package:cognitivegarden/core/app_theme.dart';
-import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/game_answer_widgets.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/high_score_service.dart';
+import 'package:cognitivegarden/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
 
 class StroopArithmeticScreen extends StatefulWidget {
   const StroopArithmeticScreen({super.key});
@@ -77,24 +77,24 @@ class _StroopArithmeticScreenState extends State<StroopArithmeticScreen> {
   void _startTimer() {
     timer?.cancel();
     timer = Timer.periodic(const Duration(seconds: 1), (t) {
-      if (mounted && hasStarted && !isGameOver) {
+      if (!mounted || !hasStarted || isGameOver) return;
+      if (timeLeft > 0) {
         setState(() {
-          if (timeLeft > 0) {
-            timeLeft--;
-          } else {
-            _loseLife();
-          }
+          timeLeft--;
         });
+      } else {
+        _loseLife();
       }
     });
   }
 
   void _loseLife() {
+    if (!mounted) return;
     setState(() {
       lives--;
       if (lives <= 0) {
         isGameOver = true;
-        HighScoreService.instance.saveScore("stroop_arithmetic", score);
+        HighScoreService.instance.saveScore('stroop_arithmetic', score);
         timer?.cancel();
       } else {
         timeLeft = 20;
@@ -167,7 +167,7 @@ class _StroopArithmeticScreenState extends State<StroopArithmeticScreen> {
   Color _getColor(int colorCode) {
     if (colorCode == 0) return const Color(0xFFEF4444); // Red
     if (colorCode == 1) return const Color(0xFF10B981); // Green
-    return const Color(0xFF2E7D5B); // Green (garden)
+    return const Color(0xFF38BDF8); // Blue
   }
 
   void _checkAnswer(int selected) {
@@ -271,7 +271,7 @@ class _StroopArithmeticScreenState extends State<StroopArithmeticScreen> {
                 const SizedBox(height: 12),
                 _buildRuleRow(l10n.ruleMinus(greenSub), const Color(0xFF10B981), theme),
                 const SizedBox(height: 12),
-                _buildRuleRow(l10n.ruleMultiply(blueMul), const Color(0xFF7ED9A6), theme),
+                _buildRuleRow(l10n.ruleMultiply(blueMul), const Color(0xFF38BDF8), theme),
               ],
             ),
           ),
