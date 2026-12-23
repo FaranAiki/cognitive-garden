@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 
@@ -40,11 +41,11 @@ class _SchulteGameScreenState extends State<SchulteGameScreen> {
     const Color(0xFFFB923C), // Orange
     const Color(0xFFFACC15), // Yellow
     const Color(0xFF4ADE80), // Green
-    const Color(0xFF2DD4BF), // Teal
-    const Color(0xFF38BDF8), // Light Blue
-    const Color(0xFF818CF8), // Indigo
+    const Color(0xFF8ED9B0), // Teal
+    const Color(0xFF7ED9A6), // Light Blue
+    const Color(0xFF8FCFA8), // Indigo
     const Color(0xFFC084FC), // Purple
-    const Color(0xFFF472B6), // Pink
+    const Color(0xFFE8A87C), // Pink
   ];
 
   @override
@@ -167,7 +168,7 @@ class _SchulteGameScreenState extends State<SchulteGameScreen> {
     } else {
       return isLight 
           ? Colors.black.withOpacity(0.04) 
-          : const Color(0xFF1E293B).withOpacity(0.5);
+          : AppColors.cardDark.withOpacity(0.5);
     }
   }
 
@@ -190,7 +191,7 @@ class _SchulteGameScreenState extends State<SchulteGameScreen> {
         title: l10n.schulteGame,
         description: l10n.schulteGameDesc,
         icon: Icons.grid_4x4,
-        titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+        titleGradient: const [Color(0xFF7ED9A6), Color(0xFF8FCFA8)],
         startLabel: l10n.startGame,
         onStart: _startGame,
         settings: const [],
@@ -306,7 +307,7 @@ class _SchulteGameScreenState extends State<SchulteGameScreen> {
                                     "$val",
                                     style: theme.textTheme.headlineMedium?.copyWith(
                                       fontWeight: FontWeight.bold,
-                                      color: isLight ? const Color(0xFF0F172A) : Colors.white,
+                                      color: isLight ? AppColors.surfaceDark : Colors.white,
                                     ),
                                   ),
                                 ),

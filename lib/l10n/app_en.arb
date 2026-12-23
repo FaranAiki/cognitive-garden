@@ -237,7 +237,7 @@
   "allowRotation": "Allow Rotation",
   "allowRotationDesc": "Disable to prevent rotating the shapes",
   "showGrid": "Show Grid Boundaries",
-  "showGridDesc": "Show neon grid lines to help visualize blocks",
+  "showGridDesc": "Show grid lines to help visualize blocks",
   "schulteGame": "Schulte Focus",
   "schulteGameDesc": "Tap numbers in order as fast as possible to train focus",
   "schulteOrder": "Number Order",

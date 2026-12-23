@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
@@ -828,7 +829,7 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
         children: [
           ShaderMask(
             shaderCallback: (b) => const LinearGradient(
-              colors: [Color(0xFF22D3EE), Color(0xFF818CF8), Color(0xFFF472B6)],
+              colors: [Color(0xFF7ED9A6), Color(0xFF8FCFA8), Color(0xFFE8A87C)],
             ).createShader(b),
             child: Text(
               l10n.arithmeticThreads,
@@ -1189,9 +1190,9 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
                   nodeRadius: nodeR,
                   lineColor: isLight ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                   arrowColor: primary,
-                  badgeBg: isLight ? const Color(0xFFF1F5F9) : const Color(0xFF1E293B),
+                  badgeBg: isLight ? const Color(0xFFF1F5F9) : AppColors.cardDark,
                   badgeBorder: primary.withOpacity(0.6),
-                  badgeText: isLight ? const Color(0xFF0F172A) : Colors.white,
+                  badgeText: isLight ? AppColors.surfaceDark : Colors.white,
                 ),
               ),
             ),
@@ -1233,9 +1234,9 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
     Color border;
     Color text;
     if (isEnd) {
-      bg = const Color(0xFF22D3EE).withOpacity(0.18);
-      border = const Color(0xFF22D3EE);
-      text = const Color(0xFF22D3EE);
+      bg = const Color(0xFF7ED9A6).withOpacity(0.18);
+      border = const Color(0xFF7ED9A6);
+      text = const Color(0xFF7ED9A6);
     } else if (isStart) {
       final correct = _startCorrect[node.id];
       if (correct == true || (_showSolution && _solved)) {
@@ -1319,7 +1320,7 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          backgroundColor: isLight ? Colors.white : const Color(0xFF0F172A),
+          backgroundColor: isLight ? Colors.white : AppColors.surfaceDark,
           title: Text(l10n.arithmeticThreadsScratchpad, style: TextStyle(color: isLight ? Colors.black87 : Colors.white)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1335,7 +1336,7 @@ class _ArithmeticThreadsScreenState extends State<ArithmeticThreadsScreen> {
                 decoration: InputDecoration(
                   hintText: l10n.arithmeticThreadsNotePlaceholder,
                   filled: true,
-                  fillColor: isLight ? const Color(0xFFF8FAFC) : const Color(0xFF1E293B),
+                  fillColor: isLight ? AppColors.scaffoldLight : AppColors.cardDark,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                 ),
               ),

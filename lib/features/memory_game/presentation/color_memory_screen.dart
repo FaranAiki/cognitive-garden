@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 class ColorMemoryScreen extends StatefulWidget {
@@ -234,7 +235,7 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
         return StatefulBuilder(
           builder: (context, setModalState) {
             return AlertDialog(
-              backgroundColor: theme.brightness == Brightness.light ? Colors.white : const Color(0xFF1E293B),
+              backgroundColor: theme.brightness == Brightness.light ? Colors.white : AppColors.cardDark,
               title: Text(l10n.numberOfOptions, style: const TextStyle(fontWeight: FontWeight.bold)),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -245,7 +246,7 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
                     min: 3,
                     max: 9,
                     divisions: 6,
-                    activeColor: const Color(0xFF38BDF8),
+                    activeColor: const Color(0xFF7ED9A6),
                     onChanged: (val) {
                       setModalState(() {
                         optionCountSetting = val.toInt();
@@ -264,7 +265,7 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
                       _generateOptionsForSlot();
                     }
                   },
-                  child: Text(l10n.ok, style: const TextStyle(color: Color(0xFF38BDF8), fontWeight: FontWeight.bold)),
+                  child: Text(l10n.ok, style: const TextStyle(color: Color(0xFF7ED9A6), fontWeight: FontWeight.bold)),
                 ),
               ],
             );
@@ -279,7 +280,7 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
-    final primaryColor = const Color(0xFF38BDF8); // neon blue
+    final primaryColor = theme.colorScheme.primary;
     if (_showSetup) {
       return GameScaffold.setupScaffold(
         context: context,
@@ -289,7 +290,7 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
         title: l10n.colorMemory,
         description: l10n.colorMemoryDesc,
         icon: Icons.palette,
-        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        titleGradient: [theme.colorScheme.primary, const Color(0xFFA7DDB8)],
         startLabel: l10n.startGame,
         onStart: _startNewGame,
         settings: const [],
@@ -298,14 +299,14 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
 
 
     return Scaffold(
-      backgroundColor: isLight ? const Color(0xFFF8FAFC) : const Color(0xFF030712),
+      backgroundColor: isLight ? AppColors.scaffoldLight : AppColors.scaffoldDark,
       appBar: AppBar(
         title: Text(l10n.colorMemory),
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
           IconButton(
-            icon: const Icon(Icons.settings, color: Color(0xFF38BDF8)),
+            icon: const Icon(Icons.settings, color: Color(0xFF7ED9A6)),
             onPressed: _showSettingsDialog,
           ),
         ],
@@ -323,7 +324,7 @@ class _ColorMemoryScreenState extends State<ColorMemoryScreen> with TickerProvid
                     Container(
                       padding: const EdgeInsets.all(16.0),
                       decoration: BoxDecoration(
-                        color: isLight ? Colors.white : const Color(0xFF1E293B).withOpacity(0.3),
+                        color: isLight ? Colors.white : AppColors.cardDark.withOpacity(0.3),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(color: primaryColor.withOpacity(0.15), width: 1.5),
                       ),

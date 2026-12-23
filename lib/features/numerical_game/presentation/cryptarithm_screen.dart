@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 class CryptarithmScreen extends StatefulWidget {
@@ -179,12 +180,12 @@ class _CryptarithmScreenState extends State<CryptarithmScreen> {
 
   BoxDecoration _bg(bool isLight) => BoxDecoration(
         gradient: RadialGradient(center: const Alignment(0, -0.4), radius: 1.4,
-          colors: isLight ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)] : [const Color(0xFF0F172A), const Color(0xFF030712)]),
+          colors: isLight ? [AppColors.scaffoldLight, const Color(0xFFDDEFE5)] : [AppColors.surfaceDark, AppColors.scaffoldDark]),
       );
 
   Widget _glass({required bool isLight, required Color primary, required Widget child, EdgeInsets? padding}) {
     return Container(width: double.infinity, padding: padding ?? const EdgeInsets.all(20),
-      decoration: BoxDecoration(color: isLight ? Colors.white.withOpacity(0.9) : const Color(0xFF1E293B).withOpacity(0.6),
+      decoration: BoxDecoration(color: isLight ? Colors.white.withOpacity(0.9) : AppColors.cardDark.withOpacity(0.6),
         borderRadius: BorderRadius.circular(20), border: Border.all(color: primary.withOpacity(0.25), width: 1.5),
         boxShadow: [BoxShadow(color: primary.withOpacity(0.08), blurRadius: 16, offset: const Offset(0, 6))]),
       child: child);
@@ -206,7 +207,7 @@ class _CryptarithmScreenState extends State<CryptarithmScreen> {
         title: l10n.cryptarithm,
         description: l10n.cryptarithmDesc,
         icon: Icons.functions,
-        titleGradient: const [Color(0xFF10B981), Color(0xFF38BDF8)],
+        titleGradient: const [Color(0xFF10B981), Color(0xFF7ED9A6)],
         startLabel: l10n.startGame,
         onStart: _startGame,
         settings: const [],
@@ -309,7 +310,7 @@ class _CryptarithmScreenState extends State<CryptarithmScreen> {
           onPressed: isUsed ? null : () => _pickDigit(d),
           style: ElevatedButton.styleFrom(
             padding: EdgeInsets.zero,
-            backgroundColor: isLight ? Colors.white : const Color(0xFF1E293B),
+            backgroundColor: isLight ? Colors.white : AppColors.cardDark,
             foregroundColor: primary,
             disabledBackgroundColor: isLight ? Colors.black12 : Colors.white10,
             disabledForegroundColor: Colors.grey,

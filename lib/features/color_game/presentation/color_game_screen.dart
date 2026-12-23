@@ -5,6 +5,7 @@ import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 enum ColorGameMode { rgb, cmyk, ryb }
@@ -134,7 +135,7 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen> {
         title: (widget.mode==ColorGameMode.rgb?l10n.tebakHexRgb:widget.mode==ColorGameMode.ryb?l10n.tebakHexRyb:l10n.tebakHexCmyk),
         description: l10n.visualGames,
         icon: Icons.palette,
-        titleGradient: const [Color(0xFFEC4899), Color(0xFFF59E0B)],
+        titleGradient: const [Color(0xFF7FBF9A), Color(0xFFF59E0B)],
         startLabel: l10n.startGame,
         onStart: _beginGame,
         settings: const [],
@@ -153,7 +154,7 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen> {
         elevation: 0,
         actions: [
           IconButton(
-            icon: const Icon(Icons.settings, color: Color(0xFF38BDF8)),
+            icon: const Icon(Icons.settings, color: Color(0xFF7ED9A6)),
             onPressed: () => _showSettings(context),
           ),
         ],
@@ -190,7 +191,7 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen> {
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).brightness == Brightness.light ? Colors.black.withOpacity(0.05) : const Color(0xFF1E293B).withOpacity(0.5),
+                    color: Theme.of(context).brightness == Brightness.light ? Colors.black.withOpacity(0.05) : AppColors.cardDark.withOpacity(0.5),
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(color: Theme.of(context).brightness == Brightness.light ? Colors.black.withOpacity(0.1) : Colors.white.withOpacity(0.1)),
                   ),
@@ -205,8 +206,8 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen> {
                         _buildSlider(l10n.yellow, ryb_y, 0, 255, (v) => setState(() => ryb_y = v), const Color(0xFFFACC15)),
                         _buildSlider(l10n.blue, ryb_b, 0, 255, (v) => setState(() => ryb_b = v), const Color(0xFF3B82F6)),
                       ] else ...[
-                        _buildSlider(l10n.cyan, c, 0, 100, (v) => setState(() => c = v), const Color(0xFF22D3EE), isCmyk: true),
-                        _buildSlider(l10n.pink, m, 0, 100, (v) => setState(() => m = v), const Color(0xFFF472B6), isCmyk: true),
+                        _buildSlider(l10n.cyan, c, 0, 100, (v) => setState(() => c = v), const Color(0xFF06B6D4), isCmyk: true),
+                        _buildSlider(l10n.pink, m, 0, 100, (v) => setState(() => m = v), const Color(0xFFEC4899), isCmyk: true),
                         _buildSlider(l10n.yellow, y, 0, 100, (v) => setState(() => y = v), const Color(0xFFFACC15), isCmyk: true),
                         _buildSlider(l10n.white, k, 0, 100, (v) => setState(() => k = v), Colors.grey, isCmyk: true),
                       ],
@@ -238,7 +239,7 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen> {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF38BDF8).withOpacity(0.3),
+                        color: const Color(0xFF7ED9A6).withOpacity(0.3),
                         blurRadius: 20,
                         offset: const Offset(0, 4),
                       )
@@ -248,7 +249,7 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen> {
                     onPressed: submitted ? _generateNewColor : _calculateScore,
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size(double.infinity, 60),
-                      backgroundColor: const Color(0xFF0284C7),
+                      backgroundColor: const Color(0xFF2E7D5B),
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       elevation: 0,
@@ -292,7 +293,7 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen> {
                 const SizedBox(height: 16),
                 SwitchListTile(
                   title: Text(l10n.showUserPreview),
-                  activeColor: const Color(0xFF38BDF8),
+                  activeColor: const Color(0xFF7ED9A6),
                   value: showUserPreview,
                   onChanged: (v) {
                     setState(() => showUserPreview = v);
@@ -301,7 +302,7 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen> {
                 ),
                 SwitchListTile(
                   title: Text(l10n.showTargetHex),
-                  activeColor: const Color(0xFF38BDF8),
+                  activeColor: const Color(0xFF7ED9A6),
                   value: showTargetHex,
                   onChanged: (v) {
                     setState(() => showTargetHex = v);

@@ -200,7 +200,7 @@ class _SimonSaysScreenState extends State<SimonSaysScreen> {
         title: l10n.simonSays,
         description: l10n.simonSays,
         icon: Icons.lightbulb,
-        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        titleGradient: const [Color(0xFF6FBE8A), Color(0xFF7ED9A6)],
         startLabel: l10n.startGame,
         onStart: _startNewGame,
         settings: const [],

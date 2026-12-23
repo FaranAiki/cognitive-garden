@@ -5,6 +5,7 @@ import 'package:vector_math/vector_math_64.dart' as v;
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 class DiceGameScreen extends StatefulWidget {
@@ -145,7 +146,7 @@ class _DiceGameScreenState extends State<DiceGameScreen> {
         title: l10n.diceGame,
         description: l10n.diceGameDesc,
         icon: Icons.casino,
-        titleGradient: const [Color(0xFFF59E0B), Color(0xFF38BDF8)],
+        titleGradient: const [Color(0xFFF59E0B), Color(0xFF7ED9A6)],
         startLabel: l10n.startGame,
         onStart: _startGame,
         settings: const [],
@@ -270,7 +271,7 @@ class _DiceGameScreenState extends State<DiceGameScreen> {
                         decoration: BoxDecoration(
                           color: isLight 
                               ? Colors.black.withOpacity(0.04) 
-                              : const Color(0xFF1E293B).withOpacity(0.5),
+                              : AppColors.cardDark.withOpacity(0.5),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: borderColor,
@@ -526,7 +527,7 @@ class DicePainter extends CustomPainter {
       canvas.drawPath(path, paint);
       canvas.drawPath(path, borderPaint);
       
-      // Add neon glass highlight
+      // Add glass highlight
       final highlightPaint = Paint()
         ..color = Colors.white.withOpacity(0.05)
         ..style = PaintingStyle.fill;

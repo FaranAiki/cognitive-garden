@@ -237,7 +237,7 @@
   "allowRotation": "Izinkan Rotasi",
   "allowRotationDesc": "Matikan untuk mencegah bentuk berputar",
   "showGrid": "Tampilkan Batas Kisi",
-  "showGridDesc": "Tampilkan garis kisi neon untuk membantu memvisualisasikan balok",
+  "showGridDesc": "Tampilkan garis kisi untuk membantu memvisualisasikan balok",
   "schulteGame": "Fokus Schulte",
   "schulteGameDesc": "Ketuk angka secara berurutan secepat mungkin untuk melatih fokus",
   "schulteOrder": "Urutan Angka",

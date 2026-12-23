@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/game_answer_widgets.dart';
 
@@ -402,7 +403,7 @@ class _Game24ScreenState extends State<Game24Screen> {
                         gradient: LinearGradient(
                           colors: isLight 
                               ? [Colors.white, Colors.grey.shade100]
-                              : [const Color(0xFF1E293B), const Color(0xFF0F172A)],
+                              : [AppColors.cardDark, AppColors.surfaceDark],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ),

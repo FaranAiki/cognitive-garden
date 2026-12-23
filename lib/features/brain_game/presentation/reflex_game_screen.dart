@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 
@@ -246,7 +247,7 @@ class _ReflexGameScreenState extends State<ReflexGameScreen> with TickerProvider
         title: l10n.reflexGame,
         description: l10n.reflexGameDesc,
         icon: Icons.grid_view_rounded,
-        titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+        titleGradient: const [Color(0xFF7ED9A6), Color(0xFF8FCFA8)],
         startLabel: l10n.startGame,
         onStart: _startNewGame,
         settings: const [],
@@ -342,7 +343,7 @@ class _ReflexGameScreenState extends State<ReflexGameScreen> with TickerProvider
                   child: Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: isLight ? Colors.black.withOpacity(0.02) : const Color(0xFF1E293B).withOpacity(0.3),
+                      color: isLight ? Colors.black.withOpacity(0.02) : AppColors.cardDark.withOpacity(0.3),
                       borderRadius: BorderRadius.circular(24),
                       border: Border.all(color: primaryColor.withOpacity(0.15), width: 1.5),
                     ),

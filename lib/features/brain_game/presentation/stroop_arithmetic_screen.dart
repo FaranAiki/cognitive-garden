@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/game_answer_widgets.dart';
 
@@ -166,7 +167,7 @@ class _StroopArithmeticScreenState extends State<StroopArithmeticScreen> {
   Color _getColor(int colorCode) {
     if (colorCode == 0) return const Color(0xFFEF4444); // Red
     if (colorCode == 1) return const Color(0xFF10B981); // Green
-    return const Color(0xFF38BDF8); // Blue (Cyan neon)
+    return const Color(0xFF2E7D5B); // Green (garden)
   }
 
   void _checkAnswer(int selected) {
@@ -197,7 +198,7 @@ class _StroopArithmeticScreenState extends State<StroopArithmeticScreen> {
         title: l10n.stroopArithmetic,
         description: l10n.stroopArithmeticDesc,
         icon: Icons.psychology,
-        titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+        titleGradient: const [Color(0xFF7ED9A6), Color(0xFF8FCFA8)],
         startLabel: l10n.startGame,
         onStart: _startGame,
         settings: const [],
@@ -257,7 +258,7 @@ class _StroopArithmeticScreenState extends State<StroopArithmeticScreen> {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.info_outline, color: Color(0xFF38BDF8), size: 20),
+                    const Icon(Icons.info_outline, color: Color(0xFF7ED9A6), size: 20),
                     const SizedBox(width: 8),
                     Text(
                       l10n.activeRules,
@@ -270,7 +271,7 @@ class _StroopArithmeticScreenState extends State<StroopArithmeticScreen> {
                 const SizedBox(height: 12),
                 _buildRuleRow(l10n.ruleMinus(greenSub), const Color(0xFF10B981), theme),
                 const SizedBox(height: 12),
-                _buildRuleRow(l10n.ruleMultiply(blueMul), const Color(0xFF38BDF8), theme),
+                _buildRuleRow(l10n.ruleMultiply(blueMul), const Color(0xFF7ED9A6), theme),
               ],
             ),
           ),
@@ -342,18 +343,18 @@ class _StroopArithmeticScreenState extends State<StroopArithmeticScreen> {
               minHeight: 8,
               backgroundColor: isLight ? Colors.black12 : Colors.white10,
               valueColor: AlwaysStoppedAnimation<Color>(
-                timeLeft > 5 ? const Color(0xFF38BDF8) : Colors.redAccent,
+                timeLeft > 5 ? const Color(0xFF7ED9A6) : Colors.redAccent,
               ),
             ),
           ),
           const SizedBox(height: 40),
 
-          // Main neon calculation container
+          // Main calculation container
           Expanded(
             child: Container(
               width: double.infinity,
               decoration: BoxDecoration(
-                color: isLight ? Colors.black.withOpacity(0.02) : const Color(0xFF1E293B).withOpacity(0.4),
+                color: isLight ? Colors.black.withOpacity(0.02) : AppColors.cardDark.withOpacity(0.4),
                 borderRadius: BorderRadius.circular(32),
                 border: Border.all(color: primaryColor.withOpacity(0.15), width: 1.5),
               ),

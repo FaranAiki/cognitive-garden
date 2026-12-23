@@ -488,7 +488,7 @@ class TimelinePainter extends CustomPainter {
 
     // 1. Draw Ideal Beats as cyan ticks
     final idealPaint = Paint()
-      ..color = const Color(0xFF38BDF8)
+      ..color = const Color(0xFF7ED9A6)
       ..strokeWidth = 3.5;
     for (int i = 0; i < idealBeats.length; i++) {
       double x = getX(idealBeats[i]);

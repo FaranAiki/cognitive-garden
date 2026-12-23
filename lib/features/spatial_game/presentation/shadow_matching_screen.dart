@@ -6,6 +6,7 @@ import 'package:vector_math/vector_math_64.dart' as v;
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 class ShadowMatchingScreen extends StatefulWidget {
@@ -259,13 +260,13 @@ class _ShadowMatchingScreenState extends State<ShadowMatchingScreen> with Ticker
         title: l10n.shadowMatching,
         description: l10n.shadowMatchingDesc,
         icon: Icons.light_mode,
-        titleGradient: const [Color(0xFFF59E0B), Color(0xFF818CF8)],
+        titleGradient: const [Color(0xFFF59E0B), Color(0xFF8FCFA8)],
         startLabel: l10n.startGame,
         onStart: _startNewGame,
         settings: const [],
       );
     }
-    final primaryColor = const Color(0xFF38BDF8); // neon blue
+    final primaryColor = theme.colorScheme.primary;
 
     String l10nSource = "";
     if (lightSource == 'Top') {
@@ -277,7 +278,7 @@ class _ShadowMatchingScreenState extends State<ShadowMatchingScreen> with Ticker
     }
 
     return Scaffold(
-      backgroundColor: isLight ? const Color(0xFFF8FAFC) : const Color(0xFF030712),
+      backgroundColor: isLight ? AppColors.scaffoldLight : AppColors.scaffoldDark,
       appBar: AppBar(
         title: Text(l10n.shadowMatching),
         backgroundColor: Colors.transparent,
@@ -294,7 +295,7 @@ class _ShadowMatchingScreenState extends State<ShadowMatchingScreen> with Ticker
                 Container(
                   padding: const EdgeInsets.all(16.0),
                   decoration: BoxDecoration(
-                    color: isLight ? Colors.white : const Color(0xFF1E293B).withOpacity(0.3),
+                    color: isLight ? Colors.white : AppColors.cardDark.withOpacity(0.3),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: primaryColor.withOpacity(0.15), width: 1.5),
                   ),
@@ -392,7 +393,7 @@ class _ShadowMatchingScreenState extends State<ShadowMatchingScreen> with Ticker
                     aspectRatio: 1.5,
                     child: Container(
                       decoration: BoxDecoration(
-                        color: isLight ? Colors.black.withOpacity(0.02) : const Color(0xFF1E293B).withOpacity(0.2),
+                        color: isLight ? Colors.black.withOpacity(0.02) : AppColors.cardDark.withOpacity(0.2),
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(color: primaryColor.withOpacity(0.1), width: 1),
                       ),
@@ -642,14 +643,14 @@ class ShadowMatching3DPainter extends CustomPainter {
         [1, 2, 6, 5], // Right
       ];
 
-      // Curated neon styling colors
+      // Curated styling colors
       final List<Color> faceColors = [
-        const Color(0xFF0EA5E9).withOpacity(0.7),
-        const Color(0xFF0284C7).withOpacity(0.7),
-        const Color(0xFF0369A1).withOpacity(0.7),
-        const Color(0xFF075985).withOpacity(0.7),
-        const Color(0xFF0C4A6E).withOpacity(0.7),
-        const Color(0xFF38BDF8).withOpacity(0.7),
+        const Color(0xFF4CAF7D).withOpacity(0.7),
+        const Color(0xFF2E7D5B).withOpacity(0.7),
+        const Color(0xFF2A6A4C).withOpacity(0.7),
+        const Color(0xFF1F5A40).withOpacity(0.7),
+        const Color(0xFF1E4D3A).withOpacity(0.7),
+        const Color(0xFF7ED9A6).withOpacity(0.7),
       ];
 
       for (int i = 0; i < faceIndices.length; i++) {
@@ -685,7 +686,7 @@ class ShadowMatching3DPainter extends CustomPainter {
 
     final paintSide = Paint()..color = Colors.redAccent..strokeWidth = 3.0..style = PaintingStyle.stroke;
     final paintTop = Paint()..color = Colors.greenAccent..strokeWidth = 3.0..style = PaintingStyle.stroke;
-    final paintFront = Paint()..color = Colors.cyanAccent..strokeWidth = 3.0..style = PaintingStyle.stroke;
+    final paintFront = Paint()..color = const Color(0xFF7ED9A6)..strokeWidth = 3.0..style = PaintingStyle.stroke;
 
     Offset centerOffset2D = Offset(projCenter.x, projCenter.y);
     Offset sideOffset = Offset(projSide.x, projSide.y);
@@ -699,7 +700,7 @@ class ShadowMatching3DPainter extends CustomPainter {
     // Draw little circles at the ends
     canvas.drawCircle(sideOffset, 4, Paint()..color = Colors.redAccent);
     canvas.drawCircle(topOffset, 4, Paint()..color = Colors.greenAccent);
-    canvas.drawCircle(frontOffset, 4, Paint()..color = Colors.cyanAccent);
+    canvas.drawCircle(frontOffset, 4, Paint()..color = const Color(0xFF7ED9A6));
 
     // Draw Labels helper
     void drawAxisLabel(Offset pos, String text, Color color) {
@@ -720,7 +721,7 @@ class ShadowMatching3DPainter extends CustomPainter {
 
     drawAxisLabel(sideOffset + const Offset(0, -12), labelSide, Colors.redAccent);
     drawAxisLabel(topOffset + const Offset(0, -12), labelTop, Colors.greenAccent);
-    drawAxisLabel(frontOffset + const Offset(0, -12), labelFront, Colors.cyanAccent);
+    drawAxisLabel(frontOffset + const Offset(0, -12), labelFront, const Color(0xFF7ED9A6));
   }
 
   @override

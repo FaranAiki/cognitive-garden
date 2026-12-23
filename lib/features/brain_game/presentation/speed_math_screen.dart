@@ -5,6 +5,7 @@ import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_answer_widgets.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 class SpeedMathScreen extends StatefulWidget {
@@ -342,7 +343,7 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
         title: l10n.speedMath,
         description: l10n.speedMathInstruction,
         icon: Icons.flash_on,
-        titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+        titleGradient: const [Color(0xFF7ED9A6), Color(0xFF8FCFA8)],
         startLabel: l10n.startGame,
         onStart: _startSession,
         maxWidth: 560,
@@ -405,7 +406,7 @@ class _SpeedMathScreenState extends State<SpeedMathScreen> {
                           Container(
                             width: 200,
                             decoration: BoxDecoration(
-                              color: isLight ? Colors.black.withOpacity(0.02) : const Color(0xFF1E293B).withOpacity(0.4),
+                              color: isLight ? Colors.black.withOpacity(0.02) : AppColors.cardDark.withOpacity(0.4),
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(color: primaryColor.withOpacity(0.5), width: 2),
                             ),

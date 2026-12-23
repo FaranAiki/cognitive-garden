@@ -130,7 +130,7 @@ class _MovingCupsScreenState extends State<MovingCupsScreen> {
         title: l10n.movingCups,
         description: l10n.movingCups,
         icon: Icons.local_drink,
-        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        titleGradient: const [Color(0xFF6FBE8A), Color(0xFF7ED9A6)],
         startLabel: l10n.startGame,
         onStart: _startRound,
         settings: const [],
@@ -201,7 +201,7 @@ class _MovingCupsScreenState extends State<MovingCupsScreen> {
                 _state == CupsGameState.showing ? l10n.watchTheBall :
                 _state == CupsGameState.shuffling ? l10n.followTheCup : l10n.whereIsIt,
                 style: theme.textTheme.titleMedium?.copyWith(
-                  color: const Color(0xFF38BDF8),
+                  color: const Color(0xFF7ED9A6),
                 ),
               ),
               const SizedBox(height: 64),

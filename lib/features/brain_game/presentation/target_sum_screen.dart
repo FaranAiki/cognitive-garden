@@ -5,6 +5,7 @@ import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 class TargetSumScreen extends StatefulWidget {
@@ -142,7 +143,7 @@ class _TargetSumScreenState extends State<TargetSumScreen> {
         title: l10n.targetSum,
         description: l10n.targetSumDesc,
         icon: Icons.calculate_outlined,
-        titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+        titleGradient: const [Color(0xFF7ED9A6), Color(0xFF8FCFA8)],
         startLabel: l10n.startGame,
         onStart: _startNewGame,
         settings: const [],
@@ -231,7 +232,7 @@ class _TargetSumScreenState extends State<TargetSumScreen> {
                       '${l10n.targetLabel}: $targetSum',
                       style: theme.textTheme.headlineSmall?.copyWith(
                         fontWeight: FontWeight.w900,
-                        color: const Color(0xFF38BDF8),
+                        color: const Color(0xFF7ED9A6),
                       ),
                     ),
                   ],
@@ -241,7 +242,7 @@ class _TargetSumScreenState extends State<TargetSumScreen> {
                   value: targetSum > 0 ? (currentSum / targetSum).clamp(0.0, 1.0) : 0,
                   backgroundColor: isLight ? Colors.black12 : Colors.white10,
                   valueColor: AlwaysStoppedAnimation<Color>(
-                    currentSum > targetSum ? Colors.redAccent : const Color(0xFF38BDF8),
+                    currentSum > targetSum ? Colors.redAccent : const Color(0xFF7ED9A6),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -276,7 +277,7 @@ class _TargetSumScreenState extends State<TargetSumScreen> {
                             decoration: BoxDecoration(
                               color: isSelected 
                                   ? primaryColor 
-                                  : (isLight ? Colors.white : const Color(0xFF1E293B)),
+                                  : (isLight ? Colors.white : AppColors.cardDark),
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(
                                 color: isSelected ? Colors.white : primaryColor.withValues(alpha: 0.3),

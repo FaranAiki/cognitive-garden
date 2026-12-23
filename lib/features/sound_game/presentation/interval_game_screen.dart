@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
@@ -262,28 +263,27 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    const darkBgColor = Color(0xFF030712);
-    const neonBlue = Color(0xFF38BDF8);
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
+    final primaryColor = theme.colorScheme.primary;
 
     if (_showSetup) {
       return GameScaffold.setupScaffold(
         context: context,
         theme: theme,
         isLight: isLight,
-        primary: neonBlue,
+        primary: primaryColor,
         title: l10n.soundIntervalGame,
         description: l10n.soundIntervalGameDesc,
         icon: Icons.play_arrow,
-        titleGradient: const [Color(0xFFEC4899), Color(0xFF8B5CF6)],
+        titleGradient: [theme.colorScheme.primary, const Color(0xFFA7DDB8)],
         startLabel: l10n.startGame,
         onStart: () {
           setState(() => _showSetup = false);
           if (!isLoadingSoundFont) _generateNewRound();
         },
         settings: [
-          GameSettingsWidgets.sectionLabel(theme, neonBlue, l10n.settings, icon: Icons.tune),
+          GameSettingsWidgets.sectionLabel(theme, primaryColor, l10n.settings, icon: Icons.tune),
           Text(l10n.chooseInstrument, style: TextStyle(color: isLight ? Colors.black54 : Colors.white70, fontSize: 12)),
           const SizedBox(height: 8),
           SizedBox(
@@ -299,7 +299,7 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
                       avatar: Icon(inst['icon'] as IconData, size: 16, color: isSelected ? Colors.black : (isLight ? Colors.black54 : Colors.white70)),
                       label: Text(_instrumentName(l10n, inst['nameKey'] as String)),
                       selected: isSelected,
-                      selectedColor: neonBlue,
+                      selectedColor: primaryColor,
                       backgroundColor: isLight ? Colors.black.withOpacity(0.05) : Colors.white.withOpacity(0.05),
                       labelStyle: TextStyle(color: isSelected ? Colors.black : (isLight ? Colors.black87 : Colors.white), fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
                       onSelected: (selected) { if (selected) setState(() => selectedInstrument = inst['id'] as int); },
@@ -310,12 +310,12 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
             ),
           ),
           const SizedBox(height: 12),
-          GameSettingsWidgets.sectionLabel(theme, neonBlue, l10n.intervalDirection, icon: Icons.swap_horiz),
+          GameSettingsWidgets.sectionLabel(theme, primaryColor, l10n.intervalDirection, icon: Icons.swap_horiz),
           const SizedBox(height: 4),
           GameSettingsWidgets.choiceRow<String>(
             theme: theme,
             isLight: isLight,
-            primary: neonBlue,
+            primary: primaryColor,
             values: const ['Ascending', 'Descending'],
             selected: selectedDirection,
             label: (dir) => dir == 'Ascending' ? l10n.intervalAscending : l10n.intervalDescending,
@@ -326,12 +326,12 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
     }
 
     return Scaffold(
-      backgroundColor: darkBgColor,
+      backgroundColor: isLight ? AppColors.scaffoldLight : AppColors.scaffoldDark,
       appBar: GameScaffold.appBar(
         title: l10n.soundIntervalGame,
         onSettings: () => setState(() => _showSetup = true),
         actions: [
-          GameScaffold.scoreAction(context: context, primary: neonBlue, text: l10n.scoreLabel(score)),
+          GameScaffold.scoreAction(context: context, primary: primaryColor, text: l10n.scoreLabel(score)),
         ],
       ),
       body: Center(
@@ -344,14 +344,14 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
               children: [
                 if (isLoadingSoundFont) ...[
                   const SizedBox(height: 100),
-                  const CircularProgressIndicator(color: neonBlue),
+                  CircularProgressIndicator(color: primaryColor),
                   const SizedBox(height: 24),
                   Text(l10n.loadingSoundFont, style: const TextStyle(color: Colors.white70, fontSize: 16)),
                 ] else ...[
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      _StatTile(label: l10n.score, value: "$score", color: neonBlue),
+                      _StatTile(label: l10n.score, value: "$score", color: primaryColor),
                       _StatTile(label: l10n.streak, value: "$streak🔥", color: Colors.orangeAccent),
                     ],
                   ),
@@ -359,9 +359,9 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      _NoteIndicator(label: l10n.firstNote, active: activeNoteIndex == 1, pulseController: _pulseController, color: neonBlue),
+                      _NoteIndicator(label: l10n.firstNote, active: activeNoteIndex == 1, pulseController: _pulseController, color: primaryColor),
                       const SizedBox(width: 48),
-                      _NoteIndicator(label: l10n.secondNote, active: activeNoteIndex == 2, pulseController: _pulseController, color: Colors.purpleAccent),
+                      _NoteIndicator(label: l10n.secondNote, active: activeNoteIndex == 2, pulseController: _pulseController, color: const Color(0xFFA7DDB8)),
                     ],
                   ),
                   const SizedBox(height: 36),
@@ -370,10 +370,10 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
                       decoration: BoxDecoration(
-                        color: isPlaying ? Colors.white.withOpacity(0.05) : neonBlue.withOpacity(0.15),
+                        color: isPlaying ? Colors.white.withOpacity(0.05) : primaryColor.withOpacity(0.15),
                         borderRadius: BorderRadius.circular(30),
-                        border: Border.all(color: neonBlue, width: 1.5),
-                        boxShadow: [if (!isPlaying) BoxShadow(color: neonBlue.withOpacity(0.2), blurRadius: 10, spreadRadius: 1)],
+                        border: Border.all(color: primaryColor, width: 1.5),
+                        boxShadow: [if (!isPlaying) BoxShadow(color: primaryColor.withOpacity(0.2), blurRadius: 10, spreadRadius: 1)],
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -402,7 +402,7 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
                     spacing: 16,
                     runSpacing: 16,
                     isLight: false,
-                    primary: neonBlue,
+                    primary: primaryColor,
                     disabled: isPlaying,
                   ),
                   const SizedBox(height: 36),
@@ -421,7 +421,7 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
                     GameScaffold.primaryButton(
                       label: l10n.nextInterval,
                       icon: Icons.arrow_forward,
-                      primary: neonBlue,
+                      primary: primaryColor,
                       onPressed: _generateNewRound,
                     ),
                   ],

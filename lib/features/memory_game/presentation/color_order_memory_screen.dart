@@ -34,7 +34,7 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
     _NamedColor('Orange', Color(0xFFF97316)),
     _NamedColor('Pink', Color(0xFFEC4899)),
     _NamedColor('Teal', Color(0xFF14B8A6)),
-    _NamedColor('Cyan', Color(0xFF06B6D4)),
+    _NamedColor('Cyan', Color(0xFF5FBF8F)),
   ];
 
   _Phase phase = _Phase.setup;
@@ -264,7 +264,7 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
         title: l10n.colorOrderMemory,
         description: l10n.colorOrderMemoryDesc,
         icon: Icons.palette_outlined,
-        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        titleGradient: const [Color(0xFF6FBE8A), Color(0xFF7ED9A6)],
         startLabel: l10n.startGame,
         onStart: _start,
         maxWidth: 560,
@@ -364,7 +364,7 @@ class _ColorOrderMemoryScreenState extends State<ColorOrderMemoryScreen> {
         children: [
           ShaderMask(
             shaderCallback: (b) => const LinearGradient(
-              colors: [Color(0xFF38BDF8), Color(0xFFA78BFA), Color(0xFFF472B6)],
+              colors: [Color(0xFF7ED9A6), Color(0xFF9FD7A5), Color(0xFFE8A87C)],
             ).createShader(b),
             child: Text(
               l10n.colorOrderMemory,

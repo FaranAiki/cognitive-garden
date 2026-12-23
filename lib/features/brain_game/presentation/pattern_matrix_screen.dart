@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 class PatternMatrixScreen extends StatefulWidget {
@@ -29,7 +30,7 @@ class _Puzzle {
 }
 
 class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
-  static const _colors = [Color(0xFF38BDF8), Color(0xFFF472B6), Color(0xFFFACC15), Color(0xFF34D399)];
+  static const _colors = [Color(0xFF7ED9A6), Color(0xFFE8A87C), Color(0xFFFACC15), Color(0xFF34D399)];
 
   int score = 0;
   bool _showSetup = true;
@@ -136,7 +137,7 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
         title: l10n.patternMatrix,
         description: l10n.patternMatrixDesc,
         icon: Icons.grid_on,
-        titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+        titleGradient: const [Color(0xFF7ED9A6), Color(0xFF8FCFA8)],
         startLabel: l10n.startGame,
         onStart: _startGame,
         settings: const [],
@@ -151,7 +152,7 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
       ]),
       body: Container(
         decoration: BoxDecoration(gradient: RadialGradient(center: const Alignment(0, -0.4), radius: 1.4,
-          colors: isLight ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)] : [const Color(0xFF0F172A), const Color(0xFF030712)])),
+          colors: isLight ? [AppColors.scaffoldLight, const Color(0xFFDDEFE5)] : [AppColors.surfaceDark, AppColors.scaffoldDark])),
         child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 440), child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Column(children: [
@@ -187,7 +188,7 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
               final isAns = i == puzzle.answerIndex;
               final isSel = selected == i;
               Color border = primary.withOpacity(0.25);
-              Color bg = isLight ? Colors.white : const Color(0xFF1E293B).withOpacity(0.6);
+              Color bg = isLight ? Colors.white : AppColors.cardDark.withOpacity(0.6);
               if (answered && isAns) { border = Colors.greenAccent; bg = Colors.greenAccent.withOpacity(0.15); }
               else if (answered && isSel && !isAns) { border = Colors.redAccent; bg = Colors.redAccent.withOpacity(0.15); }
               return Expanded(child: GestureDetector(
@@ -214,7 +215,7 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
 
   Widget _glass({required bool isLight, required Color primary, required Widget child}) {
     return Container(width: double.infinity, padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: isLight ? Colors.white.withOpacity(0.9) : const Color(0xFF1E293B).withOpacity(0.6),
+      decoration: BoxDecoration(color: isLight ? Colors.white.withOpacity(0.9) : AppColors.cardDark.withOpacity(0.6),
         borderRadius: BorderRadius.circular(20), border: Border.all(color: primary.withOpacity(0.25), width: 1.5),
         boxShadow: [BoxShadow(color: primary.withOpacity(0.08), blurRadius: 16, offset: const Offset(0, 6))]),
       child: child);

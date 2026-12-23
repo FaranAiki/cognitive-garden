@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 
 class MentalRotationScreen extends StatefulWidget {
@@ -175,7 +176,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
         title: l10n.mentalRotation,
         description: l10n.mentalRotationPrompt,
         icon: Icons.rotate_right,
-        titleGradient: const [Color(0xFF60A5FA), Color(0xFF2563EB)],
+        titleGradient: const [Color(0xFF8FCFA8), Color(0xFF2E7D5B)],
         startLabel: l10n.startGame,
         onStart: _startGame,
         maxWidth: 440,
@@ -217,7 +218,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
               final isAns = i == answerIndex;
               final isSel = selected == i;
               Color border = primary.withOpacity(0.25);
-              Color bg = isLight ? Colors.white : const Color(0xFF1E293B).withOpacity(0.6);
+              Color bg = isLight ? Colors.white : AppColors.cardDark.withOpacity(0.6);
               if (answered && isAns) {
                 border = Colors.greenAccent;
                 bg = Colors.greenAccent.withOpacity(0.12);
@@ -234,7 +235,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: border, width: 1.5),
                   ),
-                  child: Center(child: _shapeWidget(options[i], 22, isLight ? const Color(0xFF0F172A) : Colors.white)),
+                  child: Center(child: _shapeWidget(options[i], 22, isLight ? AppColors.surfaceDark : Colors.white)),
                 ),
               );
             },

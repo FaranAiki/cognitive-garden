@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
@@ -266,7 +267,7 @@ class _AnagramScreenState extends State<AnagramScreen> {
       child: Column(
         children: [
           ShaderMask(
-            shaderCallback: (b) => const LinearGradient(colors: [Color(0xFFA78BFA), Color(0xFF38BDF8)]).createShader(b),
+            shaderCallback: (b) => const LinearGradient(colors: [Color(0xFF9FD7A5), Color(0xFF7ED9A6)]).createShader(b),
             child: Text(
               l10n.anagram,
               style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w900, color: Colors.white),
@@ -433,7 +434,7 @@ class _AnagramScreenState extends State<AnagramScreen> {
                       height: 52,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: isLight ? Colors.white : const Color(0xFF0F172A),
+                        color: isLight ? Colors.white : AppColors.surfaceDark,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: primary.withOpacity(0.35), width: 1.5),
                         boxShadow: [BoxShadow(color: primary.withOpacity(0.08), blurRadius: 8, offset: const Offset(0, 4))],
@@ -460,7 +461,7 @@ class _AnagramScreenState extends State<AnagramScreen> {
                   decoration: InputDecoration(
                     hintText: l10n.anagramTypeAnswer,
                     filled: true,
-                    fillColor: isLight ? Colors.white : const Color(0xFF0F172A).withOpacity(0.5),
+                    fillColor: isLight ? Colors.white : AppColors.surfaceDark.withOpacity(0.5),
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: primary.withOpacity(0.3))),
                     enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: primary.withOpacity(0.35))),
                     focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: primary, width: 2)),

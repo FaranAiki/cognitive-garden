@@ -188,7 +188,7 @@ class _TypingSprintScreenState extends State<TypingSprintScreen> {
       title: l10n.typingSprint,
       description: l10n.typingSprintDesc,
       icon: Icons.keyboard,
-      titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+      titleGradient: const [Color(0xFF7ED9A6), Color(0xFF8FCFA8)],
       startLabel: l10n.startGame,
       onStart: _startCountdown,
       settings: [

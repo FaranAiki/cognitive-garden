@@ -122,7 +122,7 @@ class _StroopGameScreenState extends State<StroopGameScreen> {
         title: l10n.brainReflexStroop,
         description: l10n.pickInkColor,
         icon: Icons.psychology,
-        titleGradient: const [Color(0xFFEC4899), Color(0xFF8B5CF6)],
+        titleGradient: const [Color(0xFF7FBF9A), Color(0xFF6FBE8A)],
         startLabel: l10n.startGame,
         onStart: _startNewGame,
         settings: const [],

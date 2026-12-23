@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 import 'package:flutter/services.dart';
@@ -181,7 +182,7 @@ class _ReactionTimeScreenState extends State<ReactionTimeScreen> {
         subText = "";
         break;
       case ReactionState.tapped:
-        bgColor = const Color(0xFF030712); // Dark background
+        bgColor = AppColors.scaffoldDark; // Dark background
         mainText = l10n.millisecondsShort(_reactionTimes.last);
         subText = l10n.tapToContinue;
         break;

@@ -204,7 +204,7 @@ class _NumberSeriesScreenState extends State<NumberSeriesScreen> {
 
   Widget _setup(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
     return SingleChildScrollView(padding: const EdgeInsets.all(24), child: Column(children: [
-      ShaderMask(shaderCallback: (b) => const LinearGradient(colors: [Color(0xFF34D399), Color(0xFF38BDF8)]).createShader(b),
+      ShaderMask(shaderCallback: (b) => const LinearGradient(colors: [Color(0xFF34D399), Color(0xFF7ED9A6)]).createShader(b),
         child: Text(l10n.numberSeries, style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w900, color: Colors.white), textAlign: TextAlign.center)),
       const SizedBox(height: 8),
       Text(l10n.numberSeriesDesc, style: theme.textTheme.bodyMedium?.copyWith(color: isLight ? Colors.black54 : Colors.white60), textAlign: TextAlign.center),

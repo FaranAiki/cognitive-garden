@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 class MemoryCardsScreen extends StatefulWidget {
@@ -129,7 +130,7 @@ class _MemoryCardsScreenState extends State<MemoryCardsScreen> {
   }
 
   BoxDecoration _bg(bool isLight) => BoxDecoration(gradient: RadialGradient(center: const Alignment(0, -0.4), radius: 1.4,
-    colors: isLight ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)] : [const Color(0xFF0F172A), const Color(0xFF030712)]));
+    colors: isLight ? [AppColors.scaffoldLight, const Color(0xFFDDEFE5)] : [AppColors.surfaceDark, AppColors.scaffoldDark]));
 
   @override
   Widget build(BuildContext context) {
@@ -147,7 +148,7 @@ class _MemoryCardsScreenState extends State<MemoryCardsScreen> {
         title: l10n.memorySequence,
         description: l10n.memorySequenceDesc,
         icon: Icons.style,
-        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        titleGradient: const [Color(0xFF6FBE8A), Color(0xFF7ED9A6)],
         startLabel: l10n.startGame,
         onStart: _setup,
         settings: const [],
@@ -181,7 +182,7 @@ class _MemoryCardsScreenState extends State<MemoryCardsScreen> {
                     duration: const Duration(milliseconds: 250),
                     decoration: BoxDecoration(
                       gradient: faceUp ? LinearGradient(colors: [primary, primary.withOpacity(0.6)]) : null,
-                      color: faceUp ? null : (isLight ? Colors.white : const Color(0xFF1E293B)),
+                      color: faceUp ? null : (isLight ? Colors.white : AppColors.cardDark),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: matched[i] ? Colors.greenAccent : primary.withOpacity(faceUp ? 0.8 : 0.2), width: 1.5),
                       boxShadow: [BoxShadow(color: primary.withOpacity(faceUp ? 0.25 : 0.05), blurRadius: 10, offset: const Offset(0, 4))],

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
@@ -191,28 +192,27 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    const darkBgColor = Color(0xFF030712);
-    const neonBlue = Color(0xFF38BDF8);
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
+    final primaryColor = theme.colorScheme.primary;
 
     if (_showSetup) {
       return GameScaffold.setupScaffold(
         context: context,
         theme: theme,
         isLight: isLight,
-        primary: neonBlue,
+        primary: primaryColor,
         title: l10n.perfectPitchTrainer,
         description: l10n.trainMusicPitch,
         icon: Icons.play_arrow,
-        titleGradient: const [Color(0xFF818CF8), Color(0xFF4F46E5)],
+        titleGradient: [theme.colorScheme.primary, const Color(0xFFA7DDB8)],
         startLabel: l10n.startGame,
         onStart: () {
           setState(() => _showSetup = false);
           if (!isLoadingSoundFont) _generateNewRound();
         },
         settings: [
-          GameSettingsWidgets.sectionLabel(theme, neonBlue, l10n.synthesizerSettings, icon: Icons.tune),
+          GameSettingsWidgets.sectionLabel(theme, primaryColor, l10n.synthesizerSettings, icon: Icons.tune),
           Text(l10n.chooseInstrument, style: TextStyle(color: isLight ? Colors.black54 : Colors.white70, fontSize: 13)),
           const SizedBox(height: 8),
           SizedBox(
@@ -228,7 +228,7 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                       avatar: Icon(inst['icon'] as IconData, size: 16, color: isSelected ? Colors.black : (isLight ? Colors.black54 : Colors.white70)),
                       label: Text(_instrumentName(l10n, inst['nameKey'] as String)),
                       selected: isSelected,
-                      selectedColor: neonBlue,
+                      selectedColor: primaryColor,
                       backgroundColor: isLight ? Colors.black.withOpacity(0.05) : Colors.white.withOpacity(0.05),
                       labelStyle: TextStyle(color: isSelected ? Colors.black : (isLight ? Colors.black87 : Colors.white), fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
                       onSelected: (selected) { if (selected) setState(() => selectedInstrument = inst['id'] as int); },
@@ -242,19 +242,19 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
           GameSettingsWidgets.switchTile(
             theme: theme,
             isLight: isLight,
-            primary: neonBlue,
+            primary: primaryColor,
             title: l10n.randomizeOctave,
             value: randomizeOctave,
             onChanged: (val) => setState(() => randomizeOctave = val),
           ),
           if (!randomizeOctave) ...[
             const SizedBox(height: 12),
-            GameSettingsWidgets.sectionLabel(theme, neonBlue, l10n.fixedOctave, icon: Icons.music_note),
+            GameSettingsWidgets.sectionLabel(theme, primaryColor, l10n.fixedOctave, icon: Icons.music_note),
             const SizedBox(height: 4),
             GameSettingsWidgets.choiceRow<int>(
               theme: theme,
               isLight: isLight,
-              primary: neonBlue,
+              primary: primaryColor,
               values: const [3, 4, 5],
               selected: selectedOctave,
               label: (oct) => l10n.noteC(oct),
@@ -266,12 +266,12 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
     }
 
     return Scaffold(
-      backgroundColor: darkBgColor,
+      backgroundColor: isLight ? AppColors.scaffoldLight : AppColors.scaffoldDark,
       appBar: GameScaffold.appBar(
         title: l10n.perfectPitchTrainer,
         onSettings: () => setState(() => _showSetup = true),
         actions: [
-          GameScaffold.scoreAction(context: context, primary: neonBlue, text: l10n.scoreLabel(score)),
+          GameScaffold.scoreAction(context: context, primary: primaryColor, text: l10n.scoreLabel(score)),
         ],
       ),
       body: Center(
@@ -284,7 +284,7 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
               children: [
                 if (isLoadingSoundFont) ...[
                   const SizedBox(height: 100),
-                  const CircularProgressIndicator(color: neonBlue),
+                  CircularProgressIndicator(color: primaryColor),
                   const SizedBox(height: 24),
                   Text(
                     l10n.loadingSoundFont,
@@ -294,7 +294,7 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      _StatTile(label: l10n.score, value: "$score", color: neonBlue),
+                      _StatTile(label: l10n.score, value: "$score", color: primaryColor),
                       _StatTile(label: l10n.streak, value: "$streak🔥", color: Colors.orangeAccent),
                     ],
                   ),
@@ -317,12 +317,12 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                             height: 130,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              gradient: const RadialGradient(
-                                colors: [neonBlue, Color(0xFF0284C7)],
+                              gradient: RadialGradient(
+                                colors: [primaryColor, const Color(0xFF2E7D5B)],
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: neonBlue.withOpacity(isPlaying ? 0.6 : 0.3),
+                                  color: primaryColor.withOpacity(isPlaying ? 0.6 : 0.3),
                                   blurRadius: isPlaying ? 30 : 15,
                                   spreadRadius: isPlaying ? 8 : 2,
                                 )
@@ -344,7 +344,7 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.02),
                       borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: neonBlue.withOpacity(0.15), width: 1),
+                      border: Border.all(color: primaryColor.withOpacity(0.15), width: 1),
                     ),
                     child: GameChoiceGrid<String>(
                       options: notes.map((n) => ChoiceOption<String>(value: n, label: n)).toList(),
@@ -357,7 +357,7 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                       spacing: 12,
                       runSpacing: 12,
                       isLight: false,
-                      primary: neonBlue,
+                      primary: primaryColor,
                       disabled: isCorrect != null,
                     ),
                   ),
@@ -381,7 +381,7 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                     GameScaffold.primaryButton(
                       label: l10n.nextNote,
                       icon: Icons.refresh,
-                      primary: neonBlue,
+                      primary: primaryColor,
                       onPressed: _generateNewRound,
                     ),
                   ],

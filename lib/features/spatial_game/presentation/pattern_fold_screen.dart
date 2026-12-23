@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/game_answer_widgets.dart';
 
@@ -48,11 +49,11 @@ class _PatternFoldScreenState extends State<PatternFoldScreen> with SingleTicker
 
   // Color palette for faces
   static const List<Color> _faceColors = [
-    Color(0xFF38BDF8), // cyan
-    Color(0xFFEC4899), // pink
+    Color(0xFF7ED9A6), // cyan
+    Color(0xFF7FBF9A), // pink
     Color(0xFF10B981), // green
     Color(0xFFFACC15), // yellow
-    Color(0xFF8B5CF6), // purple
+    Color(0xFF6FBE8A), // purple
     Color(0xFFF97316), // orange
   ];
 
@@ -196,7 +197,7 @@ class _PatternFoldScreenState extends State<PatternFoldScreen> with SingleTicker
       title: l10n.patternFold,
       description: l10n.patternFoldDesc,
       icon: Icons.view_in_ar,
-      titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+      titleGradient: const [Color(0xFF7ED9A6), Color(0xFF8FCFA8)],
       startLabel: l10n.startGame,
       onStart: _startGame,
       maxWidth: 520,
@@ -286,7 +287,7 @@ class _PatternFoldScreenState extends State<PatternFoldScreen> with SingleTicker
                       return AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
                         decoration: BoxDecoration(
-                          color: isLight ? Colors.white.withOpacity(0.85) : const Color(0xFF1E293B).withOpacity(0.5),
+                          color: isLight ? Colors.white.withOpacity(0.85) : AppColors.cardDark.withOpacity(0.5),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: borderColor, width: 2),
                           boxShadow: highlight
@@ -396,7 +397,7 @@ class _PatternFoldScreenState extends State<PatternFoldScreen> with SingleTicker
         gradient: RadialGradient(
           center: const Alignment(0, -0.5),
           radius: 1.2,
-          colors: isLight ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)] : [const Color(0xFF0F172A), const Color(0xFF030712)],
+          colors: isLight ? [AppColors.scaffoldLight, const Color(0xFFDDEFE5)] : [AppColors.surfaceDark, AppColors.scaffoldDark],
         ),
       );
 
@@ -405,7 +406,7 @@ class _PatternFoldScreenState extends State<PatternFoldScreen> with SingleTicker
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: isLight ? Colors.white.withOpacity(0.85) : const Color(0xFF1E293B).withOpacity(0.5),
+        color: isLight ? Colors.white.withOpacity(0.85) : AppColors.cardDark.withOpacity(0.5),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: primary.withOpacity(0.2), width: 1.5),
         boxShadow: [BoxShadow(color: primary.withOpacity(0.06), blurRadius: 16, offset: const Offset(0, 4))],

@@ -5,6 +5,7 @@ import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_answer_widgets.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 class DigitSpanScreen extends StatefulWidget {
@@ -122,8 +123,8 @@ class _DigitSpanScreenState extends State<DigitSpanScreen> {
           center: const Alignment(0, -0.4),
           radius: 1.4,
           colors: isLight
-              ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)]
-              : [const Color(0xFF0F172A), const Color(0xFF030712)],
+              ? [AppColors.scaffoldLight, const Color(0xFFDDEFE5)]
+              : [AppColors.surfaceDark, AppColors.scaffoldDark],
         ),
       );
 
@@ -132,7 +133,7 @@ class _DigitSpanScreenState extends State<DigitSpanScreen> {
       width: double.infinity,
       padding: padding ?? const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: isLight ? Colors.white.withOpacity(0.9) : const Color(0xFF1E293B).withOpacity(0.6),
+        color: isLight ? Colors.white.withOpacity(0.9) : AppColors.cardDark.withOpacity(0.6),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: primary.withOpacity(0.25), width: 1.5),
         boxShadow: [BoxShadow(color: primary.withOpacity(0.08), blurRadius: 16, offset: const Offset(0, 6))],
@@ -188,7 +189,7 @@ class _DigitSpanScreenState extends State<DigitSpanScreen> {
       title: l10n.digitSpan,
       description: l10n.digitSpanDesc,
       icon: Icons.pin,
-      titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+      titleGradient: const [Color(0xFF7ED9A6), Color(0xFF8FCFA8)],
       startLabel: l10n.startGame,
       onStart: _start,
       settings: [

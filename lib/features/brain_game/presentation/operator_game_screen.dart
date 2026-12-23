@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 class OperatorGameScreen extends StatefulWidget {
@@ -291,7 +292,7 @@ class _OperatorGameScreenState extends State<OperatorGameScreen> with SingleTick
         title: l10n.operatorGame,
         description: l10n.operatorGameDesc,
         icon: Icons.calculate,
-        titleGradient: const [Color(0xFF38BDF8), Color(0xFF10B981)],
+        titleGradient: const [Color(0xFF7ED9A6), Color(0xFF10B981)],
         startLabel: l10n.startGame,
         onStart: _startNewGame,
         settings: const [],
@@ -478,7 +479,7 @@ class _OperatorGameScreenState extends State<OperatorGameScreen> with SingleTick
                                   borderRadius: BorderRadius.circular(20),
                                   side: BorderSide(color: primaryColor.withOpacity(0.3), width: 1.5),
                                 ),
-                                backgroundColor: isLight ? Colors.white : const Color(0xFF1E293B).withOpacity(0.6),
+                                backgroundColor: isLight ? Colors.white : AppColors.cardDark.withOpacity(0.6),
                                 elevation: 0,
                                 padding: EdgeInsets.zero,
                               ),

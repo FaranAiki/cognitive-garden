@@ -5,6 +5,7 @@ import 'package:vector_math/vector_math_64.dart' as v;
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 class SpatialIqScreen extends StatefulWidget {
@@ -198,7 +199,7 @@ class _SpatialIqScreenState extends State<SpatialIqScreen> {
         title: l10n.spatialIq,
         description: l10n.spatialIqDesc,
         icon: Icons.extension,
-        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        titleGradient: const [Color(0xFF6FBE8A), Color(0xFF7ED9A6)],
         startLabel: l10n.startGame,
         onStart: _startGame,
         settings: const [],
@@ -283,7 +284,7 @@ class _SpatialIqScreenState extends State<SpatialIqScreen> {
                   },
                   child: Container(
                     decoration: BoxDecoration(
-                      color: Theme.of(context).brightness == Brightness.light ? Colors.black.withOpacity(0.05) : const Color(0xFF1E293B).withOpacity(0.5),
+                      color: Theme.of(context).brightness == Brightness.light ? Colors.black.withOpacity(0.05) : AppColors.cardDark.withOpacity(0.5),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
                         color: submitted 
@@ -329,7 +330,7 @@ class _SpatialIqScreenState extends State<SpatialIqScreen> {
                 onPressed: _generateLevel,
                 style: ElevatedButton.styleFrom(
                   minimumSize: const Size(double.infinity, 56),
-                  backgroundColor: const Color(0xFF0284C7),
+                  backgroundColor: const Color(0xFF2E7D5B),
                 ),
                 child: Text(l10n.playAgain),
               ),
@@ -496,12 +497,12 @@ class BlockPainter extends CustomPainter {
       ];
 
       final List<Color> faceColors = [
-        const Color(0xFF0EA5E9).withOpacity(0.8),
-        const Color(0xFF0284C7).withOpacity(0.8),
-        const Color(0xFF0369A1).withOpacity(0.8),
-        const Color(0xFF075985).withOpacity(0.8),
-        const Color(0xFF0C4A6E).withOpacity(0.8),
-        const Color(0xFF38BDF8).withOpacity(0.8),
+        const Color(0xFF4CAF7D).withOpacity(0.8),
+        const Color(0xFF2E7D5B).withOpacity(0.8),
+        const Color(0xFF2A6A4C).withOpacity(0.8),
+        const Color(0xFF1F5A40).withOpacity(0.8),
+        const Color(0xFF1E4D3A).withOpacity(0.8),
+        const Color(0xFF7ED9A6).withOpacity(0.8),
       ];
 
       for (int i = 0; i < faceIndices.length; i++) {
@@ -538,7 +539,7 @@ class BlockPainter extends CustomPainter {
         [0, 4], [1, 5], [2, 6], [3, 7], // Connections
       ];
 
-      final cageColor = const Color(0xFF38BDF8).withOpacity(0.4);
+      final cageColor = const Color(0xFF7ED9A6).withOpacity(0.4);
       for (var edge in cageEdges) {
         v.Vector3 p1 = projectedCage[edge[0]];
         v.Vector3 p2 = projectedCage[edge[1]];
@@ -569,7 +570,7 @@ class BlockPainter extends CustomPainter {
           [v.Vector3(offsetVal, -half, half), v.Vector3(offsetVal, half, half)],
         ];
 
-        final gridLineColor = const Color(0xFF38BDF8).withOpacity(0.15);
+        final gridLineColor = const Color(0xFF7ED9A6).withOpacity(0.15);
         for (var segment in gridLineSegments) {
           v.Vector3 p1Local = segment[0];
           v.Vector3 p2Local = segment[1];
@@ -632,7 +633,7 @@ class _FaceRenderable extends _Renderable {
       ..style = PaintingStyle.fill;
 
     final borderPaint = Paint()
-      ..color = const Color(0xFF38BDF8).withOpacity(0.5)
+      ..color = const Color(0xFF7ED9A6).withOpacity(0.5)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.0;
 

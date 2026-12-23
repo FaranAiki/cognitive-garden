@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 class ChimpGameScreen extends StatefulWidget {
@@ -261,7 +262,7 @@ class _ChimpGameScreenState extends State<ChimpGameScreen> with TickerProviderSt
         title: l10n.chimpGame,
         description: l10n.blindModeDesc,
         icon: Icons.grid_view,
-        titleGradient: const [Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+        titleGradient: const [Color(0xFF6FBE8A), Color(0xFF7ED9A6)],
         startLabel: l10n.startGame,
         onStart: _restartGame,
         settings: const [],
@@ -358,7 +359,7 @@ class _ChimpGameScreenState extends State<ChimpGameScreen> with TickerProviderSt
                     child: Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: isLight ? Colors.black.withOpacity(0.02) : const Color(0xFF1E293B).withOpacity(0.3),
+                        color: isLight ? Colors.black.withOpacity(0.02) : AppColors.cardDark.withOpacity(0.3),
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(color: primaryColor.withOpacity(0.15), width: 1.5),
                       ),

@@ -186,7 +186,7 @@ class _WordMemoryScreenState extends State<WordMemoryScreen> with SingleTickerPr
       title: l10n.wordMemory,
       description: l10n.wordMemoryDesc,
       icon: Icons.menu_book,
-      titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+      titleGradient: const [Color(0xFF7ED9A6), Color(0xFF8FCFA8)],
       startLabel: l10n.startGame,
       onStart: _startGame,
       settings: [
@@ -423,7 +423,7 @@ class _WordMemoryScreenState extends State<WordMemoryScreen> with SingleTickerPr
                       children: [
                         _statRow('Level $level reached', Icons.trending_up, primary, theme),
                         const SizedBox(height: 8),
-                        _statRow('$_wordCount words at peak', Icons.text_fields, const Color(0xFF818CF8), theme),
+                        _statRow('$_wordCount words at peak', Icons.text_fields, const Color(0xFF8FCFA8), theme),
                       ],
                     ),
                   ),

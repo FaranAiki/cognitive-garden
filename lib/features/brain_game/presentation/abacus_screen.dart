@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/game_answer_widgets.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
@@ -247,7 +248,7 @@ class _AbacusScreenState extends State<AbacusScreen> {
         title: l10n.abacusGame,
         description: l10n.abacusGame,
         icon: Icons.calculate,
-        titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+        titleGradient: const [Color(0xFF7ED9A6), Color(0xFF8FCFA8)],
         startLabel: l10n.startGame,
         onStart: _startNewGame,
         settings: const [],
@@ -337,7 +338,7 @@ class _AbacusScreenState extends State<AbacusScreen> {
                       l10n.abacusTarget(targetNumber),
                       style: theme.textTheme.headlineMedium?.copyWith(
                         fontWeight: FontWeight.w900,
-                        color: const Color(0xFF38BDF8),
+                        color: const Color(0xFF7ED9A6),
                       ),
                     )
                     else
@@ -346,7 +347,7 @@ class _AbacusScreenState extends State<AbacusScreen> {
                         decoration: BoxDecoration(
                           color: Colors.black12,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: const Color(0xFF38BDF8)),
+                          border: Border.all(color: const Color(0xFF7ED9A6)),
                         ),
                         child: Text(
                           userInput.isEmpty ? "?" : userInput,
@@ -368,7 +369,7 @@ class _AbacusScreenState extends State<AbacusScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF1E293B),
+                          color: AppColors.cardDark,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: Colors.brown.shade700, width: 8),
                           boxShadow: const [
@@ -399,7 +400,7 @@ class _AbacusScreenState extends State<AbacusScreen> {
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size.fromHeight(60),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                      backgroundColor: const Color(0xFF38BDF8),
+                      backgroundColor: const Color(0xFF7ED9A6),
                       foregroundColor: Colors.white,
                     ),
                     child: Text(l10n.submit, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
@@ -413,7 +414,7 @@ class _AbacusScreenState extends State<AbacusScreen> {
                     onSubmit: () => _onNumberPadTap(l10n.enterKey),
                     submitLabel: l10n.submit,
                     isLight: theme.brightness == Brightness.light,
-                    primary: const Color(0xFF38BDF8),
+                    primary: const Color(0xFF7ED9A6),
                     showMinus: false,
                   ),
                 ),

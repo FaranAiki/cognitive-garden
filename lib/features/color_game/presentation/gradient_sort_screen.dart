@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 class GradientSortScreen extends StatefulWidget {
@@ -137,7 +138,7 @@ class _GradientSortScreenState extends State<GradientSortScreen> {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
-    final primaryColor = const Color(0xFF38BDF8); // neon blue
+    final primaryColor = theme.colorScheme.primary;
     if (_showSetup) {
       return GameScaffold.setupScaffold(
         context: context,
@@ -147,7 +148,7 @@ class _GradientSortScreenState extends State<GradientSortScreen> {
         title: l10n.gradientSort,
         description: l10n.gradientSortDesc,
         icon: Icons.gradient,
-        titleGradient: const [Color(0xFFEC4899), Color(0xFFF59E0B)],
+        titleGradient: const [Color(0xFF7FBF9A), Color(0xFFF59E0B)],
         startLabel: l10n.startGame,
         onStart: _beginGame,
         settings: const [],
@@ -156,7 +157,7 @@ class _GradientSortScreenState extends State<GradientSortScreen> {
 
 
     return Scaffold(
-      backgroundColor: isLight ? const Color(0xFFF8FAFC) : const Color(0xFF030712),
+      backgroundColor: isLight ? AppColors.scaffoldLight : AppColors.scaffoldDark,
       appBar: AppBar(
         title: Text(l10n.gradientSort),
         backgroundColor: Colors.transparent,
@@ -178,7 +179,7 @@ class _GradientSortScreenState extends State<GradientSortScreen> {
                 Container(
                   padding: const EdgeInsets.all(16.0),
                   decoration: BoxDecoration(
-                    color: isLight ? Colors.white : const Color(0xFF1E293B).withOpacity(0.3),
+                    color: isLight ? Colors.white : AppColors.cardDark.withOpacity(0.3),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: primaryColor.withOpacity(0.15), width: 1.5),
                   ),

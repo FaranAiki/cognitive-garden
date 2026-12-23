@@ -101,7 +101,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.tebakHexRgb,
     subtitle: (l) => l.pointDiffSystem,
     icon: Icons.palette_outlined,
-    gradient: const [Color(0xFF0EA5E9), Color(0xFF2563EB)],
+    gradient: const [Color(0xFF4CAF7D), Color(0xFF2E7D5B)],
     builder: () => const ColorGameScreen(mode: ColorGameMode.rgb),
   ),
   GameDef(
@@ -111,7 +111,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.tebakHexCmyk,
     subtitle: (l) => l.cmykChallenge,
     icon: Icons.color_lens_outlined,
-    gradient: const [Color(0xFF06B6D4), Color(0xFF0891B2)],
+    gradient: const [Color(0xFF5FBF8F), Color(0xFF4F9F76)],
     builder: () => const ColorGameScreen(mode: ColorGameMode.cmyk),
   ),
   GameDef(
@@ -121,7 +121,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.tebakHexRyb,
     subtitle: (l) => l.rybChallenge,
     icon: Icons.invert_colors_outlined,
-    gradient: const [Color(0xFFEF4444), Color(0xFF3B82F6)],
+    gradient: const [Color(0xFFEF4444), Color(0xFF5FAE7D)],
     builder: () => const ColorGameScreen(mode: ColorGameMode.ryb),
   ),
   GameDef(
@@ -131,7 +131,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.gradientSort,
     subtitle: (l) => l.gradientSortDesc,
     icon: Icons.filter_hdr_outlined,
-    gradient: const [Color(0xFF8B5CF6), Color(0xFF6D28D9)],
+    gradient: const [Color(0xFF6FBE8A), Color(0xFF3F8F6B)],
     builder: () => const GradientSortScreen(),
   ),
   GameDef(
@@ -141,7 +141,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.oddOneOut,
     subtitle: (l) => l.oddOneOutDesc,
     icon: Icons.grain_outlined,
-    gradient: const [Color(0xFFEC4899), Color(0xFFD946EF)],
+    gradient: const [Color(0xFF7FBF9A), Color(0xFF8FCFA8)],
     builder: () => const OddOneOutScreen(),
   ),
 
@@ -153,7 +153,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.perfectPitch,
     subtitle: (l) => l.trainMusicPitch,
     icon: Icons.music_note_outlined,
-    gradient: const [Color(0xFF818CF8), Color(0xFF4F46E5)],
+    gradient: const [Color(0xFF8FCFA8), Color(0xFF3F8F6B)],
     builder: () => const SoundGameScreen(),
   ),
   GameDef(
@@ -163,7 +163,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.soundIntervalGame,
     subtitle: (l) => l.soundIntervalGameDesc,
     icon: Icons.graphic_eq_outlined,
-    gradient: const [Color(0xFFEC4899), Color(0xFF8B5CF6)],
+    gradient: const [Color(0xFF7FBF9A), Color(0xFF6FBE8A)],
     builder: () => const IntervalGameScreen(),
   ),
 
@@ -176,7 +176,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.stroopArithmetic,
     subtitle: (l) => l.stroopArithmeticDesc,
     icon: Icons.calculate,
-    gradient: const [Color(0xFFF43F5E), Color(0xFF8B5CF6)],
+    gradient: const [Color(0xFFF43F5E), Color(0xFF6FBE8A)],
     builder: () => const StroopArithmeticScreen(),
   ),
   GameDef(
@@ -186,7 +186,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.brainReflex,
     subtitle: (l) => l.stroopTestDesc,
     icon: Icons.psychology_outlined,
-    gradient: const [Color(0xFF2DD4BF), Color(0xFF0D9488)],
+    gradient: const [Color(0xFF8ED9B0), Color(0xFF3E8F6A)],
     builder: () => const StroopGameScreen(),
   ),
   GameDef(
@@ -216,7 +216,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.nBack,
     subtitle: (l) => l.nBackDesc,
     icon: Icons.grid_view_outlined,
-    gradient: const [Color(0xFF38BDF8), Color(0xFF0284C7)],
+    gradient: const [Color(0xFF7ED9A6), Color(0xFF2E7D5B)],
     builder: () => const NBackScreen(),
   ),
   GameDef(
@@ -226,7 +226,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.typingSprint,
     subtitle: (l) => l.typingSprintDesc,
     icon: Icons.keyboard_outlined,
-    gradient: const [Color(0xFF2DD4BF), Color(0xFF0891B2)],
+    gradient: const [Color(0xFF8ED9B0), Color(0xFF4F9F76)],
     builder: () => const TypingSprintScreen(),
   ),
   GameDef(
@@ -236,7 +236,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.targetSum,
     subtitle: (l) => l.targetSumDesc,
     icon: Icons.functions,
-    gradient: const [Color(0xFF8B5CF6), Color(0xFF4F46E5)],
+    gradient: const [Color(0xFF6FBE8A), Color(0xFF3F8F6B)],
     builder: () => const TargetSumScreen(),
   ),
   GameDef(
@@ -246,7 +246,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.patternMatrix,
     subtitle: (l) => l.patternMatrixDesc,
     icon: Icons.apps,
-    gradient: const [Color(0xFF22D3EE), Color(0xFF0891B2)],
+    gradient: const [Color(0xFF7ED9A6), Color(0xFF4F9F76)],
     builder: () => const PatternMatrixScreen(),
   ),
   GameDef(
@@ -268,7 +268,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.abacusGame,
     subtitle: (l) => l.abacusGameDesc,
     icon: Icons.calculate_outlined,
-    gradient: const [Color(0xFF38BDF8), Color(0xFF0284C7)],
+    gradient: const [Color(0xFF7ED9A6), Color(0xFF2E7D5B)],
     builder: () => const AbacusScreen(),
   ),
   GameDef(
@@ -278,7 +278,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.operatorGame,
     subtitle: (l) => l.operatorGameDesc,
     icon: Icons.calculate_outlined,
-    gradient: const [Color(0xFF38BDF8), Color(0xFF0284C7)],
+    gradient: const [Color(0xFF7ED9A6), Color(0xFF2E7D5B)],
     builder: () => const OperatorGameScreen(),
   ),
   GameDef(
@@ -288,7 +288,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.game24,
     subtitle: (l) => l.game24Desc,
     icon: Icons.filter_4,
-    gradient: const [Color(0xFF818CF8), Color(0xFF4F46E5)],
+    gradient: const [Color(0xFF8FCFA8), Color(0xFF3F8F6B)],
     builder: () => const Game24Screen(),
   ),
   GameDef(
@@ -308,7 +308,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.baseDecoder,
     subtitle: (l) => l.baseDecoderDesc,
     icon: Icons.code_outlined,
-    gradient: const [Color(0xFF818CF8), Color(0xFF6D28D9)],
+    gradient: const [Color(0xFF8FCFA8), Color(0xFF3F8F6B)],
     builder: () => const BaseDecoderScreen(),
   ),
   GameDef(
@@ -318,7 +318,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.primeFactor,
     subtitle: (l) => l.primeFactorDesc,
     icon: Icons.calculate_outlined,
-    gradient: const [Color(0xFF2DD4BF), Color(0xFF0D9488)],
+    gradient: const [Color(0xFF8ED9B0), Color(0xFF3E8F6A)],
     builder: () => const PrimeFactorScreen(),
   ),
   GameDef(
@@ -348,7 +348,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.cryptarithm,
     subtitle: (l) => l.cryptarithmDesc,
     icon: Icons.lock_open,
-    gradient: const [Color(0xFFA78BFA), Color(0xFF7C3AED)],
+    gradient: const [Color(0xFF9FD7A5), Color(0xFF5FAE7D)],
     builder: () => const CryptarithmScreen(),
   ),
   GameDef(
@@ -358,7 +358,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.discoMath,
     subtitle: (l) => l.discoMathDesc,
     icon: Icons.music_note_outlined,
-    gradient: const [Color(0xFFE879F9), Color(0xFF6366F1)],
+    gradient: const [Color(0xFFE879F9), Color(0xFF5FAE7D)],
     builder: () => const DiscoMathScreen(),
   ),
   GameDef(
@@ -379,7 +379,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.arithmeticThreads,
     subtitle: (l) => l.arithmeticThreadsDesc,
     icon: Icons.account_tree_outlined,
-    gradient: const [Color(0xFF22D3EE), Color(0xFF6366F1)],
+    gradient: const [Color(0xFF7ED9A6), Color(0xFF5FAE7D)],
     builder: () => const ArithmeticThreadsScreen(),
   ),
 
@@ -391,7 +391,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.memorySequence,
     subtitle: (l) => l.memorySequenceDesc,
     icon: Icons.memory,
-    gradient: const [Color(0xFF38BDF8), Color(0xFF0284C7)],
+    gradient: const [Color(0xFF7ED9A6), Color(0xFF2E7D5B)],
     builder: () => const MemorySequenceScreen(),
   ),
   GameDef(
@@ -401,7 +401,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.chimpGame,
     subtitle: (l) => l.chimpGameDesc,
     icon: Icons.psychology,
-    gradient: const [Color(0xFF818CF8), Color(0xFF4F46E5)],
+    gradient: const [Color(0xFF8FCFA8), Color(0xFF3F8F6B)],
     builder: () => const ChimpGameScreen(),
   ),
   GameDef(
@@ -411,7 +411,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.colorOrderMemory,
     subtitle: (l) => l.colorOrderMemoryDesc,
     icon: Icons.format_list_numbered_rounded,
-    gradient: const [Color(0xFF38BDF8), Color(0xFFA78BFA)],
+    gradient: const [Color(0xFF7ED9A6), Color(0xFF9FD7A5)],
     builder: () => const ColorOrderMemoryScreen(),
   ),
   GameDef(
@@ -421,7 +421,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.colorMemory,
     subtitle: (l) => l.colorMemoryDesc,
     icon: Icons.brightness_high_outlined,
-    gradient: const [Color(0xFF0EA5E9), Color(0xFF10B981)],
+    gradient: const [Color(0xFF4CAF7D), Color(0xFF10B981)],
     builder: () => const ColorMemoryScreen(),
   ),
   GameDef(
@@ -461,7 +461,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.digitSpan,
     subtitle: (l) => l.digitSpanDesc,
     icon: Icons.pin_outlined,
-    gradient: const [Color(0xFF38BDF8), Color(0xFF6366F1)],
+    gradient: const [Color(0xFF7ED9A6), Color(0xFF5FAE7D)],
     builder: () => const DigitSpanScreen(),
   ),
   GameDef(
@@ -493,7 +493,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.mazeGame,
     subtitle: (l) => l.mazeGameDesc,
     icon: Icons.grid_on_outlined,
-    gradient: const [Color(0xFF06B6D4), Color(0xFF0891B2)],
+    gradient: const [Color(0xFF5FBF8F), Color(0xFF4F9F76)],
     builder: () => const MazeGameScreen(),
   ),
   GameDef(
@@ -503,7 +503,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.diceGame,
     subtitle: (l) => l.diceGameDesc,
     icon: Icons.casino_outlined,
-    gradient: const [Color(0xFFEC4899), Color(0xFFBE185D)],
+    gradient: const [Color(0xFF7FBF9A), Color(0xFF6F8F72)],
     builder: () => const DiceGameScreen(),
   ),
   GameDef(
@@ -513,7 +513,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.shadowMatching,
     subtitle: (l) => l.shadowMatchingDesc,
     icon: Icons.brightness_6_outlined,
-    gradient: const [Color(0xFF8B5CF6), Color(0xFFD946EF)],
+    gradient: const [Color(0xFF6FBE8A), Color(0xFF8FCFA8)],
     builder: () => const ShadowMatchingScreen(),
   ),
   GameDef(
@@ -523,7 +523,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.patternFold,
     subtitle: (l) => l.patternFoldDesc,
     icon: Icons.widgets_outlined,
-    gradient: const [Color(0xFF8B5CF6), Color(0xFF4F46E5)],
+    gradient: const [Color(0xFF6FBE8A), Color(0xFF3F8F6B)],
     builder: () => const PatternFoldScreen(),
   ),
   GameDef(
@@ -533,7 +533,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.mentalRotation,
     subtitle: (l) => l.mentalRotationDesc,
     icon: Icons.rotate_right,
-    gradient: const [Color(0xFF60A5FA), Color(0xFF2563EB)],
+    gradient: const [Color(0xFF8FCFA8), Color(0xFF2E7D5B)],
     builder: () => const MentalRotationScreen(),
   ),
 
@@ -555,7 +555,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
     title: (l) => l.rhythmSync,
     subtitle: (l) => l.rhythmSyncDesc,
     icon: Icons.music_note_outlined,
-    gradient: const [Color(0xFF8B5CF6), Color(0xFF6D28D9)],
+    gradient: const [Color(0xFF6FBE8A), Color(0xFF3F8F6B)],
     builder: () => const RhythmSyncScreen(),
   ),
   GameDef(

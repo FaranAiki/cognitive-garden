@@ -5,6 +5,7 @@ import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
 
 class OddOneOutScreen extends StatefulWidget {
@@ -207,16 +208,16 @@ class _OddOneOutScreenState extends State<OddOneOutScreen> with SingleTickerProv
         title: l10n.oddOneOut,
         description: l10n.oddOneOutDesc,
         icon: Icons.visibility,
-        titleGradient: const [Color(0xFF22C55E), Color(0xFF06B6D4)],
+        titleGradient: const [Color(0xFF22C55E), Color(0xFF5FBF8F)],
         startLabel: l10n.startGame,
         onStart: _startNewGame,
         settings: const [],
       );
     }
-    final primaryColor = const Color(0xFF38BDF8); // neon blue
+    final primaryColor = theme.colorScheme.primary;
 
     return Scaffold(
-      backgroundColor: isLight ? const Color(0xFFF8FAFC) : const Color(0xFF030712),
+      backgroundColor: isLight ? AppColors.scaffoldLight : AppColors.scaffoldDark,
       appBar: AppBar(
         title: Text(l10n.oddOneOut),
         backgroundColor: Colors.transparent,
@@ -235,7 +236,7 @@ class _OddOneOutScreenState extends State<OddOneOutScreen> with SingleTickerProv
                     Container(
                       padding: const EdgeInsets.all(16.0),
                       decoration: BoxDecoration(
-                        color: isLight ? Colors.white : const Color(0xFF1E293B).withOpacity(0.3),
+                        color: isLight ? Colors.white : AppColors.cardDark.withOpacity(0.3),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(color: primaryColor.withOpacity(0.15), width: 1.5),
                       ),
@@ -327,7 +328,7 @@ class _OddOneOutScreenState extends State<OddOneOutScreen> with SingleTickerProv
                       child: Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: isLight ? Colors.black.withOpacity(0.02) : const Color(0xFF1E293B).withOpacity(0.3),
+                          color: isLight ? Colors.black.withOpacity(0.02) : AppColors.cardDark.withOpacity(0.3),
                           borderRadius: BorderRadius.circular(24),
                           border: Border.all(color: primaryColor.withOpacity(0.15), width: 1.5),
                         ),

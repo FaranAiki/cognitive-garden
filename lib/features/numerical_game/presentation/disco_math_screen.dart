@@ -437,7 +437,7 @@ class _DiscoMathScreenState extends State<DiscoMathScreen> {
         children: [
           ShaderMask(
             shaderCallback: (b) => const LinearGradient(
-              colors: [Color(0xFFE879F9), Color(0xFF38BDF8), Color(0xFFFACC15)],
+              colors: [Color(0xFFE879F9), Color(0xFF7ED9A6), Color(0xFFFACC15)],
             ).createShader(b),
             child: Text(
               l10n.discoMath,
