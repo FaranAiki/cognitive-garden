@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
+import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
@@ -97,6 +98,9 @@ class _ColorGameScreenState extends ConsumerState<ColorGameScreen> {
       showTargetHex = true;
       showUserPreview = true;
     });
+    final points = (441.7 - distance).round().clamp(0, 442);
+    final sid = widget.mode == ColorGameMode.rgb ? 'color_rgb' : (widget.mode == ColorGameMode.cmyk ? 'color_cmyk' : 'color_ryb');
+    HighScoreService.instance.saveScore(sid, points);
     
     if (distance < 45) {
       SoundFontService.instance.playCorrect();

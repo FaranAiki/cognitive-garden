@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 
 class WordMemoryScreen extends StatefulWidget {
@@ -176,104 +178,41 @@ class _WordMemoryScreenState extends State<WordMemoryScreen> with SingleTickerPr
   }
 
   Widget _buildSetup(BuildContext context, AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.wordMemory), backgroundColor: Colors.transparent, elevation: 0),
-      body: Container(
-        decoration: _bgDecoration(isLight),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  ShaderMask(
-                    shaderCallback: (b) => const LinearGradient(
-                      colors: [Color(0xFF38BDF8), Color(0xFF818CF8)],
-                    ).createShader(b),
-                    child: Text(
-                      l10n.wordMemory,
-                      style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w900, color: Colors.white),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.wordMemoryDesc,
-                    style: theme.textTheme.bodyMedium?.copyWith(color: isLight ? Colors.black54 : Colors.white54),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 32),
-                  _buildGlassCard(
-                    isLight: isLight, primary: primary,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l10n.memorizeTime, style: theme.textTheme.titleSmall?.copyWith(color: primary)),
-                        const SizedBox(height: 12),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [3, 5, 8, 12].map((s) {
-                            final sel = memorizeSeconds == s;
-                            return GestureDetector(
-                              onTap: () => setState(() => memorizeSeconds = s),
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 200),
-                                width: 60,
-                                height: 48,
-                                decoration: BoxDecoration(
-                                  gradient: sel ? LinearGradient(colors: [primary, primary.withOpacity(0.6)]) : null,
-                                  color: sel ? null : (isLight ? Colors.black.withOpacity(0.05) : Colors.white10),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: sel ? primary : Colors.transparent, width: 2),
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    '${s}s',
-                                    style: theme.textTheme.bodyMedium?.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                      color: sel ? Colors.white : (isLight ? Colors.black87 : Colors.white70),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            );
-                          }).toList(),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity, height: 56,
-                    child: ElevatedButton.icon(
-                      onPressed: _startGame,
-                      icon: const Icon(Icons.menu_book),
-                      label: Text(l10n.startGame, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: primary,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+    return GameScaffold.setupScaffold(
+      context: context,
+      theme: theme,
+      isLight: isLight,
+      primary: primary,
+      title: l10n.wordMemory,
+      description: l10n.wordMemoryDesc,
+      icon: Icons.menu_book,
+      titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+      startLabel: l10n.startGame,
+      onStart: _startGame,
+      settings: [
+        GameSettingsWidgets.sectionLabel(theme, primary, l10n.memorizeTime, icon: Icons.timer_outlined),
+        const SizedBox(height: 8),
+        GameSettingsWidgets.choiceRow<int>(
+          theme: theme,
+          isLight: isLight,
+          primary: primary,
+          values: const [3, 5, 8, 12],
+          selected: memorizeSeconds,
+          label: (s) => '${s}s',
+          onChanged: (s) => setState(() => memorizeSeconds = s),
         ),
-      ),
+      ],
     );
   }
 
   Widget _buildMemorize(BuildContext context, AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.wordMemory), backgroundColor: Colors.transparent, elevation: 0),
+      appBar: GameScaffold.appBar(title: l10n.wordMemory),
       body: Container(
         decoration: _bgDecoration(isLight),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
+        child: SafeArea(
+          child: GameScaffold.constrained(
+            maxWidth: 400,
             child: Padding(
               padding: const EdgeInsets.all(24),
               child: Column(
@@ -345,18 +284,10 @@ class _WordMemoryScreenState extends State<WordMemoryScreen> with SingleTickerPr
 
   Widget _buildRecall(BuildContext context, AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.wordMemory),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        actions: [
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.only(right: 16),
-              child: Text(l10n.scoreLabel(score), style: theme.textTheme.titleMedium?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-            ),
-          ),
-        ],
+      appBar: GameScaffold.appBar(
+        title: l10n.wordMemory,
+        onSettings: () { memorizeTimer?.cancel(); setState(() => gameState = WordMemoryState.setup); },
+        actions: [GameScaffold.scoreAction(context: context, primary: primary, text: l10n.scoreLabel(score))],
       ),
       body: Container(
         decoration: _bgDecoration(isLight),
@@ -469,9 +400,9 @@ class _WordMemoryScreenState extends State<WordMemoryScreen> with SingleTickerPr
     return Scaffold(
       body: Container(
         decoration: _bgDecoration(isLight),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
+        child: SafeArea(
+          child: GameScaffold.constrained(
+            maxWidth: 400,
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(32),
               child: Column(
@@ -497,20 +428,11 @@ class _WordMemoryScreenState extends State<WordMemoryScreen> with SingleTickerPr
                     ),
                   ),
                   const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity, height: 56,
-                    child: ElevatedButton.icon(
-                      onPressed: () {
-                        setState(() { gameState = WordMemoryState.setup; score = 0; level = 1; });
-                      },
-                      icon: const Icon(Icons.refresh),
-                      label: Text(l10n.tryAgain, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: primary,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                      ),
-                    ),
+                  GameScaffold.primaryButton(
+                    label: l10n.tryAgain,
+                    icon: Icons.refresh,
+                    primary: primary,
+                    onPressed: () { setState(() { gameState = WordMemoryState.setup; score = 0; level = 1; }); },
                   ),
                   const SizedBox(height: 12),
                   TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.backToMenu)),
@@ -523,28 +445,10 @@ class _WordMemoryScreenState extends State<WordMemoryScreen> with SingleTickerPr
     );
   }
 
-  BoxDecoration _bgDecoration(bool isLight) => BoxDecoration(
-        gradient: RadialGradient(
-          center: const Alignment(0, -0.5),
-          radius: 1.2,
-          colors: isLight
-              ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)]
-              : [const Color(0xFF0F172A), const Color(0xFF030712)],
-        ),
-      );
+  BoxDecoration _bgDecoration(bool isLight) => GameScaffold.background(isLight);
 
   Widget _buildGlassCard({required bool isLight, required Color primary, required Widget child}) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: isLight ? Colors.white.withOpacity(0.85) : const Color(0xFF1E293B).withOpacity(0.5),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: primary.withOpacity(0.2), width: 1.5),
-        boxShadow: [BoxShadow(color: primary.withOpacity(0.06), blurRadius: 16, offset: const Offset(0, 4))],
-      ),
-      child: child,
-    );
+    return GameScaffold.glass(isLight: isLight, primary: primary, child: child);
   }
 
   Widget _statRow(String label, IconData icon, Color color, ThemeData theme) {

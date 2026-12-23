@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_answer_widgets.dart';
@@ -62,6 +64,7 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
   bool randomizeInstrument = false;
   int selectedOctave = 4; // Default C4 octave
   int selectedInstrument = 0; // 0 = Piano default
+  bool _showSetup = true;
 
   late AnimationController _pulseController;
 
@@ -89,7 +92,7 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
       setState(() {
         isLoadingSoundFont = false;
       });
-      _generateNewRound();
+      if (!_showSetup) _generateNewRound();
     }
   }
 
@@ -126,7 +129,7 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
       isCorrect = null;
     });
 
-    _playTargetNote();
+    if (!_showSetup) _playTargetNote();
   }
 
   Future<void> _playTargetNote() async {
@@ -188,25 +191,92 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-
-    // Neon colors according to constraints
     const darkBgColor = Color(0xFF030712);
     const neonBlue = Color(0xFF38BDF8);
+    final theme = Theme.of(context);
+    final isLight = theme.brightness == Brightness.light;
+
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: neonBlue,
+        title: l10n.perfectPitchTrainer,
+        description: l10n.trainMusicPitch,
+        icon: Icons.play_arrow,
+        titleGradient: const [Color(0xFF818CF8), Color(0xFF4F46E5)],
+        startLabel: l10n.startGame,
+        onStart: () {
+          setState(() => _showSetup = false);
+          if (!isLoadingSoundFont) _generateNewRound();
+        },
+        settings: [
+          GameSettingsWidgets.sectionLabel(theme, neonBlue, l10n.synthesizerSettings, icon: Icons.tune),
+          Text(l10n.chooseInstrument, style: TextStyle(color: isLight ? Colors.black54 : Colors.white70, fontSize: 13)),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 50,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: instruments.map((inst) {
+                  final isSelected = selectedInstrument == inst['id'];
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8.0),
+                    child: ChoiceChip(
+                      avatar: Icon(inst['icon'] as IconData, size: 16, color: isSelected ? Colors.black : (isLight ? Colors.black54 : Colors.white70)),
+                      label: Text(_instrumentName(l10n, inst['nameKey'] as String)),
+                      selected: isSelected,
+                      selectedColor: neonBlue,
+                      backgroundColor: isLight ? Colors.black.withOpacity(0.05) : Colors.white.withOpacity(0.05),
+                      labelStyle: TextStyle(color: isSelected ? Colors.black : (isLight ? Colors.black87 : Colors.white), fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
+                      onSelected: (selected) { if (selected) setState(() => selectedInstrument = inst['id'] as int); },
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          GameSettingsWidgets.switchTile(
+            theme: theme,
+            isLight: isLight,
+            primary: neonBlue,
+            title: l10n.randomizeOctave,
+            value: randomizeOctave,
+            onChanged: (val) => setState(() => randomizeOctave = val),
+          ),
+          if (!randomizeOctave) ...[
+            const SizedBox(height: 12),
+            GameSettingsWidgets.sectionLabel(theme, neonBlue, l10n.fixedOctave, icon: Icons.music_note),
+            const SizedBox(height: 4),
+            GameSettingsWidgets.choiceRow<int>(
+              theme: theme,
+              isLight: isLight,
+              primary: neonBlue,
+              values: const [3, 4, 5],
+              selected: selectedOctave,
+              label: (oct) => l10n.noteC(oct),
+              onChanged: (oct) => setState(() => selectedOctave = oct),
+            ),
+          ],
+        ],
+      );
+    }
 
     return Scaffold(
       backgroundColor: darkBgColor,
-      appBar: AppBar(
-        title: Text(
-          l10n.perfectPitchTrainer,
-          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
+      appBar: GameScaffold.appBar(
+        title: l10n.perfectPitchTrainer,
+        onSettings: () => setState(() => _showSetup = true),
+        actions: [
+          GameScaffold.scoreAction(context: context, primary: neonBlue, text: l10n.scoreLabel(score)),
+        ],
       ),
       body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 450),
+        child: GameScaffold.constrained(
+          maxWidth: 450,
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
             child: Column(
@@ -221,7 +291,6 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                     style: const TextStyle(color: Colors.white70, fontSize: 16),
                   ),
                 ] else ...[
-                  // Score Panel
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
@@ -230,129 +299,11 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                     ],
                   ),
                   const SizedBox(height: 24),
-                  // Glassmorphism card for settings
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.03),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: neonBlue.withOpacity(0.2), width: 1.5),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.synthesizerSettings,
-                          style: TextStyle(color: neonBlue, fontWeight: FontWeight.bold, fontSize: 16),
-                        ),
-                        const SizedBox(height: 16),
-                        // Scrollable Instruments List
-                        Text(
-                          l10n.chooseInstrument,
-                          style: const TextStyle(color: Colors.white70, fontSize: 13),
-                        ),
-                        const SizedBox(height: 8),
-                        SizedBox(
-                          height: 50,
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(
-                              children: instruments.map((inst) {
-                                final isSelected = selectedInstrument == inst['id'];
-                                return Padding(
-                                  padding: const EdgeInsets.only(right: 8.0),
-                                  child: ChoiceChip(
-                                    avatar: Icon(
-                                      inst['icon'] as IconData, 
-                                      size: 16, 
-                                      color: isSelected ? Colors.black : Colors.white70
-                                    ),
-                                    label: Text(_instrumentName(l10n, inst['nameKey'] as String)),
-                                    selected: isSelected,
-                                    selectedColor: neonBlue,
-                                    backgroundColor: Colors.white.withOpacity(0.05),
-                                    labelStyle: TextStyle(
-                                      color: isSelected ? Colors.black : Colors.white,
-                                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                                    ),
-                                    onSelected: randomizeInstrument ? null : (selected) {
-                                      if (selected) {
-                                        setState(() {
-                                          selectedInstrument = inst['id'] as int;
-                                        });
-                                      }
-                                    },
-                                  ),
-                                );
-                              }).toList(),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        SwitchListTile(
-                          contentPadding: EdgeInsets.zero,
-                          title: Text(l10n.randomizeInstrument, style: const TextStyle(color: Colors.white, fontSize: 14)),
-                          subtitle: Text(l10n.randomizeInstrumentDesc, style: const TextStyle(color: Colors.white60, fontSize: 12)),
-                          activeColor: neonBlue,
-                          value: randomizeInstrument,
-                          onChanged: (val) {
-                            setState(() {
-                              randomizeInstrument = val;
-                            });
-                          },
-                        ),
-                        SwitchListTile(
-                          contentPadding: EdgeInsets.zero,
-                          title: Text(l10n.randomizeOctave, style: const TextStyle(color: Colors.white, fontSize: 14)),
-                          subtitle: Text(l10n.randomizeOctaveDesc, style: const TextStyle(color: Colors.white60, fontSize: 12)),
-                          activeColor: neonBlue,
-                          value: randomizeOctave,
-                          onChanged: (val) {
-                            setState(() {
-                              randomizeOctave = val;
-                            });
-                          },
-                        ),
-                        if (!randomizeOctave) ...[
-                          const SizedBox(height: 8),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(l10n.fixedOctave, style: const TextStyle(color: Colors.white, fontSize: 14)),
-                              Row(
-                                children: [3, 4, 5].map((oct) {
-                                  final isSelected = selectedOctave == oct;
-                                  return Padding(
-                                    padding: const EdgeInsets.only(left: 8.0),
-                                    child: ChoiceChip(
-                                      label: Text(l10n.noteC(oct)),
-                                      selected: isSelected,
-                                      selectedColor: neonBlue,
-                                      backgroundColor: Colors.white.withOpacity(0.05),
-                                      labelStyle: const TextStyle(color: Colors.white),
-                                      onSelected: (selected) {
-                                        if (selected) {
-                                          setState(() => selectedOctave = oct);
-                                        }
-                                      },
-                                    ),
-                                  );
-                                }).toList(),
-                              ),
-                            ],
-                          ),
-                        ]
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 32),
                   Text(
                     l10n.listenAndGuess,
                     style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 32),
-                  // Animated glowing play button
                   AnimatedBuilder(
                     animation: _pulseController,
                     builder: (context, child) {
@@ -388,7 +339,6 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                     },
                   ),
                   const SizedBox(height: 48),
-                  // Note options (shared choice grid)
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
@@ -428,18 +378,11 @@ class _SoundGameScreenState extends State<SoundGameScreen> with SingleTickerProv
                       ),
                     ),
                     const SizedBox(height: 24),
-                    ElevatedButton.icon(
+                    GameScaffold.primaryButton(
+                      label: l10n.nextNote,
+                      icon: Icons.refresh,
+                      primary: neonBlue,
                       onPressed: _generateNewRound,
-                      icon: const Icon(Icons.refresh),
-                      label: Text(l10n.nextNote),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: neonBlue,
-                        foregroundColor: darkBgColor,
-                        minimumSize: const Size(220, 50),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                      ),
                     ),
                   ],
                 ],

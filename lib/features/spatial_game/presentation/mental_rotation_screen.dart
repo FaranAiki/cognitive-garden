@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 
 class MentalRotationScreen extends StatefulWidget {
@@ -152,13 +153,10 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
     });
   }
 
-  BoxDecoration _bg(bool isLight) => BoxDecoration(gradient: RadialGradient(center: const Alignment(0, -0.4), radius: 1.4,
-    colors: isLight ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)] : [const Color(0xFF0F172A), const Color(0xFF030712)]));
+  BoxDecoration _bg(bool isLight) => GameScaffold.background(isLight);
 
   Widget _glass({required bool isLight, required Color primary, required Widget child, EdgeInsets? padding}) {
-    return Container(width: double.infinity, padding: padding ?? const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: isLight ? Colors.white.withOpacity(0.9) : const Color(0xFF1E293B).withOpacity(0.6),
-        borderRadius: BorderRadius.circular(20), border: Border.all(color: primary.withOpacity(0.25), width: 1.5)), child: child);
+    return GameScaffold.glass(isLight: isLight, primary: primary, child: child, padding: padding ?? const EdgeInsets.all(16));
   }
 
   @override
@@ -168,12 +166,29 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
     final isLight = theme.brightness == Brightness.light;
     final primary = theme.colorScheme.primary;
 
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primary,
+        title: l10n.mentalRotation,
+        description: l10n.mentalRotationPrompt,
+        icon: Icons.rotate_right,
+        titleGradient: const [Color(0xFF60A5FA), Color(0xFF2563EB)],
+        startLabel: l10n.startGame,
+        onStart: _startGame,
+        maxWidth: 440,
+      );
+    }
+
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.mentalRotation), backgroundColor: Colors.transparent, elevation: 0, actions: [
-        Center(child: Padding(padding: const EdgeInsets.only(right: 16),
-          child: Text(l10n.scoreLabel(score), style: theme.textTheme.titleMedium?.copyWith(color: primary, fontWeight: FontWeight.bold)))),
-      ]),
-      body: Container(decoration: _bg(isLight), child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 440),
+      appBar: GameScaffold.appBar(
+        title: l10n.mentalRotation,
+        onSettings: () => setState(() { _showSetup = true; gameOver = false; lives = 3; score = 0; round = 0; }),
+        actions: [GameScaffold.scoreAction(context: context, primary: primary, text: l10n.scoreLabel(score))],
+      ),
+      body: Container(decoration: _bg(isLight), child: SafeArea(child: GameScaffold.constrained(maxWidth: 440,
         child: gameOver ? _gameOver(l10n, theme, isLight, primary) : SingleChildScrollView(padding: const EdgeInsets.all(20), child: Column(children: [
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Row(children: List.generate(3, (i) => Icon(i < lives ? Icons.favorite : Icons.favorite_border, color: Colors.redAccent, size: 22))),
@@ -244,18 +259,17 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
   }
 
   Widget _gameOver(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
-    return SingleChildScrollView(padding: const EdgeInsets.all(32), child: Column(children: [
-      Container(padding: const EdgeInsets.all(24), decoration: BoxDecoration(color: primary.withOpacity(0.15), shape: BoxShape.circle), child: Icon(Icons.rotate_right, color: primary, size: 64)),
-      const SizedBox(height: 24),
-      Text(l10n.gameOver, style: theme.textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.w900)),
-      const SizedBox(height: 8),
-      Text(l10n.finalScorePoints(score), style: theme.textTheme.titleLarge?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 32),
-      SizedBox(width: double.infinity, height: 56, child: ElevatedButton.icon(onPressed: () { setState(() { score = 0; lives = 3; round = 0; gameOver = false; _newRound(); }); }, icon: const Icon(Icons.refresh),
-        label: Text(l10n.tryAgain, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-        style: ElevatedButton.styleFrom(backgroundColor: primary, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))))),
-      const SizedBox(height: 12),
-      TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.backToMenu)),
-    ]));
+    return GameScaffold.gameOverShell(
+      theme: theme,
+      isLight: isLight,
+      primary: primary,
+      icon: Icons.rotate_right,
+      gameOverLabel: l10n.gameOver,
+      scoreLabel: l10n.finalScorePoints(score),
+      tryAgainLabel: l10n.tryAgain,
+      backLabel: l10n.backToMenu,
+      onTryAgain: () { setState(() { score = 0; lives = 3; round = 0; gameOver = false; _newRound(); }); },
+      onBack: () => Navigator.pop(context),
+    );
   }
 }

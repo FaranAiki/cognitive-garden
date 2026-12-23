@@ -116,33 +116,38 @@ class _ArithmeticChainScreenState extends State<ArithmeticChainScreen> {
     final theme = Theme.of(context);
     final isLight = theme.brightness == Brightness.light;
     final primary = theme.colorScheme.primary;
+    if (phase == _Phase.setup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: primary,
+        title: l10n.arithmeticChain,
+        description: l10n.arithmeticChainDesc,
+        icon: Icons.play_arrow_rounded,
+        titleGradient: const [Color(0xFFF97316), Color(0xFFFACC15)],
+        startLabel: l10n.startGame,
+        onStart: _start,
+        maxWidth: 420,
+        extra: [
+          _glass(isLight: isLight, primary: primary, child: Text('3 + 5  x 2  - 4  = ?', textAlign: TextAlign.center,
+            style: theme.textTheme.headlineSmall?.copyWith(color: primary, fontWeight: FontWeight.bold, letterSpacing: 2))),
+        ],
+      );
+    }
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.arithmeticChain), backgroundColor: Colors.transparent, elevation: 0, actions: [
-        if (phase != _Phase.setup)
-          Center(child: Padding(padding: const EdgeInsets.only(right: 16),
-            child: Text(l10n.scoreLabel(score), style: theme.textTheme.titleMedium?.copyWith(color: primary, fontWeight: FontWeight.bold)))),
-      ]),
-      body: Container(decoration: _bg(isLight), child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 420),
-        child: phase == _Phase.setup ? _setup(l10n, theme, isLight, primary)
-            : phase == _Phase.gameOver ? _gameOver(l10n, theme, isLight, primary)
+      appBar: GameScaffold.appBar(
+        title: l10n.arithmeticChain,
+        onSettings: () => setState(() => phase = _Phase.setup),
+        actions: [
+          if (phase != _Phase.setup)
+            GameScaffold.scoreAction(context: context, primary: primary, text: l10n.scoreLabel(score)),
+        ],
+      ),
+      body: Container(decoration: _bg(isLight), child: SafeArea(child: GameScaffold.constrained(maxWidth: 420,
+        child: phase == _Phase.gameOver ? _gameOver(l10n, theme, isLight, primary)
             : _play(l10n, theme, isLight, primary)))),
     );
-  }
-
-  Widget _setup(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
-    return SingleChildScrollView(padding: const EdgeInsets.all(24), child: Column(children: [
-      ShaderMask(shaderCallback: (b) => const LinearGradient(colors: [Color(0xFFF97316), Color(0xFFFACC15)]).createShader(b),
-        child: Text(l10n.arithmeticChain, style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w900, color: Colors.white), textAlign: TextAlign.center)),
-      const SizedBox(height: 8),
-      Text(l10n.arithmeticChainDesc, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium?.copyWith(color: isLight ? Colors.black54 : Colors.white60)),
-      const SizedBox(height: 28),
-      _glass(isLight: isLight, primary: primary, child: Text('3 + 5  x 2  - 4  = ?', textAlign: TextAlign.center,
-        style: theme.textTheme.headlineSmall?.copyWith(color: primary, fontWeight: FontWeight.bold, letterSpacing: 2))),
-      const SizedBox(height: 28),
-      SizedBox(width: double.infinity, height: 56, child: ElevatedButton.icon(onPressed: _start, icon: const Icon(Icons.play_arrow_rounded),
-        label: Text(l10n.startGame, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-        style: ElevatedButton.styleFrom(backgroundColor: primary, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))))),
-    ]));
   }
 
   Widget _play(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
@@ -197,18 +202,17 @@ class _ArithmeticChainScreenState extends State<ArithmeticChainScreen> {
   }
 
   Widget _gameOver(AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
-    return SingleChildScrollView(padding: const EdgeInsets.all(32), child: Column(children: [
-      Container(padding: const EdgeInsets.all(24), decoration: BoxDecoration(color: primary.withOpacity(0.15), shape: BoxShape.circle), child: Icon(Icons.link, color: primary, size: 64)),
-      const SizedBox(height: 24),
-      Text(l10n.gameOver, style: theme.textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.w900)),
-      const SizedBox(height: 8),
-      Text(l10n.finalScorePoints(score), style: theme.textTheme.titleLarge?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 32),
-      SizedBox(width: double.infinity, height: 56, child: ElevatedButton.icon(onPressed: () => setState(() => phase = _Phase.setup), icon: const Icon(Icons.refresh),
-        label: Text(l10n.tryAgain, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-        style: ElevatedButton.styleFrom(backgroundColor: primary, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))))),
-      const SizedBox(height: 12),
-      TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.backToMenu)),
-    ]));
+    return GameScaffold.gameOverShell(
+      theme: theme,
+      isLight: isLight,
+      primary: primary,
+      icon: Icons.link,
+      gameOverLabel: l10n.gameOver,
+      scoreLabel: l10n.finalScorePoints(score),
+      tryAgainLabel: l10n.tryAgain,
+      backLabel: l10n.backToMenu,
+      onTryAgain: () => setState(() => phase = _Phase.setup),
+      onBack: () => Navigator.pop(context),
+    );
   }
 }

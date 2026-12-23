@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/soundfont_service.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/core/game_answer_widgets.dart';
@@ -82,6 +84,7 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
   // Settings
   String selectedDirection = 'Ascending'; // Ascending, Descending
   int selectedInstrument = 0; // 0 = Piano default
+  bool _showSetup = true;
 
   late AnimationController _pulseController;
 
@@ -109,7 +112,7 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
       setState(() {
         isLoadingSoundFont = false;
       });
-      _generateNewRound();
+      if (!_showSetup) _generateNewRound();
     }
   }
 
@@ -156,8 +159,8 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
       isCorrect = null;
       activeNoteIndex = 0;
     });
-    
-    _playInterval();
+
+    if (!_showSetup) _playInterval();
   }
 
   Future<void> _playInterval() async {
@@ -259,24 +262,81 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    
     const darkBgColor = Color(0xFF030712);
     const neonBlue = Color(0xFF38BDF8);
+    final theme = Theme.of(context);
+    final isLight = theme.brightness == Brightness.light;
+
+    if (_showSetup) {
+      return GameScaffold.setupScaffold(
+        context: context,
+        theme: theme,
+        isLight: isLight,
+        primary: neonBlue,
+        title: l10n.soundIntervalGame,
+        description: l10n.soundIntervalGameDesc,
+        icon: Icons.play_arrow,
+        titleGradient: const [Color(0xFFEC4899), Color(0xFF8B5CF6)],
+        startLabel: l10n.startGame,
+        onStart: () {
+          setState(() => _showSetup = false);
+          if (!isLoadingSoundFont) _generateNewRound();
+        },
+        settings: [
+          GameSettingsWidgets.sectionLabel(theme, neonBlue, l10n.settings, icon: Icons.tune),
+          Text(l10n.chooseInstrument, style: TextStyle(color: isLight ? Colors.black54 : Colors.white70, fontSize: 12)),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 50,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: instruments.map((inst) {
+                  final isSelected = selectedInstrument == inst['id'];
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8.0),
+                    child: ChoiceChip(
+                      avatar: Icon(inst['icon'] as IconData, size: 16, color: isSelected ? Colors.black : (isLight ? Colors.black54 : Colors.white70)),
+                      label: Text(_instrumentName(l10n, inst['nameKey'] as String)),
+                      selected: isSelected,
+                      selectedColor: neonBlue,
+                      backgroundColor: isLight ? Colors.black.withOpacity(0.05) : Colors.white.withOpacity(0.05),
+                      labelStyle: TextStyle(color: isSelected ? Colors.black : (isLight ? Colors.black87 : Colors.white), fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
+                      onSelected: (selected) { if (selected) setState(() => selectedInstrument = inst['id'] as int); },
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          GameSettingsWidgets.sectionLabel(theme, neonBlue, l10n.intervalDirection, icon: Icons.swap_horiz),
+          const SizedBox(height: 4),
+          GameSettingsWidgets.choiceRow<String>(
+            theme: theme,
+            isLight: isLight,
+            primary: neonBlue,
+            values: const ['Ascending', 'Descending'],
+            selected: selectedDirection,
+            label: (dir) => dir == 'Ascending' ? l10n.intervalAscending : l10n.intervalDescending,
+            onChanged: (dir) => setState(() => selectedDirection = dir),
+          ),
+        ],
+      );
+    }
 
     return Scaffold(
       backgroundColor: darkBgColor,
-      appBar: AppBar(
-        title: Text(
-          l10n.soundIntervalGame,
-          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
+      appBar: GameScaffold.appBar(
+        title: l10n.soundIntervalGame,
+        onSettings: () => setState(() => _showSetup = true),
+        actions: [
+          GameScaffold.scoreAction(context: context, primary: neonBlue, text: l10n.scoreLabel(score)),
+        ],
       ),
       body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 450),
+        child: GameScaffold.constrained(
+          maxWidth: 450,
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
             child: Column(
@@ -286,12 +346,8 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
                   const SizedBox(height: 100),
                   const CircularProgressIndicator(color: neonBlue),
                   const SizedBox(height: 24),
-                  Text(
-                    l10n.loadingSoundFont,
-                    style: const TextStyle(color: Colors.white70, fontSize: 16),
-                  ),
+                  Text(l10n.loadingSoundFont, style: const TextStyle(color: Colors.white70, fontSize: 16)),
                 ] else ...[
-                  // Score panel
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
@@ -300,123 +356,15 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
                     ],
                   ),
                   const SizedBox(height: 24),
-                  
-                  // Settings Panel
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.03),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: neonBlue.withOpacity(0.15), width: 1.5),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.settings,
-                          style: const TextStyle(color: neonBlue, fontWeight: FontWeight.bold, fontSize: 14),
-                        ),
-                        const SizedBox(height: 12),
-                        // Scrollable Instruments List
-                        Text(
-                          l10n.chooseInstrument,
-                          style: const TextStyle(color: Colors.white70, fontSize: 12),
-                        ),
-                        const SizedBox(height: 8),
-                        SizedBox(
-                          height: 50,
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(
-                              children: instruments.map((inst) {
-                                final isSelected = selectedInstrument == inst['id'];
-                                return Padding(
-                                  padding: const EdgeInsets.only(right: 8.0),
-                                  child: ChoiceChip(
-                                    avatar: Icon(
-                                      inst['icon'] as IconData, 
-                                      size: 16, 
-                                      color: isSelected ? Colors.black : Colors.white70
-                                    ),
-                                    label: Text(_instrumentName(l10n, inst['nameKey'] as String)),
-                                    selected: isSelected,
-                                    selectedColor: neonBlue,
-                                    backgroundColor: Colors.white.withOpacity(0.05),
-                                    labelStyle: TextStyle(
-                                      color: isSelected ? Colors.black : Colors.white,
-                                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                                    ),
-                                    onSelected: (selected) {
-                                      if (selected) {
-                                        setState(() {
-                                          selectedInstrument = inst['id'] as int;
-                                        });
-                                      }
-                                    },
-                                  ),
-                                );
-                              }).toList(),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(l10n.intervalDirection, style: const TextStyle(color: Colors.white70, fontSize: 13)),
-                            Row(
-                              children: ['Ascending', 'Descending'].map((dir) {
-                                final isSel = selectedDirection == dir;
-                                return Padding(
-                                  padding: const EdgeInsets.only(left: 8.0),
-                                  child: ChoiceChip(
-                                    label: Text(dir == 'Ascending' ? l10n.intervalAscending : l10n.intervalDescending),
-                                    selected: isSel,
-                                    selectedColor: neonBlue,
-                                    backgroundColor: Colors.white.withOpacity(0.05),
-                                    labelStyle: const TextStyle(color: Colors.white),
-                                    onSelected: (selected) {
-                                      if (selected) {
-                                        setState(() {
-                                          selectedDirection = dir;
-                                        });
-                                        _generateNewRound();
-                                      }
-                                    },
-                                  ),
-                                );
-                              }).toList(),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-
-                  // Notes visualization
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      _NoteIndicator(
-                        label: l10n.firstNote,
-                        active: activeNoteIndex == 1,
-                        pulseController: _pulseController,
-                        color: neonBlue,
-                      ),
+                      _NoteIndicator(label: l10n.firstNote, active: activeNoteIndex == 1, pulseController: _pulseController, color: neonBlue),
                       const SizedBox(width: 48),
-                      _NoteIndicator(
-                        label: l10n.secondNote,
-                        active: activeNoteIndex == 2,
-                        pulseController: _pulseController,
-                        color: Colors.purpleAccent,
-                      ),
+                      _NoteIndicator(label: l10n.secondNote, active: activeNoteIndex == 2, pulseController: _pulseController, color: Colors.purpleAccent),
                     ],
                   ),
                   const SizedBox(height: 36),
-
-                  // Play Button
                   GestureDetector(
                     onTap: isPlaying ? null : _playInterval,
                     child: Container(
@@ -425,40 +373,22 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
                         color: isPlaying ? Colors.white.withOpacity(0.05) : neonBlue.withOpacity(0.15),
                         borderRadius: BorderRadius.circular(30),
                         border: Border.all(color: neonBlue, width: 1.5),
-                        boxShadow: [
-                          if (!isPlaying)
-                            BoxShadow(
-                              color: neonBlue.withOpacity(0.2),
-                              blurRadius: 10,
-                              spreadRadius: 1,
-                            )
-                        ],
+                        boxShadow: [if (!isPlaying) BoxShadow(color: neonBlue.withOpacity(0.2), blurRadius: 10, spreadRadius: 1)],
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            isPlaying ? Icons.music_note : Icons.play_arrow,
-                            color: Colors.white,
-                          ),
+                          Icon(isPlaying ? Icons.music_note : Icons.play_arrow, color: Colors.white),
                           const SizedBox(width: 8),
-                          Text(
-                            l10n.playInterval,
-                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
-                          ),
+                          Text(l10n.playInterval, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
                         ],
                       ),
                     ),
                   ),
                   const SizedBox(height: 48),
-
-                  // Option buttons
                   GameChoiceGrid<int>(
                     options: options
-                        .map((opt) => ChoiceOption<int>(
-                              value: opt.semitones,
-                              label: _getIntervalName(opt, l10n),
-                            ))
+                        .map((opt) => ChoiceOption<int>(value: opt.semitones, label: _getIntervalName(opt, l10n)))
                         .toList(),
                     selectedValue: selectedOption?.semitones,
                     correctValue: correctIntervalInfo.semitones,
@@ -475,39 +405,24 @@ class _IntervalGameScreenState extends State<IntervalGameScreen> with TickerProv
                     primary: neonBlue,
                     disabled: isPlaying,
                   ),
-                  
                   const SizedBox(height: 36),
-                  
                   if (isCorrect != null) ...[
                     AnimatedScale(
                       scale: 1.0,
                       duration: const Duration(milliseconds: 300),
                       curve: Curves.elasticOut,
                       child: Text(
-                        isCorrect! 
-                          ? l10n.correct 
-                          : l10n.wrongInterval(_getIntervalName(correctIntervalInfo, l10n)),
+                        isCorrect! ? l10n.correct : l10n.wrongInterval(_getIntervalName(correctIntervalInfo, l10n)),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w900,
-                          color: isCorrect! ? const Color(0xFF10B981) : const Color(0xFFF43F5E),
-                        ),
+                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: isCorrect! ? const Color(0xFF10B981) : const Color(0xFFF43F5E)),
                       ),
                     ),
                     const SizedBox(height: 24),
-                    ElevatedButton.icon(
+                    GameScaffold.primaryButton(
+                      label: l10n.nextInterval,
+                      icon: Icons.arrow_forward,
+                      primary: neonBlue,
                       onPressed: _generateNewRound,
-                      icon: const Icon(Icons.arrow_forward),
-                      label: Text(l10n.nextInterval),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: neonBlue,
-                        foregroundColor: darkBgColor,
-                        minimumSize: const Size(220, 50),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                      ),
                     ),
                   ],
                 ],

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';

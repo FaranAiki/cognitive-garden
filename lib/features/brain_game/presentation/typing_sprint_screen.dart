@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 
 class TypingSprintScreen extends StatefulWidget {
@@ -178,129 +180,37 @@ class _TypingSprintScreenState extends State<TypingSprintScreen> {
   }
 
   Widget _buildSetup(BuildContext context, AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.typingSprint),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-      ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: const Alignment(0, -0.5),
-            radius: 1.2,
-            colors: isLight
-                ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)]
-                : [const Color(0xFF0F172A), const Color(0xFF030712)],
-          ),
+    return GameScaffold.setupScaffold(
+      context: context,
+      theme: theme,
+      isLight: isLight,
+      primary: primary,
+      title: l10n.typingSprint,
+      description: l10n.typingSprintDesc,
+      icon: Icons.keyboard,
+      titleGradient: const [Color(0xFF38BDF8), Color(0xFF818CF8)],
+      startLabel: l10n.startGame,
+      onStart: _startCountdown,
+      settings: [
+        GameSettingsWidgets.sectionLabel(theme, primary, l10n.gameDuration, icon: Icons.timer_outlined),
+        const SizedBox(height: 8),
+        GameSettingsWidgets.choiceRow<int>(
+          theme: theme,
+          isLight: isLight,
+          primary: primary,
+          values: const [30, 60, 90, 120],
+          selected: gameDuration,
+          label: (d) => '${d}s',
+          onChanged: (d) => setState(() => gameDuration = d),
         ),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  ShaderMask(
-                    shaderCallback: (b) => const LinearGradient(
-                      colors: [Color(0xFF38BDF8), Color(0xFF818CF8)],
-                    ).createShader(b),
-                    child: Text(
-                      l10n.typingSprint,
-                      style: theme.textTheme.displaySmall?.copyWith(
-                        fontWeight: FontWeight.w900,
-                        color: Colors.white,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.typingSprintDesc,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: isLight ? Colors.black54 : Colors.white54,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 32),
-                  _buildGlassCard(
-                    isLight: isLight,
-                    primary: primary,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l10n.gameDuration, style: theme.textTheme.titleSmall?.copyWith(color: primary)),
-                        const SizedBox(height: 12),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [30, 60, 90, 120].map((d) {
-                            final selected = gameDuration == d;
-                            return GestureDetector(
-                              onTap: () => setState(() => gameDuration = d),
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 200),
-                                width: 64,
-                                height: 48,
-                                decoration: BoxDecoration(
-                                  gradient: selected
-                                      ? LinearGradient(colors: [primary, primary.withOpacity(0.6)])
-                                      : null,
-                                  color: selected ? null : (isLight ? Colors.black.withOpacity(0.05) : Colors.white10),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: selected ? primary : Colors.transparent, width: 2),
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    '${d}s',
-                                    style: theme.textTheme.bodyMedium?.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                      color: selected ? Colors.white : (isLight ? Colors.black87 : Colors.white70),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            );
-                          }).toList(),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: ElevatedButton.icon(
-                      onPressed: _startCountdown,
-                      icon: const Icon(Icons.keyboard),
-                      label: Text(l10n.startGame, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: primary,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
+      ],
     );
   }
 
   Widget _buildCountdown(BuildContext context, AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
     return Scaffold(
       body: Container(
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: const Alignment(0, -0.5),
-            radius: 1.2,
-            colors: isLight
-                ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)]
-                : [const Color(0xFF0F172A), const Color(0xFF030712)],
-          ),
-        ),
+        decoration: GameScaffold.background(isLight),
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -329,10 +239,8 @@ class _TypingSprintScreenState extends State<TypingSprintScreen> {
   Widget _buildGame(BuildContext context, AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
     final dangerColor = timeLeft <= 10 ? Colors.redAccent : primary;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.typingSprint),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
+      appBar: GameScaffold.appBar(
+        title: l10n.typingSprint,
         actions: [
           Center(
             child: Padding(
@@ -350,18 +258,10 @@ class _TypingSprintScreenState extends State<TypingSprintScreen> {
         ],
       ),
       body: Container(
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: const Alignment(0, -0.5),
-            radius: 1.2,
-            colors: isLight
-                ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)]
-                : [const Color(0xFF0F172A), const Color(0xFF030712)],
-          ),
-        ),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
+        decoration: GameScaffold.background(isLight),
+        child: SafeArea(
+          child: GameScaffold.constrained(
+            maxWidth: 400,
             child: Padding(
               padding: const EdgeInsets.all(24),
               child: Column(
@@ -490,28 +390,17 @@ class _TypingSprintScreenState extends State<TypingSprintScreen> {
   Widget _buildGameOver(BuildContext context, AppLocalizations l10n, ThemeData theme, bool isLight, Color primary) {
     return Scaffold(
       body: Container(
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: const Alignment(0, -0.5),
-            radius: 1.2,
-            colors: isLight
-                ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)]
-                : [const Color(0xFF0F172A), const Color(0xFF030712)],
-          ),
-        ),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
+        decoration: GameScaffold.background(isLight),
+        child: SafeArea(
+          child: GameScaffold.constrained(
+            maxWidth: 400,
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(32),
               child: Column(
                 children: [
                   Container(
                     padding: const EdgeInsets.all(24),
-                    decoration: BoxDecoration(
-                      color: primary.withOpacity(0.15),
-                      shape: BoxShape.circle,
-                    ),
+                    decoration: BoxDecoration(color: primary.withOpacity(0.15), shape: BoxShape.circle),
                     child: Icon(Icons.keyboard, color: primary, size: 64),
                   ),
                   const SizedBox(height: 24),
@@ -522,7 +411,7 @@ class _TypingSprintScreenState extends State<TypingSprintScreen> {
                     style: theme.textTheme.titleLarge?.copyWith(color: primary, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 24),
-                  _buildGlassCard(
+                  GameScaffold.glass(
                     isLight: isLight,
                     primary: primary,
                     child: Column(
@@ -536,25 +425,14 @@ class _TypingSprintScreenState extends State<TypingSprintScreen> {
                     ),
                   ),
                   const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: ElevatedButton.icon(
-                      onPressed: () => setState(() => gameState = TypingSprintState.setup),
-                      icon: const Icon(Icons.refresh),
-                      label: Text(l10n.tryAgain, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: primary,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                      ),
-                    ),
+                  GameScaffold.primaryButton(
+                    label: l10n.tryAgain,
+                    icon: Icons.refresh,
+                    primary: primary,
+                    onPressed: () => setState(() => gameState = TypingSprintState.setup),
                   ),
                   const SizedBox(height: 12),
-                  TextButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: Text(l10n.backToMenu),
-                  ),
+                  TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.backToMenu)),
                 ],
               ),
             ),
@@ -594,16 +472,6 @@ class _TypingSprintScreenState extends State<TypingSprintScreen> {
   }
 
   Widget _buildGlassCard({required bool isLight, required Color primary, required Widget child}) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: isLight ? Colors.white.withOpacity(0.85) : const Color(0xFF1E293B).withOpacity(0.5),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: primary.withOpacity(0.2), width: 1.5),
-        boxShadow: [BoxShadow(color: primary.withOpacity(0.06), blurRadius: 16, offset: const Offset(0, 4))],
-      ),
-      child: child,
-    );
+    return GameScaffold.glass(isLight: isLight, primary: primary, child: child);
   }
 }

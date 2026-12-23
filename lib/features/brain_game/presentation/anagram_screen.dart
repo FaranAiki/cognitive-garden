@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:cognitivegarden/core/game_scaffold.dart';
+import 'package:cognitivegarden/core/game_settings.dart';
 import 'package:cognitivegarden/core/high_score_service.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -221,28 +223,10 @@ class _AnagramScreenState extends State<AnagramScreen> {
     }
   }
 
-  BoxDecoration _bg(bool isLight) => BoxDecoration(
-        gradient: RadialGradient(
-          center: const Alignment(0, -0.4),
-          radius: 1.4,
-          colors: isLight
-              ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)]
-              : [const Color(0xFF0F172A), const Color(0xFF030712)],
-        ),
-      );
+  BoxDecoration _bg(bool isLight) => GameScaffold.background(isLight);
 
   Widget _glass({required bool isLight, required Color primary, required Widget child, EdgeInsets? padding}) {
-    return Container(
-      width: double.infinity,
-      padding: padding ?? const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: isLight ? Colors.white.withOpacity(0.9) : const Color(0xFF1E293B).withOpacity(0.6),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: primary.withOpacity(0.25), width: 1.5),
-        boxShadow: [BoxShadow(color: primary.withOpacity(0.08), blurRadius: 16, offset: const Offset(0, 6))],
-      ),
-      child: child,
-    );
+    return GameScaffold.glass(isLight: isLight, primary: primary, child: child, padding: padding);
   }
 
   @override
@@ -252,26 +236,18 @@ class _AnagramScreenState extends State<AnagramScreen> {
     final isLight = theme.brightness == Brightness.light;
     final primary = theme.colorScheme.primary;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.anagram),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
+      appBar: GameScaffold.appBar(
+        title: l10n.anagram,
         actions: [
           if (phase == _Phase.playing)
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.only(right: 16),
-                child: Text(l10n.scoreLabel(score),
-                    style: theme.textTheme.titleMedium?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-              ),
-            ),
+            GameScaffold.scoreAction(context: context, primary: primary, text: l10n.scoreLabel(score)),
         ],
       ),
       body: Container(
         decoration: _bg(isLight),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
+        child: SafeArea(
+          child: GameScaffold.constrained(
+            maxWidth: 480,
             child: phase == _Phase.setup
                 ? _setup(l10n, theme, isLight, primary)
                 : phase == _Phase.gameOver
@@ -310,26 +286,28 @@ class _AnagramScreenState extends State<AnagramScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.anagramLanguage,
-                    style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    _langChip(l10n.anagramEnglish, 'en', primary, isLight),
-                    const SizedBox(width: 8),
-                    _langChip(l10n.anagramIndonesian, 'id', primary, isLight),
-                  ],
+                GameSettingsWidgets.sectionLabel(theme, primary, l10n.anagramLanguage, icon: Icons.language),
+                const SizedBox(height: 4),
+                GameSettingsWidgets.choiceRow<String>(
+                  theme: theme,
+                  isLight: isLight,
+                  primary: primary,
+                  values: const ['en', 'id'],
+                  selected: language,
+                  label: (v) => v == 'en' ? l10n.anagramEnglish : l10n.anagramIndonesian,
+                  onChanged: (v) => setState(() => language = v),
                 ),
                 const SizedBox(height: 18),
-                Text(l10n.anagramMinLength(minLength),
-                    style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-                Slider(
+                GameSettingsWidgets.sliderTile(
+                  theme: theme,
+                  isLight: isLight,
+                  primary: primary,
+                  label: l10n.anagramMinLength(minLength),
                   value: minLength.toDouble(),
                   min: 3,
                   max: 10,
                   divisions: 7,
-                  label: '$minLength',
-                  activeColor: primary,
+                  displayValue: '$minLength',
                   onChanged: (v) {
                     final next = v.round();
                     setState(() {
@@ -338,15 +316,16 @@ class _AnagramScreenState extends State<AnagramScreen> {
                     });
                   },
                 ),
-                Text(l10n.anagramMaxLength(maxLength),
-                    style: theme.textTheme.titleSmall?.copyWith(color: primary, fontWeight: FontWeight.bold)),
-                Slider(
+                GameSettingsWidgets.sliderTile(
+                  theme: theme,
+                  isLight: isLight,
+                  primary: primary,
+                  label: l10n.anagramMaxLength(maxLength),
                   value: maxLength.toDouble(),
                   min: 3,
                   max: 10,
                   divisions: 7,
-                  label: '$maxLength',
-                  activeColor: primary,
+                  displayValue: '$maxLength',
                   onChanged: (v) {
                     final next = v.round();
                     setState(() {

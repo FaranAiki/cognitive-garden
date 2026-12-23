@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -92,7 +93,7 @@ class MyApp extends ConsumerWidget {
       displayColor: isLight ? const Color(0xFF0F172A) : Colors.white,
     );
 
-    const pageTransitions = PageTransitionsTheme(
+    final pageTransitions = PageTransitionsTheme(
       builders: {
         TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
         TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),

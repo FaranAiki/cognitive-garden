@@ -96,6 +96,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
   // Visual
   GameDef(
     id: 'color_rgb',
+    scoreId: 'color_rgb',
     category: GameCategory.visual,
     title: (l) => l.tebakHexRgb,
     subtitle: (l) => l.pointDiffSystem,
@@ -105,6 +106,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
   ),
   GameDef(
     id: 'color_cmyk',
+    scoreId: 'color_cmyk',
     category: GameCategory.visual,
     title: (l) => l.tebakHexCmyk,
     subtitle: (l) => l.cmykChallenge,
@@ -114,6 +116,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
   ),
   GameDef(
     id: 'color_ryb',
+    scoreId: 'color_ryb',
     category: GameCategory.visual,
     title: (l) => l.tebakHexRyb,
     subtitle: (l) => l.rybChallenge,
@@ -485,6 +488,7 @@ final List<GameDef> kGameRegistry = <GameDef>[
   ),
   GameDef(
     id: 'maze_game',
+    scoreId: 'maze_game',
     category: GameCategory.spatial,
     title: (l) => l.mazeGame,
     subtitle: (l) => l.mazeGameDesc,
