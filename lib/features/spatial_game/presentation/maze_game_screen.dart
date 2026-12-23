@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 import 'package:cognitivegarden/core/game_scaffold.dart';
 import 'package:cognitivegarden/core/game_settings.dart';
+import 'package:cognitivegarden/core/app_theme.dart';
 
 class MazeCell {
   final int r;
@@ -278,7 +279,7 @@ class _MazeGameScreenState extends State<MazeGameScreen> with SingleTickerProvid
         title: l10n.mazeGame,
         description: l10n.mazeGameDesc,
         icon: Icons.terrain,
-        titleGradient: const [Color(0xFF10B981), Color(0xFF38BDF8)],
+        titleGradient: [theme.colorScheme.primary, AppColors.accentSecondary],
         startLabel: l10n.startGame,
         onStart: _startGame,
         settings: const [],
@@ -286,19 +287,17 @@ class _MazeGameScreenState extends State<MazeGameScreen> with SingleTickerProvid
     }
 
 
+    final isLight = theme.brightness == Brightness.light;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.mazeGame),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        actions: [
-          IconButton(
-            icon: Icon(Icons.settings, color: theme.colorScheme.primary),
-            onPressed: () => _showSettings(context),
-          ),
-        ],
+      extendBodyBehindAppBar: true,
+      appBar: GameScaffold.appBar(
+        title: l10n.mazeGame,
+        onSettings: () => _showSettings(context),
       ),
-      body: GestureDetector(
+      body: Container(
+        decoration: GameScaffold.background(isLight),
+        child: SafeArea(
+          child: GestureDetector(
         onTap: () => _focusNode.requestFocus(),
         behavior: HitTestBehavior.opaque,
         child: Shortcuts(
@@ -307,6 +306,10 @@ class _MazeGameScreenState extends State<MazeGameScreen> with SingleTickerProvid
             LogicalKeySet(LogicalKeyboardKey.arrowDown): const DirectionalIntent(dr: 1, dc: 0),
             LogicalKeySet(LogicalKeyboardKey.arrowLeft): const DirectionalIntent(dr: 0, dc: -1),
             LogicalKeySet(LogicalKeyboardKey.arrowRight): const DirectionalIntent(dr: 0, dc: 1),
+            LogicalKeySet(LogicalKeyboardKey.keyW): const DirectionalIntent(dr: -1, dc: 0),
+            LogicalKeySet(LogicalKeyboardKey.keyS): const DirectionalIntent(dr: 1, dc: 0),
+            LogicalKeySet(LogicalKeyboardKey.keyA): const DirectionalIntent(dr: 0, dc: -1),
+            LogicalKeySet(LogicalKeyboardKey.keyD): const DirectionalIntent(dr: 0, dc: 1),
             LogicalKeySet(LogicalKeyboardKey.enter): const ContinueIntent(),
             LogicalKeySet(LogicalKeyboardKey.space): const ContinueIntent(),
           },
@@ -440,6 +443,11 @@ class _MazeGameScreenState extends State<MazeGameScreen> with SingleTickerProvid
                       ],
 
                       _buildDPad(),
+                      const SizedBox(height: 12),
+                      Text(
+                        'Arrow keys / WASD',
+                        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurface.withOpacity(0.5)),
+                      ),
                       
                       const SizedBox(height: 24),
                       
@@ -487,7 +495,9 @@ class _MazeGameScreenState extends State<MazeGameScreen> with SingleTickerProvid
           ),
         ),
       ),
-    ),
+      ),
+        ),
+      ),
     );
   }
 
@@ -511,9 +521,10 @@ class _MazeGameScreenState extends State<MazeGameScreen> with SingleTickerProvid
   }
 
   Widget _buildDPadButton(IconData icon, VoidCallback onTap) {
+    final isLight = Theme.of(context).brightness == Brightness.light;
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).brightness == Brightness.light ? Colors.black.withOpacity(0.05) : const Color(0xFF1E293B).withOpacity(0.6),
+        color: AppColors.cardSolid(isLight),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Theme.of(context).colorScheme.primary.withOpacity(0.3), width: 1.5),
       ),
@@ -640,7 +651,7 @@ class MazePainter extends CustomPainter {
 
     // Draw Background paths/grid subtly
     final bgGridPaint = Paint()
-      ..color = const Color(0x0538BDF8)
+      ..color = const Color(0x082E7D5B)
       ..style = PaintingStyle.fill;
     
     for (int r = 0; r < gridSize; r++) {
@@ -674,7 +685,7 @@ class MazePainter extends CustomPainter {
     // Paint Walls unless they are hidden in Memorization Mode
     if (!hideWalls) {
       final wallPaint = Paint()
-        ..color = const Color(0xFF38BDF8)
+        ..color = const Color(0xFF5FBF8F)
         ..style = PaintingStyle.stroke
         ..strokeWidth = max(1.5, 3.5 - (gridSize * 0.1))
         ..strokeCap = StrokeCap.round
@@ -698,7 +709,7 @@ class MazePainter extends CustomPainter {
 
     // Paint Player
     final playerGlowPaint = Paint()
-      ..color = const Color(0x6610B981)
+      ..color = const Color(0x667ED9A6)
       ..style = PaintingStyle.fill
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
     
@@ -708,7 +719,7 @@ class MazePainter extends CustomPainter {
     canvas.drawCircle(Offset(playerX, playerY), min(cellW, cellH) * 0.35, playerGlowPaint);
 
     final playerPaint = Paint()
-      ..color = const Color(0xFF10B981)
+      ..color = const Color(0xFF4CAF7D)
       ..style = PaintingStyle.fill;
     canvas.drawCircle(Offset(playerX, playerY), min(cellW, cellH) * 0.22, playerPaint);
   }

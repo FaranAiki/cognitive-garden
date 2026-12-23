@@ -84,11 +84,19 @@ class AppTheme {
     );
   }
 
+  static const AppBarTheme _appBarTheme = AppBarTheme(
+    backgroundColor: Colors.transparent,
+    elevation: 0,
+    scrolledUnderElevation: 0,
+    surfaceTintColor: Colors.transparent,
+  );
+
   static ThemeData light({required String fontFamily, required double fontSizeMultiplier}) {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: AppColors.scaffoldLight,
+      appBarTheme: _appBarTheme,
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.seedLight,
         primary: AppColors.primaryLight,
@@ -105,6 +113,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: AppColors.scaffoldDark,
+      appBarTheme: _appBarTheme,
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.seedDark,
         primary: AppColors.primaryDark,
