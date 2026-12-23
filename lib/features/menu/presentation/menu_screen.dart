@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/app_theme.dart';
 import '../../../core/game_registry.dart';
 import '../../../core/high_score_service.dart';
 import '../../../core/locale_provider.dart';
@@ -137,7 +138,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                               decoration: BoxDecoration(
                                 color: isLight
                                     ? Colors.black.withOpacity(0.02)
-                                    : const Color(0xFF1E293B).withOpacity(0.4),
+                                    : AppColors.cardDark.withOpacity(0.4),
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(color: isLight ? Colors.black12 : Colors.white10),
                               ),
@@ -255,13 +256,13 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
           ),
           _CircleIconButton(
             icon: Icons.settings,
-            color: const Color(0xFF38BDF8),
+            color: AppColors.accent(isLight),
             onPressed: () => _showAdvancedSettings(context, ref),
             margin: const EdgeInsets.only(right: 8),
           ),
           _CircleIconButton(
             icon: Icons.language,
-            color: const Color(0xFF38BDF8),
+            color: AppColors.accent(isLight),
             onPressed: () => _showLanguageSelector(context, ref),
             margin: const EdgeInsets.only(right: 16),
           ),
@@ -276,9 +277,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
               gradient: RadialGradient(
                 center: const Alignment(-0.5, -0.6),
                 radius: 1.5,
-                colors: isLight
-                    ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)]
-                    : [const Color(0xFF0F172A), const Color(0xFF030712)],
+                colors: AppColors.background(isLight),
               ),
             ),
           ),
@@ -305,8 +304,8 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                         child: Column(
                           children: [
                             ShaderMask(
-                              shaderCallback: (bounds) => const LinearGradient(
-                                colors: [Color(0xFF38BDF8), Color(0xFF818CF8)],
+                              shaderCallback: (bounds) => LinearGradient(
+                                colors: [AppColors.accent(isLight), AppColors.accentSecondary],
                               ).createShader(bounds),
                               child: Text(
                                 l10n.miniGamesHub,
@@ -319,7 +318,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                               ),
                             ),
                             const SizedBox(height: 8),
-                            Container(height: 2, width: 60, color: const Color(0xFF38BDF8).withOpacity(0.3)),
+                            Container(height: 2, width: 60, color: AppColors.accent(isLight).withOpacity(0.3)),
                           ],
                         ),
                       ),
@@ -333,10 +332,10 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                           child: DropdownButton<GameCategory?>(
                             value: selectedCategory,
                             isExpanded: true,
-                            dropdownColor: isLight ? Colors.white : const Color(0xFF0F172A),
+                            dropdownColor: isLight ? Colors.white : AppColors.surfaceDark,
                             style: theme.textTheme.bodyMedium?.copyWith(
                               fontWeight: FontWeight.bold,
-                              color: isLight ? const Color(0xFF0F172A) : Colors.white,
+                              color: AppColors.onSurface(isLight),
                             ),
                             icon: Icon(Icons.arrow_drop_down, color: primaryColor, size: 28),
                             items: [
@@ -672,7 +671,7 @@ class _FilterCard extends StatelessWidget {
       margin: margin,
       padding: padding,
       decoration: BoxDecoration(
-        color: isLight ? Colors.white.withOpacity(0.9) : const Color(0xFF1E293B).withOpacity(0.6),
+        color: AppColors.cardSolid(isLight),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: primaryColor.withOpacity(0.4), width: 1.5),
         boxShadow: [BoxShadow(color: primaryColor.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 4))],
@@ -715,7 +714,7 @@ class _LangTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isLight = Theme.of(context).brightness == Brightness.light;
-    final themeColor = isLight ? const Color(0xFF0284C7) : const Color(0xFF38BDF8);
+    final themeColor = AppColors.primary(isLight);
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 32),
       title: AnimatedDefaultTextStyle(
@@ -792,7 +791,7 @@ class _MenuButtonState extends State<_MenuButton> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
               child: Material(
-                color: isLight ? Colors.white.withOpacity(0.92) : const Color(0xFF1E293B).withOpacity(0.62),
+                color: AppColors.card(isLight),
                 child: InkWell(
                   onTap: widget.onTap,
                   splashColor: widget.gradient[0].withOpacity(0.10),
@@ -831,13 +830,13 @@ class _MenuButtonState extends State<_MenuButton> {
                                 widget.title,
                                 style: theme.textTheme.titleMedium?.copyWith(
                                       fontWeight: FontWeight.bold,
-                                      color: isLight ? const Color(0xFF0F172A) : Colors.white,
+                                      color: AppColors.onSurface(isLight),
                                     ),
                               ),
                               Text(
                                 widget.subtitle,
                                 style: theme.textTheme.bodyMedium?.copyWith(
-                                      color: isLight ? const Color(0xFF475569) : Colors.white.withOpacity(0.5),
+                                      color: isLight ? AppColors.textLight.withOpacity(0.65) : Colors.white.withOpacity(0.5),
                                     ),
                               ),
                             ],
@@ -995,7 +994,7 @@ class _CategoryHeader extends StatelessWidget {
       child: Text(
         title,
         style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: isLight ? const Color(0xFF0284C7).withOpacity(0.8) : const Color(0xFF38BDF8).withOpacity(0.7),
+              color: AppColors.accent(isLight).withOpacity(0.8),
               fontWeight: FontWeight.bold,
               letterSpacing: 1.5,
             ),

@@ -1,13 +1,12 @@
 import 'dart:io';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:cognitivegarden/l10n/app_localizations.dart';
 
 import 'features/menu/presentation/menu_screen.dart';
+import 'core/app_theme.dart';
 import 'core/locale_provider.dart';
 import 'core/settings_provider.dart';
 import 'core/high_score_service.dart';
@@ -54,54 +53,10 @@ void main() async {
 class MyApp extends ConsumerWidget {
   const MyApp({super.key});
 
-  TextTheme _getTextTheme(String fontFamily, TextTheme baseTheme) {
-    switch (fontFamily) {
-      case 'Roboto':
-        return GoogleFonts.robotoTextTheme(baseTheme);
-      case 'Poppins':
-        return GoogleFonts.poppinsTextTheme(baseTheme);
-      case 'Orbitron':
-        return GoogleFonts.orbitronTextTheme(baseTheme);
-      case 'Lato':
-        return GoogleFonts.latoTextTheme(baseTheme);
-      default:
-        return GoogleFonts.interTextTheme(baseTheme);
-    }
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = ref.watch(localeProvider);
     final settings = ref.watch(settingsProvider);
-
-    final isLight = settings.themeMode == ThemeMode.light;
-
-    final baseTextTheme = ThemeData(brightness: isLight ? Brightness.light : Brightness.dark).textTheme;
-    final baseSizeTheme = _getTextTheme(settings.fontFamily, baseTextTheme);
-    final m = settings.fontSizeMultiplier;
-    final customTextTheme = baseSizeTheme.copyWith(
-      displayLarge: (baseSizeTheme.displayLarge ?? baseTextTheme.displayLarge)?.copyWith(fontSize: 48 * m, fontWeight: FontWeight.w900),
-      displayMedium: (baseSizeTheme.displayMedium ?? baseTextTheme.displayMedium)?.copyWith(fontSize: 38 * m, fontWeight: FontWeight.w800),
-      displaySmall: (baseSizeTheme.displaySmall ?? baseTextTheme.displaySmall)?.copyWith(fontSize: 32 * m, fontWeight: FontWeight.w800),
-      headlineLarge: (baseSizeTheme.headlineLarge ?? baseTextTheme.headlineLarge)?.copyWith(fontSize: 28 * m, fontWeight: FontWeight.bold),
-      headlineMedium: (baseSizeTheme.headlineMedium ?? baseTextTheme.headlineMedium)?.copyWith(fontSize: 24 * m, fontWeight: FontWeight.bold),
-      titleLarge: (baseSizeTheme.titleLarge ?? baseTextTheme.titleLarge)?.copyWith(fontSize: 22 * m, fontWeight: FontWeight.bold),
-      bodyLarge: (baseSizeTheme.bodyLarge ?? baseTextTheme.bodyLarge)?.copyWith(fontSize: 18 * m),
-      bodyMedium: (baseSizeTheme.bodyMedium ?? baseTextTheme.bodyMedium)?.copyWith(fontSize: 16 * m),
-    ).apply(
-      bodyColor: isLight ? const Color(0xFF0F172A) : Colors.white,
-      displayColor: isLight ? const Color(0xFF0F172A) : Colors.white,
-    );
-
-    final pageTransitions = PageTransitionsTheme(
-      builders: {
-        TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
-        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-        TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
-        TargetPlatform.macOS: FadeForwardsPageTransitionsBuilder(),
-        TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
-      },
-    );
 
     return MaterialApp(
       title: 'Cognitive Garden Games', // TODO change to localized
@@ -109,32 +64,8 @@ class MyApp extends ConsumerWidget {
       themeMode: settings.themeMode,
       themeAnimationDuration: const Duration(milliseconds: 320),
       themeAnimationCurve: Curves.easeOutCubic,
-      theme: ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.light,
-        scaffoldBackgroundColor: const Color(0xFFF8FAFC),
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF0284C7),
-          primary: const Color(0xFF0284C7),
-          surface: Colors.white,
-          brightness: Brightness.light,
-        ),
-        textTheme: customTextTheme,
-        pageTransitionsTheme: pageTransitions,
-      ),
-      darkTheme: ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF030712),
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF38BDF8),
-          primary: const Color(0xFF38BDF8),
-          surface: const Color(0xFF0F172A),
-          brightness: Brightness.dark,
-        ),
-        textTheme: customTextTheme,
-        pageTransitionsTheme: pageTransitions,
-      ),
+      theme: AppTheme.light(fontFamily: settings.fontFamily, fontSizeMultiplier: settings.fontSizeMultiplier),
+      darkTheme: AppTheme.dark(fontFamily: settings.fontFamily, fontSizeMultiplier: settings.fontSizeMultiplier),
       locale: locale,
       localizationsDelegates: const [
         AppLocalizations.delegate,

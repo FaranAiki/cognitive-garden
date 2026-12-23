@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'app_theme.dart';
 import 'package:flutter/services.dart';
 
 /// A single selectable answer option.
@@ -326,7 +327,7 @@ class GameChoiceRow<T> extends StatelessWidget {
         ? Colors.green.withOpacity(0.18)
         : showAsWrong
             ? Colors.red.withOpacity(0.18)
-            : (option.color ?? (isLight ? Colors.white : const Color(0xFF1E293B)));
+            : (option.color ?? (isLight ? Colors.white : AppColors.cardDark));
     final border = showAsCorrect
         ? Colors.greenAccent
         : showAsWrong
@@ -438,7 +439,7 @@ class GameShortAnswer extends StatelessWidget {
             hintText: hintText,
             suffixIcon: suffix,
             filled: true,
-            fillColor: isLight ? Colors.white : const Color(0xFF1E293B).withOpacity(0.6),
+            fillColor: isLight ? Colors.white : AppColors.cardDark.withOpacity(0.6),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: accent.withOpacity(0.3))),
             enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: accent.withOpacity(0.3))),
             focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: accent, width: 2)),
@@ -576,7 +577,7 @@ class _NumpadKey extends StatelessWidget {
       return const SizedBox.shrink();
     }
     final isBackspace = label == '⌫';
-    final bg = isLight ? Colors.white : const Color(0xFF1E293B).withOpacity(0.7);
+    final bg = isLight ? Colors.white : AppColors.cardDark.withOpacity(0.7);
     final fg = isBackspace ? Colors.redAccent : (isLight ? Colors.black87 : Colors.white);
     return Material(
       color: Colors.transparent,

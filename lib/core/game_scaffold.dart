@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'app_theme.dart';
+
 /// Shared UI helpers for consistent game screens.
 ///
 /// All games should use these primitives for a uniform look:
@@ -21,9 +23,7 @@ class GameScaffold {
         gradient: RadialGradient(
           center: const Alignment(0, -0.4),
           radius: 1.4,
-          colors: isLight
-              ? [const Color(0xFFF8FAFC), const Color(0xFFE2E8F0)]
-              : [const Color(0xFF0F172A), const Color(0xFF030712)],
+          colors: AppColors.background(isLight),
         ),
       );
 
@@ -98,7 +98,7 @@ class GameScaffold {
       width: double.infinity,
       padding: padding ?? const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: isLight ? Colors.white.withOpacity(0.92) : const Color(0xFF1E293B).withOpacity(0.62),
+        color: AppColors.card(isLight),
         borderRadius: BorderRadius.circular(radius),
         border: Border.all(color: primary.withOpacity(0.25), width: 1.5),
         boxShadow: [
